@@ -11,11 +11,12 @@ import { useAccessStore, useUserStore } from '@vben/stores';
 import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
-// 右侧常驻任务队列（用户 2026-10-06：「右侧面板 是改为全站常驻」）。
-// ⚠️ 必须**显式 import**：仅写 `<TaskQueuePanel />` 会被编译成
-//    resolveComponent('TaskQueuePanel') 的字符串查找，运行时找不到 → 面板静默不渲染
-//    （构建不报错，产物里只有一个字符串引用，极难发现）。
-import TaskQueuePanel from '#/components/TaskQueuePanel/TaskQueuePanel.vue';
+
+// ⚠️ 基座布局**不得**挂载任何业务组件。
+// 此处曾经挂载过 dramafloow 的 `<TaskQueuePanel />`，导致所有派生项目的每个页面
+// 都请求业务接口 `/Task/List` 返回 404（见 docs/基座污染清理提案.md 与
+// README.md「目录边界」）。业务若需要"全站常驻"的面板，由派生项目在本文件（自己的副本）
+// 通过 `content-extra` slot 自行挂载，基座只提供 slot。
 
 const router = useRouter();
 const userStore = useUserStore();
@@ -99,14 +100,17 @@ watch(
       <LockScreen :avatar @to-login="handleLogout" />
     </template>
     <!--
-      右侧常驻任务队列（用户 2026-10-06：「右侧面板 是改为全站常驻」）。
+      业务"全站常驻面板"的挂载点（基座不挂任何业务组件）。
 
-      经由框架的 `content-extra` slot 与主内容并排 → 跨路由**不重建**，
-      展开态与滚动位置不会因切页丢失。用并排而非浮层：
-      任务队列是"一直要看"的信息，浮层会遮内容且容易误关。
+      框架 `BasicLayout` 的 `content-extra` slot 与主内容并排 → 跨路由**不重建**，
+      派生项目若需要常驻侧栏（任务队列 / 通知中心 等），在本模板里自行填内容：
+
+        <template #content-extra>
+          <MyQueuePanel />
+        </template>
+
+      ⚠️ 显式 import 组件，不要只写标签 —— 否则会被编译成
+      `resolveComponent('MyQueuePanel')` 的字符串查找，运行时静默不渲染。
     -->
-    <template #content-extra>
-      <TaskQueuePanel />
-    </template>
   </BasicLayout>
 </template>

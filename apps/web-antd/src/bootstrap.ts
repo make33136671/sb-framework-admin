@@ -16,9 +16,6 @@ import { initSetupVbenForm } from './adapter/form';
 import App from './app.vue';
 import { router } from './router';
 
-// DramaFlow 业务页面统一样式（卡片内边距与间距，仅作用于 .df-page）
-import '#/styles/dramafloow.css';
-
 async function bootstrap(namespace: string) {
   // 初始化组件适配器
   await initComponentAdapter();
@@ -58,20 +55,16 @@ async function bootstrap(namespace: string) {
     // app-info.json 不存在（未安装或开发环境）时静默忽略
   }
 
-  // 同步项目时区（后端 appsettings.TimeZone，经 /Verification/Status 的 appTimeZone 下发）。
-  // 为什么必须在启动时做：后端返回的任务/剧目等时间戳是**项目时区的墙上时间、不带时区后缀**，
-  // 前端算「已耗时」时必须用同一口钟（见 #/utils/wallTime）。时区取错 → 读秒整体偏一个时区。
-  // 拉取失败保持默认（Asia/Shanghai），不影响首屏。
-  void (async () => {
-    try {
-      const { verificationStatus } = await import('#/api/core/dramafloow');
-      const { setProjectTimeZone } = await import('#/utils/wallTime');
-      const status = await verificationStatus();
-      setProjectTimeZone(status?.appTimeZone ?? null);
-    } catch {
-      // 未登录 / 未安装 / 网络异常 → 保持默认时区
-    }
-  })();
+  // 项目时区同步（后端 appsettings.TimeZone → `/admin/Verification/Status` 的 `appTimeZone`）
+  // 属于**业务/time-utility 层**，基座不挂载：它依赖业务 API（曾无条件 import
+  // `#/api/core/dramafloow`）和 `#/utils/wallTime`，会让基座启动即依赖业务后端。
+  // 派生项目需要墙钟语义时，自行在 bootstrap 里做：
+  //
+  //   void (async () => {
+  //     const { verificationStatus } = await import('#/api/core/<业务>');
+  //     const { setProjectTimeZone } = await import('#/utils/wallTime');
+  //     setProjectTimeZone((await verificationStatus())?.appTimeZone ?? null);
+  //   })();
 
   const app = createApp(App);
 
