@@ -29,6 +29,36 @@ git merge upstream/main
 
 具体合并规则见 [docs/AI_Fork_Guide.md](./docs/AI_Fork_Guide.md)。
 
+## 目录边界（**派生前必读**）
+
+基座**只放通用能力，不承载任何具体项目的业务代码**。历史上基座曾混入 dramafloow 的业务代码，导致每个派生项目都请求 `/Task/List` 返回 404、业务 API 打进主包、每次 `git merge upstream/main` 都要反复打同样的补丁 —— 详见 [docs/基座污染清理提案.md](./docs/基座污染清理提案.md)。
+
+### ✅ 属于基座（保留）
+
+| 路径 | 内容 |
+| --- | --- |
+| `src/api/core/` | `admin` `menu` `setup` `upload` `user`（`index.ts` 只导出这 5 个） |
+| `src/views/` | `_core` `admin` `menu` `access-token` `system-setting` `app-settings` `background-task` `database` `log-viewer` `login-log` `license-manage` `member` `real-name` `email` `cache` `sql` `backup-receive` `brand` `deploy` `ops-tools` `demos` `dashboard`（登录趋势等通用统计） |
+| `src/components/` | `AmountDisplay` `AppVersion` `DocPreview` `JsonEditor` `JsonFieldEditor` `Permission` `PhaseStepper` `RestartWaiter` `TaskRouteBadge` `TimeProgress` `TimeTag` `TimezoneDisplay` `Upload` |
+| `src/composables/` `src/utils/` | `usePermission` `permission` |
+
+### ❌ 不属于基座（派生项目自己写）
+
+- 业务页面 → `src/views/<业务>/`
+- 业务接口 → `src/api/business/*.ts`（**不要**往 `api/core/index.ts` 加通配导出，基座不提供 `api/business`）
+- 业务组件 → `src/components/<业务组件>/`
+- 业务枚举文案 / 时区口径 / 媒体 URL 等工具 → `src/composables` `src/utils` 里自建
+
+### 三条硬规则
+
+1. **`layouts/basic.vue` 不得挂载任何业务组件。** 基座只提供 `#content-extra` slot；业务要"全站常驻面板"就在派生项目里自己往该 slot 里填。
+2. **`api/core/index.ts` 不得出现业务模块的 `export *`。** 通配导出会绕过 tree-shaking，把整个业务 API 打进每个派生项目的主包。
+3. **`bootstrap.ts` 不得静态/动态 import 业务 API。** 基座启动不允许依赖任何业务后端接口。
+
+### 派生项目需要业务代码怎么办
+
+基座不再保留任何业务参考实现。派生前若需要"从 dramafloow 摘业务代码"，直接从 **dramafloow-admin 仓库**（`saibo/apps/dramafloow/dramafloow-admin`）复制，该仓库是完整参考实现；基座只保持干净。
+
 ## 本地开发
 
 ```bash

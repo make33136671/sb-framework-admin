@@ -86,3 +86,59 @@ echo "  1. 看 MODIFIED 每个文件的 diff:  git diff $UPSTREAM_REF HEAD -- <p
 echo "  2. 真通用 fix/feature → 在 upstream 仓库提 MR"
 echo "  3. 业务耦合或者派生项目特定 → 留在本地,无需回流"
 echo "  4. ADDED 里如果有"看着不像业务"的通用组件/工具,也评估上沉"
+
+# ---------------------------------------------------------------------------
+# 基座污染检查 — 业务代码是否被塞回基座
+#
+# fork-based 模式下派生项目继承 upstream 全部代码。基座只要混进某个项目的业务,
+# 每个派生项目都会继承(并请求不相干的接口 → 404)。历史教训见
+# docs/基座污染清理提案.md。这里把「三条硬规则」变成可执行检查。
+# ---------------------------------------------------------------------------
+echo ""
+echo "=== 基座污染检查 ==="
+POLLUTION=0
+
+# 只匹配**非注释行**的真实引用（v-*/<template> 标签、字段、import）
+NON_COMMENT='^[[:space:]]*[^[:space:]/]'
+
+# A. layouts 不得挂载业务组件(业务面板只能由派生项目自己往 #content-extra 里填)
+LAYOUT_HITS=$(grep -rnE "$NON_COMMENT" apps/web-antd/src/layouts/ 2>/dev/null \
+    | grep -E "TaskQueuePanel|RunningTaskList|TaskBoard" || true)
+if [ -n "$LAYOUT_HITS" ]; then
+    echo "⚠️  layouts 挂载了业务组件:"
+    printf '%s\n' "$LAYOUT_HITS" | sed 's/^/  /'
+    POLLUTION=$((POLLUTION + 1))
+fi
+
+# B. api/core/index.ts 只允许导出基座模块
+API_INDEX=apps/web-antd/src/api/core/index.ts
+if [ -f "$API_INDEX" ]; then
+    API_HITS=$(grep -vE "^[[:space:]]*(//|/\*|\*)" "$API_INDEX" \
+        | grep -oE "from '\./[^']+'" | sed "s|from './||;s|'||" \
+        | grep -vxE "admin|menu|setup|upload|user" || true)
+    if [ -n "$API_HITS" ]; then
+        echo "⚠️  $API_INDEX 导出了非基座模块(应挪到 api/business/):"
+        printf '%s\n' "$API_HITS" | sed 's/^/  /'
+        POLLUTION=$((POLLUTION + 1))
+    fi
+fi
+
+# C. bootstrap 不得 import 业务 API
+BOOT=apps/web-antd/src/bootstrap.ts
+if [ -f "$BOOT" ]; then
+    BOOT_HITS=$(grep -nE "$NON_COMMENT" "$BOOT" \
+        | grep -E "api/(core/(dramafloow|scheduler|aiProvider|aiProviderAdmin|computeNode|scriptEpisode|assetCategory)|business)" \
+        || true)
+    if [ -n "$BOOT_HITS" ]; then
+        echo "⚠️  bootstrap 依赖了业务 API(基座启动不应依赖业务后端):"
+        printf '%s\n' "$BOOT_HITS" | sed 's/^/  /'
+        POLLUTION=$((POLLUTION + 1))
+    fi
+fi
+
+if [ "$POLLUTION" -eq 0 ]; then
+    echo "✅ 基座干净(无业务组件挂载 / 无非基座 API 导出 / bootstrap 无业务依赖)"
+else
+    echo ""
+    echo "↳ 基座里不允许出现具体项目业务,详见 README.md「目录边界」。"
+fi
