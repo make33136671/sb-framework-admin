@@ -1,8 +1,4 @@
-import type {
-  NormalizedOutputOptions,
-  OutputBundle,
-  OutputChunk,
-} from 'rolldown';
+import type { NormalizedOutputOptions, OutputBundle } from 'rolldown';
 import type { PluginOption } from 'vite';
 
 import { EOL } from 'node:os';
@@ -44,13 +40,13 @@ async function viteLicensePlugin(
 
         for (const [, fileContent] of Object.entries(bundle)) {
           if (fileContent.type === 'chunk' && fileContent.isEntry) {
-            const chunkContent = fileContent as OutputChunk;
+            const chunkContent = fileContent;
             // 插入版权信息
             const content = chunkContent.code;
             const updatedContent = `${copyrightText}${EOL}${content}`;
 
             // 更新bundle
-            (fileContent as OutputChunk).code = updatedContent;
+            fileContent.code = updatedContent;
           }
         }
       },
