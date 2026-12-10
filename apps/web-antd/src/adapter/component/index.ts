@@ -409,7 +409,12 @@ async function initComponentAdapter() {
       modelValueProp: 'value',
     }),
     Input: withDefaultPlaceholder(Input, 'input'),
-    InputNumber: withDefaultPlaceholder(InputNumber, 'input'),
+    // ant-design-vue 的运行时 CSS-in-JS 不支持层注入（见 theme.css 层序
+    // 注释），工具类无法可靠覆盖组件样式，保留内联宽度确保表单内撑满；
+    // 长期解是迁移 antdv-next（其 StyleProvider 原生支持 layer）。
+    InputNumber: withDefaultPlaceholder(InputNumber, 'input', {
+      style: { width: '100%' },
+    }),
     InputPassword: withDefaultPlaceholder(InputPassword, 'input'),
     Mentions: withDefaultPlaceholder(Mentions, 'input'),
     // 自定义主要按钮
