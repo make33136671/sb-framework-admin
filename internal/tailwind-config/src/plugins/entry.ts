@@ -1,6 +1,8 @@
 import plugin from 'tailwindcss/plugin.js';
 
-const enterAnimationPlugin = plugin(({ addUtilities }) => {
+const enterAnimationPlugin = plugin((api) => {
+  const addUtilities = api.addUtilities.bind(api);
+
   const maxChild = 5;
   const utilities: Record<string, any> = {};
   for (let i = 1; i <= maxChild; i++) {

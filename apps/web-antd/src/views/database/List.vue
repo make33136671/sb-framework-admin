@@ -221,13 +221,14 @@ async function handleRestoreConfirm() {
 }
 
 // ============ 删除 ============
+function getDeleteTip(row: any) {
+  if (row.source === 'db_only') return '该记录磁盘文件已不存在，仅删除 DB 记录';
+  if (row.source === 'disk_only') return '该文件无 DB 记录，仅删除磁盘文件';
+  return `确定要删除备份 ${row.fileName} 吗？文件 + 记录将同时被删除`;
+}
+
 function handleDel(row: any) {
-  const tip =
-    row.source === 'db_only'
-      ? '该记录磁盘文件已不存在，仅删除 DB 记录'
-      : row.source === 'disk_only'
-        ? '该文件无 DB 记录，仅删除磁盘文件'
-        : `确定要删除备份 ${row.fileName} 吗？文件 + 记录将同时被删除`;
+  const tip = getDeleteTip(row);
   Modal.confirm({
     title: '确认删除',
     content: tip,

@@ -77,7 +77,7 @@ interface Props {
    */
   menus?: Array<{
     handler: AnyFunction;
-    icon?: Component | Function | string;
+    icon?: Component | string;
     text: string;
   }>;
 

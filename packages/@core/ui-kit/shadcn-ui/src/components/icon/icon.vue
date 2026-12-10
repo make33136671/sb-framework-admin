@@ -14,7 +14,7 @@ import {
 const props = defineProps<{
   // 没有是否显示默认图标
   fallback?: boolean;
-  icon?: Component | Function | string;
+  icon?: Component | string;
 }>();
 
 const isRemoteIcon = computed(() => {

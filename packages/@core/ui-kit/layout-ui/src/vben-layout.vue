@@ -30,7 +30,7 @@ import {
 import { resolveHeaderHiddenOnScroll } from './header-scroll-state';
 import { useLayout } from './hooks/use-layout';
 
-interface Props extends VbenLayoutProps {}
+type Props = VbenLayoutProps;
 
 defineOptions({
   name: 'VbenLayout',

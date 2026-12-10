@@ -9,7 +9,7 @@ import { $t } from '@vben/locales';
 
 import { VbenButton } from '@vben-core/shadcn-ui';
 
-interface Props extends FallbackProps {}
+type Props = FallbackProps;
 
 defineOptions({
   name: 'Fallback',

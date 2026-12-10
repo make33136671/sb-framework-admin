@@ -1,3 +1,4 @@
+/* eslint-disable vue/one-component-per-file -- 测试文件内用 createApp({ render }) 挂载内联组件验证 label 关联 */
 import { createApp, h, nextTick } from 'vue';
 
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';

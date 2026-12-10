@@ -152,7 +152,6 @@ describe('application locales', () => {
 
   it('invalidates both an older selection and a pending menu replacement on reselect', async () => {
     const app = await runtime();
-    // eslint-disable-next-line n/no-unsupported-features/es-syntax
     const pending = Promise.withResolvers<{ default: string }>();
     const ui = createUiLocale<string>();
     await app.setupI18n(createHost(), {
@@ -228,7 +227,6 @@ describe('application locales', () => {
     'does not cancel a pending %s for an unsupported locale',
     async (operation) => {
       const app = await runtime();
-      // eslint-disable-next-line n/no-unsupported-features/es-syntax
       const pending = Promise.withResolvers<undefined>();
       await app.setupI18n(createHost(), {
         async loadMessages(lang) {

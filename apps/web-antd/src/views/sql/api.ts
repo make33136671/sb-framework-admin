@@ -16,7 +16,7 @@ export async function executeSql(sql: string) {
 export function exportCsv(sql: string) {
   const accessStore = useAccessStore();
 
-  fetch(`${apiURL}/admin/sql/exportcsv`, {
+  void fetch(`${apiURL}/admin/sql/exportcsv`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${accessStore.accessToken}`,

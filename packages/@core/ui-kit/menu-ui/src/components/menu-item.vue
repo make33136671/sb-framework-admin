@@ -12,7 +12,7 @@ import qs from 'qs';
 import { MenuBadge } from '../components';
 import { useMenu, useMenuContext, useSubMenuContext } from '../hooks';
 
-interface Props extends MenuItemProps {}
+type Props = MenuItemProps;
 
 defineOptions({ name: 'MenuItem' });
 

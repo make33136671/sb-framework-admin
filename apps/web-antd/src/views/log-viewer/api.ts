@@ -18,7 +18,7 @@ export async function readFile(fileName: string, tail = 500, archive?: string) {
 export function downloadFile(fileName: string, archive?: string) {
   const accessStore = useAccessStore();
   const archiveParam = archive ? `&archive=${encodeURIComponent(archive)}` : '';
-  fetch(
+  void fetch(
     `${apiURL}/LogViewer/Download?fileName=${encodeURIComponent(fileName)}${archiveParam}`,
     {
       headers: { Authorization: `Bearer ${accessStore.accessToken}` },

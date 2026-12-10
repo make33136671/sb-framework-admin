@@ -31,7 +31,7 @@ export function useUploadQueue(
     } finally {
       processing = false;
       // 立即检查下一个
-      tick();
+      void tick();
     }
   }
 
