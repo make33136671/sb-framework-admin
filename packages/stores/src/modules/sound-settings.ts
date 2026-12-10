@@ -193,7 +193,7 @@ export const useSoundSettingsStore = defineStore('sound-settings', () => {
       clearTimeout(saveTimeoutId);
     }
     saveTimeoutId = setTimeout(() => {
-      save();
+      void save();
       saveTimeoutId = null;
     }, 500);
   }

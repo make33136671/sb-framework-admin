@@ -27,10 +27,8 @@ function traverseTreeValues<T, V>(
     if (!children) {
       return;
     }
-    if (children.length > 0) {
-      for (const child of children) {
-        dfs(child);
-      }
+    for (const child of children) {
+      dfs(child);
     }
   };
 
@@ -111,19 +109,23 @@ function mapTree<T, V extends Record<string, any>>(
   // 需要依据父级信息决定子节点处理方式（例如父级 redirect 的传递）。
   mapper: (node: T, parent: null | V) => V,
   options?: TreeConfigOptions,
+  parent: null | V = null,
 ): V[] {
   const { childProps } = options || {
     childProps: 'children',
   };
-  const _map = (nodes: T[], parent: null | V): V[] =>
-    nodes.map((node) => {
-      const mapperNode: Record<string, any> = mapper(node, parent);
-      if (mapperNode[childProps]) {
-        mapperNode[childProps] = _map(mapperNode[childProps], mapperNode as V);
-      }
-      return mapperNode as V;
-    });
-  return _map(tree, null);
+  return tree.map((node) => {
+    const mapperNode: Record<string, any> = mapper(node, parent);
+    if (mapperNode[childProps]) {
+      mapperNode[childProps] = mapTree(
+        mapperNode[childProps],
+        mapper,
+        options,
+        mapperNode as V,
+      );
+    }
+    return mapperNode as V;
+  });
 }
 
 /**
