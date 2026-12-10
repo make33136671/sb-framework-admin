@@ -70,8 +70,6 @@ export async function getDeployHintsApi() {
   return api.get<{
     adminPath: string;
     apiPath: string;
-    h5Path: string;
-    isDocker?: boolean;
     database?: {
       database: string;
       dbType: string;
@@ -80,5 +78,7 @@ export async function getDeployHintsApi() {
       server: string;
       user: string;
     };
+    h5Path: string;
+    isDocker?: boolean;
   }>('/admin/setup/deployhints', { quiet: true });
 }

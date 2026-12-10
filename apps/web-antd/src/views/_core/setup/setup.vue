@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import type { GeneratedLogoSpec } from '#/api';
+
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 
@@ -23,12 +25,10 @@ import {
   Tag,
 } from 'ant-design-vue';
 
-import type { GeneratedLogoSpec } from '#/api';
-
 import {
   checkSetupStatusApi,
-  getDeployHintsApi,
   generateLogoApi,
+  getDeployHintsApi,
   installApi,
   testDatabaseApi,
   testRedisApi,
@@ -148,7 +148,7 @@ const logoPreviewUrl = ref('');
 // Logo 来源：none=留空(安装时自动生成默认品牌图标) | uploaded=上传 | generated=调用生成 API
 const logoMode = ref<'generated' | 'none' | 'uploaded'>('none');
 const logoGenerating = ref(false);
-const generatedSpec = ref<null | GeneratedLogoSpec>(null);
+const generatedSpec = ref<GeneratedLogoSpec | null>(null);
 const cachePrefix = ref(`${productEn.value}:`);
 
 // 站点路径（默认基于英文名）

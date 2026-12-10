@@ -10,8 +10,8 @@
  * 只做安全、确定性的替换；无法机械判断的地方原样保留并打印出来人工确认。
  * 用法：node scripts/rewrite-api-calls.cjs <dir> [--dry]
  */
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const target = process.argv[2];
 const dry = process.argv.includes('--dry');
@@ -39,7 +39,7 @@ function toAdminPath(url) {
   // 已经是 /admin 或 /api 开头的保持（只做小写规范化）
   if (/^\/admin\//i.test(url)) return url.toLowerCase();
   if (/^\/api\//i.test(url)) return url.toLowerCase();
-  return '/admin' + url.toLowerCase();
+  return `/admin${url.toLowerCase()}`;
 }
 
 const report = [];
@@ -50,7 +50,7 @@ for (const file of walk(target)) {
   const notes = [];
 
   // ① api.get/post('...')  单引号或反引号字面量的路径迁移 + 删除动作改 DELETE
-  text = text.replace(
+  text = text.replaceAll(
     /api\.(get|post)(<[^>]*>)?\(\s*(['"`])(\/[^'"`]*)\3/g,
     (m, method, generic = '', quote, url) => {
       if (quote === '`' && url.includes('${')) return m; // 模板串交给人工
@@ -77,6 +77,6 @@ for (const file of walk(target)) {
 
 for (const r of report) {
   console.log(`\n${r.file}`);
-  r.notes.forEach((n) => console.log('   ' + n));
+  r.notes.forEach((n) => console.log(`   ${n}`));
 }
 console.log(`\n${report.length} file(s) ${dry ? 'would change' : 'changed'}`);

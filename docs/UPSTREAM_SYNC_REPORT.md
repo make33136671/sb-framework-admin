@@ -143,6 +143,6 @@ git merge upstream/v5.7.0 --allow-unrelated-histories
 ## 六、完整数据
 
 - SAFE 清单（174 条）：`docs/upstream-report.json` 的 `SAFE` 段
-- 重新生成报告：在仓库根执行 `node scripts/analyze-upstream.cjs`（产出 `docs/upstream-report.json`）
+- 重新生成报告：在仓库根执行 `node scripts/analyze-upstream.mjs`（产出 `docs/upstream-report.json`）
 
 > 报告由脚本按「文件是否被本地修改过」自动分级，未经人工逐条审阅；cherry-pick 前请先 `git show <sha>` 看一眼具体改动。

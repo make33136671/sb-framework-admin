@@ -1,3 +1,6 @@
+// axios 由 @vben/request 统一导出（应用不直接依赖 axios，避免出现第二个 axios 实例）
+import type { AxiosInstance } from '@vben/request';
+
 /**
  * SB Framework 唯一 API 入口（docs/API_REDESIGN_PLAN.md §6 第 1 条）。
  *
@@ -26,10 +29,9 @@
  */
 import { useAppConfig } from '@vben/hooks';
 import { preferences } from '@vben/preferences';
+import { axios } from '@vben/request';
 import { useAccessStore } from '@vben/stores';
 
-// axios 由 @vben/request 统一导出（应用不直接依赖 axios，避免出现第二个 axios 实例）
-import { type AxiosInstance, axios } from '@vben/request';
 import { message } from 'ant-design-vue';
 
 /** 后端 ProblemDetails（RFC 7807 + SB 扩展字段） */
@@ -61,11 +63,11 @@ export interface ProblemDetails {
  * 只有需要「按错误码走不同分支」时才 catch，其余情况拦截器已统一提示过。
  */
 export class ApiError extends Error {
-  readonly status: number;
   readonly code: string;
-  readonly problem: ProblemDetails;
   /** 本次失败是否已经由拦截器弹过提示（调用方可据此避免二次提示） */
   readonly notified: boolean;
+  readonly problem: ProblemDetails;
+  readonly status: number;
 
   constructor(problem: ProblemDetails, notified = false) {
     super(
@@ -167,18 +169,18 @@ function createClient(): AxiosInstance {
         const accessStore = useAccessStore();
         accessStore.setAccessToken(null);
         if (!silent) message.error(problem.detail || '登录已过期，请重新登录');
-        return Promise.reject(new ApiError(problem, !silent));
+        throw new ApiError(problem, !silent);
       }
 
       // 未安装：跳安装向导（保留历史行为：503 + code=SETUP_REQUIRED）
       if (problem.status === 503 && problem.code === 'SETUP_REQUIRED') {
         if (problem.redirectUrl) window.location.href = problem.redirectUrl;
-        return Promise.reject(new ApiError(problem, false));
+        throw new ApiError(problem, false);
       }
 
       if (!silent) message.error(problem.detail || problem.title || '请求失败');
 
-      return Promise.reject(new ApiError(problem, !silent));
+      throw new ApiError(problem, !silent);
     },
   );
 

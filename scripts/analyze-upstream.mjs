@@ -7,8 +7,8 @@
  *   部分文件改过       → RISKY  可尝试，需人工解决冲突
  *   关键文件都改过     → SKIP   冲突密集，建议手动参考
  */
-const { execSync } = require('node:child_process');
-const fs = require('node:fs');
+import { execSync } from 'node:child_process';
+import fs from 'node:fs';
 
 const run = (cmd) => {
   try {
@@ -38,13 +38,13 @@ run('git diff --name-only --diff-filter=D v5.7.0..HEAD')
 
 // 2. 上游提交列表（排除 merge）
 const raw = run(
-  'git log --no-merges --format="%H\x1f%h\x1f%s" v5.7.0..upstream/main',
+  'git log --no-merges --format="%H\u001F%h\u001F%s" v5.7.0..upstream/main',
 );
 const commits = raw
   .split('\n')
   .filter(Boolean)
   .map((line) => {
-    const [sha, short, subject] = line.split('\x1f');
+    const [sha, short, subject] = line.split('\u001F');
     return { sha, short, subject };
   });
 
