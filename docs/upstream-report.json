@@ -1,0 +1,3061 @@
+{
+  "SAFE": [
+    {
+      "sha": "1b46346fd1fad2aeabae9d379341471821eb753f",
+      "short": "1b46346fd",
+      "subject": "feat(form-ui): support per-column width in FormFieldArray (#8538)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "a15f3bcbb5846dd9cc96b2ab5b00d75a7fe1392a",
+      "short": "a15f3bcbb",
+      "subject": "fix(@vben/request): close SSE streams when consumption fails (#8537)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "071929c38a9feecc50d95058772357259eda34cd",
+      "short": "071929c38",
+      "subject": "fix(stores): skip setup stores without $reset in resetAllStores (#8536)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "bf512713dbfa6f7890f0144242d8126bf37c2537",
+      "short": "bf512713d",
+      "subject": "fix(form): point the label at the control it actually labels (#8532)",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "2fdd3591b3c924cc3269a6dc6d90a76734e3b4c6",
+      "short": "2fdd3591b",
+      "subject": "fix(@vben-core/form-ui): bind VbenCheckbox via modelValue (#8529)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "3b479fbe8e6f92fd272c1a7fbddd1445b230d28c",
+      "short": "3b479fbe8",
+      "subject": "fix(@vben/layouts): keep the maximize menu entry after maximizing (#8514)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "cf52f5be3672d7144fe6afaf96339993c5d634e5",
+      "short": "cf52f5be3",
+      "subject": "fix: share the Vue Router instance in the Antd build (#8520)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "e9c8a30815d2bb56b87e029ebbc592c22c1cbcf9",
+      "short": "e9c8a3081",
+      "subject": "fix(@vben-core/shadcn-ui): resolve circular imports in badge, toggle and select (#8505)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "0f0653da7169860f4722752efbbe6b4ef1ba1911",
+      "short": "0f0653da7",
+      "subject": "fix(@vben-core/shared): keep a usable file name when downloading images by url (#8502)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "8776a4432e7c70bc9c5f1fb226c27c33a3075c94",
+      "short": "8776a4432",
+      "subject": "fix(@vben-core/shared): keep the deployment base when opening routes in a new window (#8500)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "71dc5ac59dcd832e45df861a283746a3cd143125",
+      "short": "71dc5ac59",
+      "subject": "fix(@vben-core/shared): decode the derived download file name (#8493)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "bd888fc77037dff90e1fc6de3a580e339e79f102",
+      "short": "bd888fc77",
+      "subject": "fix(@vben/request): keep the base path when joining SSE urls (#8492)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "81d55010579dcef4b9ed07c9df7bbdb041823c16",
+      "short": "81d550105",
+      "subject": "fix(@vben/request): mark replayed queued requests as retries (#8491)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "f1c6ff77f73d8cbd54bbb0f443a406e991ce8752",
+      "short": "f1c6ff77f",
+      "subject": "fix(@vben/stores): sort tabs by the rendered tab order (#8490)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "6f0c2cb111e02b5fae49af1c7e8afa846d158fa8",
+      "short": "6f0c2cb11",
+      "subject": "fix(@vben/stores): close tabs whose key contains a percent sign (#8488)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "f38b4bd8c2fb7187fe13eee48e00eea71bb6619c",
+      "short": "f38b4bd8c",
+      "subject": "fix(@vben/hooks): match tabbar actions by tab key (#8487)",
+      "verdict": "SAFE",
+      "files": 7,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "ddc2bdd14550afa1093d2787fb183a9610749f47",
+      "short": "ddc2bdd14",
+      "subject": "fix(@vben/layouts): keep the side menu on pages outside the menu tree (#8486)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "eb47a1e6947a6dfa434686c1abb55ce8a66b029b",
+      "short": "eb47a1e69",
+      "subject": "fix(@vben-core/shared): settle pending StateHandler waiters on reset (#8476)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "53eb0e51a5f4282f070c214df4a309508062bb27",
+      "short": "53eb0e51a",
+      "subject": "fix(@vben/request): fail queued requests when the token refresh fails (#8475)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "6fafb9f6e219f2fd8eddea75b5914b066426453a",
+      "short": "6fafb9f6e",
+      "subject": "fix(@vben-core/popup-ui): hide drawers when cached pages deactivate (#8474)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "37af238d9d7d5cde23d97e10bcd895b443a27287",
+      "short": "37af238d9",
+      "subject": "fix(@vben/plugins): keep vxe grid data stable and wrap proxy ajax during setup (#8460)",
+      "verdict": "SAFE",
+      "files": 6,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "c4b36d9d0ef134034563a43f91dabe944079bc42",
+      "short": "c4b36d9d0",
+      "subject": "fix(@vben-core/shared): settle every StateHandler waiter (#8462)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "8c87902658b8b8aa8703cf371323bca1273d3a7c",
+      "short": "8c8790265",
+      "subject": "fix(@vben-core/composables): preserve shared scroll locks until last overlay close (#8456)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "2392c1bb1b1c76b08c839f00e7f30cf8efe07732",
+      "short": "2392c1bb1",
+      "subject": "fix: 修复`:[modelValueProp]=\"currentSelect\"`不生效的问题 (#8332)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "151d80f9e5fb63f2ed8a8c432e1adf2eba253271",
+      "short": "151d80f9e",
+      "subject": "fix(@vben-core/popup-ui): hide modals when cached pages deactivate (#8436)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "533e2464670f525204428e37c2a9a3d39eac3e4b",
+      "short": "533e24646",
+      "subject": "fix(@vben/layouts): 默认子路由 path 为空时二级菜单不渲染 (#8432)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "d27a5b8a0c2972a10d583a7050fcb889766ff83f",
+      "short": "d27a5b8a0",
+      "subject": "fix(layout): 取消固定后二级菜单消失问题 (#8429)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "7c6ec329aae456706ee52f6c08c595f1a8908bd3",
+      "short": "7c6ec329a",
+      "subject": "docs: explain monorepo package boundaries and dependency install (#8425)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "50f4ede309d4450c7dd417399cb8d5c02346d2d2",
+      "short": "50f4ede30",
+      "subject": "fix(core): 同步插入样式标签，修复重复标签导致主题色无法实时更新 (#8420)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "8f2295700eae45fc6d07dbabc5ca6ab586b12855",
+      "short": "8f2295700",
+      "subject": "docs: fix demo-preview and  code copy btn (#8411)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "a7cd0ea40d8657fe43016e018f41baddf3198047",
+      "short": "a7cd0ea40",
+      "subject": "docs: fix style (#8410)",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "df014ae70924b2af011de26d08082d7ebed787df",
+      "short": "df014ae70",
+      "subject": "fix: reserve space for antdv-next textarea count (#8399)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "b5af90762c5e3e48bf421b1bd7fc570888edd6a1",
+      "short": "b5af90762",
+      "subject": "fix: report Vue version in bug template (#8396)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "3b377c178cd1b3190ada02622ad1e67935893279",
+      "short": "3b377c178",
+      "subject": "fix(@vben/request): preserve response metadata on errors (#8377)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "0453faeb7d95c8461b4b4bd690c227f06b081715",
+      "short": "0453faeb7",
+      "subject": "fix(@vben-core/preferences): type custom preference updates (#8374)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "17ed218780e33d9c458b442b2ec07373a938fd7d",
+      "short": "17ed21878",
+      "subject": "fix(vsh): invalidate publint cache when outputs change (#8373)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "13ebc73b0dddd11ed9c6123877b3b3e8a987d8a9",
+      "short": "13ebc73b0",
+      "subject": "fix(@vben-core/form-ui): support native Zod string format defaults (#8372)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "19254f5244a173182d30df234a728d0d3e85aa5a",
+      "short": "19254f524",
+      "subject": "fix(@vben/common-ui): fetch ApiComponent options after late API binding (#8371)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "9c1c38806b2d8598154707166d9e264c3849a2f1",
+      "short": "9c1c38806",
+      "subject": "fix(@vben-core/shared): keep filterTree from mutating the source tree (#8370)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "af3d5f0e620d792c446d80c2427bd797090080e6",
+      "short": "af3d5f0e6",
+      "subject": "feat(@vben/layouts): support activePath breadcrumb hierarchy (#8346)",
+      "verdict": "SAFE",
+      "files": 7,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "0a3c818be124e8120ab024afd7be464da9c291e3",
+      "short": "0a3c818be",
+      "subject": "fix(@vben/plugins): apply default sort on initial grid load (#8344)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "f29f32da4a15d5d76478907f03b05ce149b9b957",
+      "short": "f29f32da4",
+      "subject": "fix(web-antdv-next): keep imperative alerts in theme context (#8343)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "2d7087602b732e6c23c7696ee8430eb1e8221b56",
+      "short": "2d7087602",
+      "subject": "fix(@vben-core/preferences): sync theme before reset persistence (#8336)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "6bc56cbe0f17f3ecfd1f7735172b7654382358c7",
+      "short": "6bc56cbe0",
+      "subject": "fix(@vben-core/shadcn-ui): fix tooltip arrow stroke & entry slide (#8342)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "244254167e5f1d9916bc956cd5ea8c74f2a65ae0",
+      "short": "244254167",
+      "subject": "fix(eslint-config): disable unsafe catalog autofixes (#8341)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "d8502be98b316e2bcf0e585c60622e9154d39eca",
+      "short": "d8502be98",
+      "subject": "chore(eslint-config): 关闭 perfectionist 语义排序相关规则 (#8340)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "e4c7179a6aade590c76feab0173346cb27875212",
+      "short": "e4c7179a6",
+      "subject": "fix(@vben/common-ui): sync selected icon with configured model (#8339)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "4ce98ffbb82884360181b2b16f6c85a7f92bb1f2",
+      "short": "4ce98ffbb",
+      "subject": "fix(@vben/plugins): stabilize vxe toolbar slots (#8253) (#8335)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "4cac6d04cd9915cffd0557bf21d382cb7cd00acd",
+      "short": "4cac6d04c",
+      "subject": "fix(@vben/common-ui): bridge custom ApiComponent model props (#8268) (#8334)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "8d697d2378154bc2e4e453e6cf9618336f5d16c0",
+      "short": "8d697d237",
+      "subject": "docs: update global loading plugin references (#8331)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "bd9cb04278bc80c5d1d4da919fb4293ce2a2d0e6",
+      "short": "bd9cb0427",
+      "subject": "fix(@vben/layouts): keep notification dot circular (#8330)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "7ecacd65207ee1d7ca6b9938bfdaf9a2fd9783e8",
+      "short": "7ecacd652",
+      "subject": "fix(@vben-core/preferences): avoid unscoped storage before init (#8329)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "577f0e238d9121ffd6e92915342aaae5ffaaec7e",
+      "short": "577f0e238",
+      "subject": "fix(@vben-core/layout-ui): guard sidebar hover handlers in mobile drawer mode (#8274) (#8326)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "384ab70008c59f0e5e9e36973f58a792aaebfa0b",
+      "short": "384ab7000",
+      "subject": "fix(@vben/layouts): show route loading spinner only after a delay to avoid jank on fast navigations (#8325)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "dcc601d7d523e6c99e7828669f7222af340810a0",
+      "short": "dcc601d7d",
+      "subject": "style: fix oxfmt 0.65 format drift on main (#8327)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "f312a2f9f0f1bed735e85a087d95f229d264d671",
+      "short": "f312a2f9f",
+      "subject": "fix(@vben/common-ui): keep auto-height Page from clamping outer flex layout (#8323)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "c26a0897f98ef1ed0e5849956ea0e162664bfede",
+      "short": "c26a0897f",
+      "subject": "fix(@vben-core/form-ui): 字段名与 <form> 固有属性冲突时剥离原生 name（#8214） (#8321)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "62cf6f46650009aa5c06afc98e8d8426ec19d583",
+      "short": "62cf6f466",
+      "subject": "fix(@vben-core/form-ui): 修复嵌套部分更新与重复初始化绑定残留 (#8315)",
+      "verdict": "SAFE",
+      "files": 9,
+      "touched": 6,
+      "conflicted": []
+    },
+    {
+      "sha": "723ee5980f67d8e2e1ce869ab25e4d7254062181",
+      "short": "723ee5980",
+      "subject": "docs(@vben/docs): fix setUserInfo store reference in access guide (#8313)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "cbd855fcf031b99b1fc6fb5d2ae67f72ed28ff53",
+      "short": "cbd855fcf",
+      "subject": "chore(project): dedupe oxc extension recommendation in vscode config (#8311)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "0b8750eafbc5a4bebb6a59e844fb2732ab732901",
+      "short": "0b8750eaf",
+      "subject": "feat(@vben-core/popup-ui): add extra header slot to modal (#8310)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "390efe9f604d7994f82156b89b0a76f61788a5d9",
+      "short": "390efe9f6",
+      "subject": "fix(@vben/preferences): expose full copyright fields in appCopyrightPreferences (#8309)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "142b5442c2270090720a92671a0573cfe6974fa3",
+      "short": "142b5442c",
+      "subject": "feat(@vben-core/shadcn-ui): add Progress primitive with progressbar semantics (#8305)",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "251cde42e5c9add280532cd401235d9e7ad0c55d",
+      "short": "251cde42e",
+      "subject": "feat(tree): 树组件能力优化，增加includeIndeterminate控制参数，支持modelValue仅返回全选节点 & 全选节点与半选节点同时返回； (#8290)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "5bb4aefd5314761843052b1ff4d26fd2c460bb80",
+      "short": "5bb4aefd5",
+      "subject": "chore: fix lint",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "9bfebc17cbf53e935dee83285e1fcaaad4b993a5",
+      "short": "9bfebc17c",
+      "subject": "refactor: 重构 lint 错误处理机制",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "64c22fb7ba2c9dd18d1b317fe3c40dcb529252b1",
+      "short": "64c22fb7b",
+      "subject": "docs: 修正新增语言包指引中的目录路径",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "e3cd9860081cc348b3e96984d7bd5abcf07d8fdb",
+      "short": "e3cd98600",
+      "subject": "docs: 重写新增语言包指南为模块增强三步法",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "58f06c7925eac234f9fee47d14d21f089cbf6f52",
+      "short": "58f06c792",
+      "subject": "refactor(@vben/layouts): user-dropdown 语言切换回调对齐联合类型",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "8a3f5ffb547a88f34da091415e22e69c610c2ecc",
+      "short": "8a3f5ffb5",
+      "subject": "refactor(@vben/plugins): vxe-table 语言映射恢复字面量键约束",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "56f765f25a68a8899d095133b69c25f04a180193",
+      "short": "56f765f25",
+      "subject": "feat: 支持提示弹框内容为空（兼容部分场景只有标题无需内容场景） (#8291)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "dbac4e4c305f549462823f85350a3a20d7536512",
+      "short": "dbac4e4c3",
+      "subject": "feat(tree): 新增 keepParentOnUncheck 属性，取消勾选子节点时保持父节点选中 (#8281)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "1d95f298bdce48a1f3d4cec1ed1f182bfe265268",
+      "short": "1d95f298b",
+      "subject": "fix(@vben/plugins): register echarts GraphicComponent for empty-state text",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "9036bef71bba98bd0deada45eafb9634299eb6a8",
+      "short": "9036bef71",
+      "subject": "fix(@vben-core/layout-ui): keep in-flow footer below page content",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "53b152929846e7abcacd22ee9053eaae3f3bc12a",
+      "short": "53b152929",
+      "subject": "feat(locales): support runtime dynamic language list (#8279)",
+      "verdict": "SAFE",
+      "files": 8,
+      "touched": 8,
+      "conflicted": []
+    },
+    {
+      "sha": "e3369bd63523831abb24a604da7721ba4f8c8db6",
+      "short": "e3369bd63",
+      "subject": "docs: 补充工具、状态管理、缓存模块文档 (#8266)",
+      "verdict": "SAFE",
+      "files": 8,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "de78a87f38d40eb7f442680190c1941f7804b75f",
+      "short": "de78a87f3",
+      "subject": "fix(@vben/vite-config): 修复生产构建下组件库 css 层顺序错误导致样式被覆盖",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "fbd8ffac75420af8b8f86136d83fb6fccbb037df",
+      "short": "fbd8ffac7",
+      "subject": "fix(@vben-core/shadcn-ui): 修复弹窗关闭动画被取消时 closed 事件丢失导致弹窗无法关闭",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "63667e46ee70500aa84b35078e5ffec039480b22",
+      "short": "63667e46e",
+      "subject": "fix(@vben-core/layout-ui): avoid nested sidebar ternary",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "fa2b1ec24358e1e91945be66f437e90bc26d9154",
+      "short": "fa2b1ec24",
+      "subject": "refactor(@vben/common-ui): simplify page content sizing",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "0b9ecbb6c93b8f2ed979ccf7e6514a5ad00455df",
+      "short": "0b9ecbb6c",
+      "subject": "fix(@vben-core/menu-ui): menu badge overflow, font-size & default color (#8244)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "e8d35a7471d4e05c09d27be3f2152722b1a62b3c",
+      "short": "e8d35a747",
+      "subject": "fix(@vben/styles): 修复弹窗内 tooltip 层级被遮挡问题 (#8240)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "f03816668151aae69ab237f4652d85be813a86f3",
+      "short": "f03816668",
+      "subject": "chore: 更新.gitattributes文件配置 (#8178)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "88cc837f6a1178abffdf4127e61be7f1c4b684e3",
+      "short": "88cc837f6",
+      "subject": "build(deps): bump actions/stale from 10 to 11 (#8227)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "98761dce9837fd44f303d1d4bc44f343af23172b",
+      "short": "98761dce9",
+      "subject": "fix(@vben-core/popup-ui): stabilize content popups across routes",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "d3dc081b5d8bad38ff83e5a502426ed950a99368",
+      "short": "d3dc081b5",
+      "subject": "perf: 优化路由动画切换 1、切换出现双页面问题 2、切换出现横向和纵向滚动条问题",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "d0c8c887fd81df716c9f76c18a000d49264982d3",
+      "short": "d0c8c887f",
+      "subject": "docs: document typed popup data contracts",
+      "verdict": "SAFE",
+      "files": 6,
+      "touched": 6,
+      "conflicted": []
+    },
+    {
+      "sha": "f16c780c2b381059f11a8877ee1db0fa983637ef",
+      "short": "f16c780c2",
+      "subject": "refactor(@vben/web-naive): type modal shared data",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "21d9132703e4cb568ebde099e923021bb50c169b",
+      "short": "21d913270",
+      "subject": "feat(@vben-core/popup-ui)!: add typed popup data contracts",
+      "verdict": "SAFE",
+      "files": 16,
+      "touched": 10,
+      "conflicted": []
+    },
+    {
+      "sha": "32495e40b2d2adca452d29617685eeaf3bfb128f",
+      "short": "32495e40b",
+      "subject": "fix(@vben-core/popup-ui): rebind popup api after HMR (#8217)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "cb52807b2711c9a4e3abf7c20376bc1a00ecad5d",
+      "short": "cb52807b2",
+      "subject": "fix(@vben-core/form-ui): correct field slot props (#8216)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "418c16e0939262b3d0037fbd0c378c3ce34c7642",
+      "short": "418c16e09",
+      "subject": "fix(@vben/locales): 修复锁屏弹窗按钮文案歧义 (#8211)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "b04d728249e1dbc6ce5ab1beb33835a92583feeb",
+      "short": "b04d72824",
+      "subject": "fix(@vben-core/form-ui): 兼容 zod v4 的 ZodArray，避免误用 unwrap() 丢失数组外壳导致数组校验失败 (#8207)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "9a5d052fa517b74c790f6422e8cd5141601c4f44",
+      "short": "9a5d052fa",
+      "subject": "fix(@vben-core/composables): lock layout scroll container",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "baea741432ce4e5332a857873be444ec4b7edf15",
+      "short": "baea74143",
+      "subject": "feat(@vben-core/shared): add layout scroll helpers",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "cb6b0a887255139db58b262b09a15cc87e4299e8",
+      "short": "cb6b0a887",
+      "subject": "fix: constrain popper content to available viewport width",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "57e2a54219a0f43eb5faf8747fab75db9358d70c",
+      "short": "57e2a5421",
+      "subject": "fix: add missing Symbol descriptions",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "4db254cd21412fe7c7feacc1ec0b39f88a555dfb",
+      "short": "4db254cd2",
+      "subject": "fix: Tailwindcss v4 new variable shorthand syntax",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "bacfdf5e42c97c27e580fa4206dd75a22c278f0d",
+      "short": "bacfdf5e4",
+      "subject": "perf(@vben-core/form-ui): optimize array field updates",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "decbed20bccc7e173adcbe6c624c26c33986d070",
+      "short": "decbed20b",
+      "subject": "fix(@vben-core/form-ui): harden codec value boundaries",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "2d82505330d30a9bcc6d71fb806e4eb0c7852d61",
+      "short": "2d8250533",
+      "subject": "fix: dropdown menu responsiveness and improve dialog handling (#8187)",
+      "verdict": "SAFE",
+      "files": 7,
+      "touched": 6,
+      "conflicted": []
+    },
+    {
+      "sha": "e6a23479ee93027dc284972a0430fe3a4fed07de",
+      "short": "e6a23479e",
+      "subject": "fix: 修复锁定屏幕和退出登录小部件，位置在 user-dropdown 时，使用快捷键唤出两个模态窗",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "f43de252b52b82f37e3eeb21151e89d66119bc2f",
+      "short": "f43de252b",
+      "subject": "fix: fixed the icon defect which cause to langauge button can not be clicked (#8184)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "24eb67224d56efb76a6bf26995ba6e80d562d676",
+      "short": "24eb67224",
+      "subject": "fix: message/notification demos not auto-dismissing due to wrong duration unit (#8168)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "5318774efe47371031a3c455a64e2ce15164926c",
+      "short": "5318774ef",
+      "subject": "fix: 优化命令执行逻辑，使用串行执行以提高错误可见性",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "68a2717a268400c4420cd8f35cc087733977bd16",
+      "short": "68a2717a2",
+      "subject": "fix: test error",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "6676d962e906c22ad07f65980339bf1d3ae0198a",
+      "short": "6676d962e",
+      "subject": "fix: 修复Vben用户信息中的 homePath 属性定义",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "86e68bdde3baab513a88963f1c33d5d0d529e45e",
+      "short": "86e68bdde",
+      "subject": "docs: 同步后端接入文档示例菜单地址",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "054deae3bb6f2c12199ee60656d4715173299d56",
+      "short": "054deae3b",
+      "subject": "fix: 菜单组件mock数据与实际保持一致",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "930597c605c879d63e995af6e632962448e694be",
+      "short": "930597c60",
+      "subject": "docs: 更新新增语言包的说明",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "41c20a43aff4d0b3c795c358241fd1a588e45996",
+      "short": "41c20a43a",
+      "subject": "docs: 更正语言使用示例,确保可用",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "fe65d548beab2490013b56539d01da4e24ebdff8",
+      "short": "fe65d548b",
+      "subject": "docs: 修复英文语言文件路径错误",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "6910c691f79f704e28ddcdf5b657c4a4e038f4f5",
+      "short": "6910c691f",
+      "subject": "修复动画导致的白屏Bug (#8148)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "b79b82ecf00b9985e565ddeb49a5141b5a5de716",
+      "short": "b79b82ecf",
+      "subject": "feat: fixed the preference will hide all other button theme/timezone/lanague etc (#8147)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "91a2e80be8068758420d6d0dd8a65d7f8e9bb979",
+      "short": "91a2e80be",
+      "subject": "fix: 优化代码格式，合并类型声明",
+      "verdict": "SAFE",
+      "files": 8,
+      "touched": 5,
+      "conflicted": []
+    },
+    {
+      "sha": "819ddd4ebbf1faec4ee3f928feaf026f62514eda",
+      "short": "819ddd4eb",
+      "subject": "fix(style): 添加no-invalid-position-declaration规则到stylelint配置",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "45c3776ffd4112ce1be4ab7bec30cf48702103bb",
+      "short": "45c3776ff",
+      "subject": "chore: update pnpm v11.12.0",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "8b7c245bc7a2346764d98d26003a2faf67a98182",
+      "short": "8b7c245bc",
+      "subject": "fix: 修复首选项导航栏宽度问题 (#8136)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "e416de3290e0c461dfd3dd9bb6325da0f1869efa",
+      "short": "e416de329",
+      "subject": "fix: fixed defects of router",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "14d03a1c2d2d22247cbfbd309c971f6bf294d66a",
+      "short": "14d03a1c2",
+      "subject": "fix: 统一BasicUserInfo (#8133)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "9769c11de511729cb4d3b6af9fc284d292eddfd7",
+      "short": "9769c11de",
+      "subject": "fix(style): 修复偏好设置功能tab栏宽度未自适应问题 (#8132)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "cae47e8c7f40323c7c6d9b6dfff094d8a2e182f2",
+      "short": "cae47e8c7",
+      "subject": "fix(style): 修复偏好设置功能tab栏宽度未自适应问题",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "88918aad101f31ce7f77766df62ef53f20470e15",
+      "short": "88918aad1",
+      "subject": "docs: fix typo of env demo (#8129)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "75c3a7214b890af8794a00ff9f05ff66307cfbd0",
+      "short": "75c3a7214",
+      "subject": "docs: update default home path perferences (#8121)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "71bcabd118e376bb7b107da707008da2546580d2",
+      "short": "71bcabd11",
+      "subject": "docs: update nitro mock server url (#8119)",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "77468ce9a603bceb3a14d014372a8f6a4451ec75",
+      "short": "77468ce9a",
+      "subject": "docs: 路由文档示例代码同步路由组织新规范 (#8114)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "8779c00670ff9fd44793c17f5562d220ffb11adf",
+      "short": "8779c0067",
+      "subject": "fix: 修复homePath的路径 (#8110)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "61f1b533253263ff047209d3e67eaaa95ca7f19c",
+      "short": "61f1b5332",
+      "subject": "fix: 修改默认首页，以适配router重构",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "5da38ccded786b81cc7e997616bd879c97cf30a8",
+      "short": "5da38ccde",
+      "subject": "fix: 调整mock默认路由 (#8108)",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "9b356d731d13ae166034a31845519745e67618d7",
+      "short": "9b356d731",
+      "subject": "build(deps): bump actions/checkout from 6 to 7 (#8080)",
+      "verdict": "SAFE",
+      "files": 6,
+      "touched": 6,
+      "conflicted": []
+    },
+    {
+      "sha": "7182405d24f5c46d90326d7333530b73f3174a65",
+      "short": "7182405d2",
+      "subject": "fix: 修复弹框自定义宽度 class 被默认 max-w 覆盖的问题 (#8100)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "d7d6d2e33732b306910dc34e5177b09d2a0f8c0f",
+      "short": "d7d6d2e33",
+      "subject": "fix: lint issue from a8c3729 (#8098)",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 5,
+      "conflicted": []
+    },
+    {
+      "sha": "5ed867eb955bfe139c112a7d4eef18d2eb40aca5",
+      "short": "5ed867eb9",
+      "subject": "feat: 优化禁用的开关组件也可以查看help帮助信息",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "ae5bd3afc502ae20a27405ef03e8e1cb603279e0",
+      "short": "ae5bd3afc",
+      "subject": "feat: 首选项导航栏选项标题过长时显示省略号，且增加聚焦时文字提示",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "794edd419e76dc73fec047b2321d451596c0be04",
+      "short": "794edd419",
+      "subject": "fix: add includes in mock tsconfig (#8085)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "9a284ee3859ccf1cdc640763abfccebc158a5dc3",
+      "short": "9a284ee38",
+      "subject": "style: 处理modal设置class=\"md:w-5/12\"格式时Fullscreen时无法最大化问题 (#8084)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "e031457271aa83d1c49c14d1477724e813162ec0",
+      "short": "e03145727",
+      "subject": "fix: add missing imports (#8082)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "dc3865f77872ad3ece20717890b0b74d0d75b94a",
+      "short": "dc3865f77",
+      "subject": "fix: 优化 lint 执行策略并修复 pre-commit 依赖解析",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "45399d0299ff8cc0d32c68dc3b78e6115f0197aa",
+      "short": "45399d029",
+      "subject": "fix(@vben-core/shadcn-ui): 补全 ScrollArea onScroll 滚动事件透传 (#8069)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "782421955755fe4784b83a9459eb2abd02c4445c",
+      "short": "782421955",
+      "subject": "fix: 修正AppPreferences中defaultAvatar、dynamicTitle注释 (#8060)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "dd4afec7ed3c2c63075ea5de0f0bee1b69bca6cb",
+      "short": "dd4afec7e",
+      "subject": "feat: workbench公共组件增加支持slot方式进行自定义",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "ebebb42625d56cc45d324cee2f5375480eb6726e",
+      "short": "ebebb4262",
+      "subject": "feat: 1、FieldMappingTime拆解独立FieldMappingTimeItem+集合形式，方便单独对象定义; 2、表单submitOnChange增加changeDebouncedTime防抖处理，允许自定义防抖周期; 3、handleValuesChange事件set增加cloneDeep，防止对象值污染;",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "ad3f996bdbace9be9f9856e6cff9f4b274c76dec",
+      "short": "ad3f996bd",
+      "subject": "fix(@vben/common-ui): prevent footer slot from overlapping content when Page contains Grid (#8056)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "fcf726f953d8d4c5dd5793ce425f38bfc51bf34a",
+      "short": "fcf726f95",
+      "subject": "fix: 修复Tree组件不支持半选的问题（子节点全选时父节点选中图标为勾选状态，子节点部分选中时父节点图标为减号，也就是版勾选状态，子节点未被选中时，父节点不被选中） (#8050)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "16ebc67796431630d44f3e7de3ac159ffe803665",
+      "short": "16ebc6779",
+      "subject": "feat: fixed useScrollLock() can not be unlock",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "6b109c9ae6dce396b5bf93ede068bcacc0929de8",
+      "short": "6b109c9ae",
+      "subject": "fix: fixed regression of confirm",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "160114c5e0d1ff0140674dce20c28162d1f70b5f",
+      "short": "160114c5e",
+      "subject": "fix: select and user-dropdown (#8042)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "5c9daab2ffc97c87a7e6575f8d62abffe9ce1e8d",
+      "short": "5c9daab2f",
+      "subject": "fix(style): 1.修复ToggleGroupItem边框样式问题 2.修复用户头像下拉框Badge背景颜色",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "c2a85f4ec2b7175ec4bec6600860c2957323c710",
+      "short": "c2a85f4ec",
+      "subject": "feat: support unlocking scroll when modal dialog closes",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "8e0564cc42359de59da1a32153d8789d98894390",
+      "short": "8e0564cc4",
+      "subject": "chore: node v24",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "017b3c3fcef1649383f2dd06b63db19094cdc7d8",
+      "short": "017b3c3fc",
+      "subject": "ci: bump actions/stale from 9 to 10",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "126275b4178f0cd78587ca39ad4274f7a9e6be57",
+      "short": "126275b41",
+      "subject": "ci: bump dessant/lock-threads from 5 to 6",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "bc908e29ebc2026d26186e9755f8f607464d9124",
+      "short": "bc908e29e",
+      "subject": "ci: bump amannn/action-semantic-pull-request from 5 to 6",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "c816591b6962557be41ded2664137da560f076ae",
+      "short": "c816591b6",
+      "subject": "fix: modal 下拉等不能选中",
+      "verdict": "SAFE",
+      "files": 4,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "ce495d67a045c1d88edafaeed81d25cc26069049",
+      "short": "ce495d67a",
+      "subject": "feat: 同步 antdv-next 的组件",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "748b182e440863711dc9624924e92440f5ddc4d3",
+      "short": "748b182e4",
+      "subject": "fix: workflow (#8013)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "6b7cb7b1fc4a0a565c506720dfc1469374fc1559",
+      "short": "6b7cb7b1f",
+      "subject": "feat: fixed the regression of changing Menu to MenuUI",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 4,
+      "conflicted": []
+    },
+    {
+      "sha": "d90d45a12860eb617df4178ccb1b77bc3ce3fd1a",
+      "short": "d90d45a12",
+      "subject": "fix: fixed modal freeze issue",
+      "verdict": "SAFE",
+      "files": 3,
+      "touched": 3,
+      "conflicted": []
+    },
+    {
+      "sha": "0328594747abd46811f7ac16e805aab5a5a75b19",
+      "short": "032859474",
+      "subject": "feat: fixed the overlay layer can not work with reka-ui",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "cc60ca95927d38a29b475c6a9b73821b9599dbaa",
+      "short": "cc60ca959",
+      "subject": "feat: fixed the defects the scrollbar disapear when modal close",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "79707a2ebd4bc4f786d4a9adf7ac7186827558fd",
+      "short": "79707a2eb",
+      "subject": "feat: fixed regression of modal for element plus (#7999)",
+      "verdict": "SAFE",
+      "files": 6,
+      "touched": 6,
+      "conflicted": []
+    },
+    {
+      "sha": "40101911f074ba9fbfd62003e01b95d5c2ba420a",
+      "short": "40101911f",
+      "subject": "style: format naive styles",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "e5f9106caa97240888015f112916bdd2b77724b5",
+      "short": "e5f9106ca",
+      "subject": "feat(@core/form-ui): 新增 useVbenForm 数组编辑器 VbenFormFieldArray",
+      "verdict": "SAFE",
+      "files": 8,
+      "touched": 6,
+      "conflicted": []
+    },
+    {
+      "sha": "108d7ff335e56c14e24519b360aef764de504771",
+      "short": "108d7ff33",
+      "subject": "chore: add commitlint config declaration (#7968)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "1d6842fa69326aea980f16aab62af6df5c837234",
+      "short": "1d6842fa6",
+      "subject": "build: change runtime config asset naming strategy for PWA compatibility (#7963)",
+      "verdict": "SAFE",
+      "files": 5,
+      "touched": 5,
+      "conflicted": []
+    },
+    {
+      "sha": "d6a9eaf9e9760a4509b04bcef4e7a16ebe987df8",
+      "short": "d6a9eaf9e",
+      "subject": "fix: 修复 web-naive 表单页 Input 输入 _ 不显示的问题 (#7962) (#7965)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "f7540c119bf9594a7cafea82b32bdeed781b9f22",
+      "short": "f7540c119",
+      "subject": "fix: 修复 useVbenModal useVbenDrawer 传入参数失效的问题 (#7964)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "acf289381e8a5ac651846fabef13726119e585ee",
+      "short": "acf289381",
+      "subject": "fix(@vben-core/popup-ui): modal 响应式适配，支持视口自适应 (#7951)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "e98f0b755854a56b27f718026ba8f1985127f538",
+      "short": "e98f0b755",
+      "subject": "fix: 移动端禁用混合布局菜单拆分 (#7949)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "cd86de54e1d88d79ac399eeb943aa9dc826d9803",
+      "short": "cd86de54e",
+      "subject": "fix(preferences): 修复主题等个性化信息持久化被初始化配置覆盖 (#7948)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "c066889c377904b52cd707bd96e163f24d926900",
+      "short": "c066889c3",
+      "subject": "Fix: 在isMobile=true时无法自定义Drawer的class问题 (#7941)",
+      "verdict": "SAFE",
+      "files": 2,
+      "touched": 2,
+      "conflicted": []
+    },
+    {
+      "sha": "6b81d1b0d5c178703a221726c39dc62c7145d0fd",
+      "short": "6b81d1b0d",
+      "subject": "fix: preferences-button click to show setting drawer (#7938)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "126b33687a416b976b751329b3c2987fc03694f3",
+      "short": "126b33687",
+      "subject": "chore: vite config tsconfig include (#7936)",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    },
+    {
+      "sha": "9b54e50510e0611499aab2b9d5bb8529f5bc4cc0",
+      "short": "9b54e5051",
+      "subject": "fix: 修正vxtable不存在formConfig时，直接变更data失效问题",
+      "verdict": "SAFE",
+      "files": 1,
+      "touched": 1,
+      "conflicted": []
+    }
+  ],
+  "RISKY": [
+    {
+      "sha": "96582a620758e53ff6c1ab81d4908f838dafef0d",
+      "short": "96582a620",
+      "subject": "feat(@vben/locales): add Arabic ar-EG language pack (#8547)",
+      "verdict": "RISKY",
+      "files": 37,
+      "touched": 22,
+      "conflicted": [
+        "apps/web-antd/src/views/_core/authentication/register.vue",
+        "playground/src/app.vue",
+        "playground/src/locales/index.ts",
+        "playground/src/views/_core/authentication/register.vue"
+      ]
+    },
+    {
+      "sha": "e726bc92780c1023c2393042871470d413ad79dc",
+      "short": "e726bc927",
+      "subject": "feat: share app-defined locales across core UI and library adapters (#8525)",
+      "verdict": "RISKY",
+      "files": 74,
+      "touched": 57,
+      "conflicted": [
+        "apps/web-antd/package.json",
+        "apps/web-antd/src/api/request.ts",
+        "packages/effects/layouts/src/basic/layout.vue",
+        "playground/package.json",
+        "playground/src/api/request.ts",
+        "playground/src/app.vue",
+        "playground/src/bootstrap.ts",
+        "playground/src/locales/index.ts",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "7cefc0f3bec5b30443289078b1a69124ac002886",
+      "short": "7cefc0f3b",
+      "subject": "feat(@vben/plugins): segmented layout for the vxe grid search form and table body (#8524)",
+      "verdict": "RISKY",
+      "files": 25,
+      "touched": 14,
+      "conflicted": [
+        "playground/src/locales/langs/en-US/examples.json",
+        "playground/src/locales/langs/zh-CN/examples.json",
+        "playground/src/router/routes/modules/examples.ts"
+      ]
+    },
+    {
+      "sha": "099d612a240217210c80845f1cc8eb6d673035c3",
+      "short": "099d612a2",
+      "subject": "feat: wrap third-party library styles in cascade layers (#8519)",
+      "verdict": "RISKY",
+      "files": 13,
+      "touched": 10,
+      "conflicted": [
+        "apps/web-antd/src/adapter/component/index.ts"
+      ]
+    },
+    {
+      "sha": "f9af1af6fb5fa75715c4d5db88e99accfa420b50",
+      "short": "f9af1af6f",
+      "subject": "fix: clean up Tailwind configuration and utility merging (#8518)",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 7,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "53b47f8ce99ecea11aa04c9c876a2f18c479838f",
+      "short": "53b47f8ce",
+      "subject": "fix(@vben/vsh): fail check-dep on findings and gate it in CI (#8506)",
+      "verdict": "RISKY",
+      "files": 11,
+      "touched": 9,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "26706d65c9401a7818cf83369081c26b68990ef7",
+      "short": "26706d65c",
+      "subject": "feat: enable typecheck across all workspace packages (#8482)",
+      "verdict": "RISKY",
+      "files": 88,
+      "touched": 82,
+      "conflicted": [
+        "apps/web-antd/package.json",
+        "packages/effects/common-ui/src/components/icon-picker/types.ts",
+        "playground/package.json",
+        "playground/src/views/demos/features/icons/index.vue",
+        "playground/tsconfig.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "0b863783ef9dfba3945c4c1f5085e81c051a6b43",
+      "short": "0b863783e",
+      "subject": "refactor: migrate lint toolchain to oxc locked pairing (#8481)",
+      "verdict": "RISKY",
+      "files": 182,
+      "touched": 140,
+      "conflicted": [
+        "apps/web-antd/src/adapter/component/index.ts",
+        "apps/web-antd/src/main.ts",
+        "apps/web-antd/src/router/guard.ts",
+        "internal/lint-configs/oxlint-config/src/configs/unicorn.ts",
+        "internal/lint-configs/oxlint-config/src/configs/vue.ts",
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible-params.vue",
+        "playground/__tests__/e2e/common/auth.ts",
+        "playground/src/adapter/component/index.ts",
+        "playground/src/api/examples/download.ts",
+        "playground/src/router/guard.ts",
+        "playground/src/views/examples/form/api.vue",
+        "playground/src/views/system/user/data.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "0d37806bc0b15c7536d18e141764b13243223606",
+      "short": "0d37806bc",
+      "subject": "chore: 升级 vxe-table 和 vxe-pc-ui 至最新版本 (#8466)",
+      "verdict": "RISKY",
+      "files": 5,
+      "touched": 5,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "ed923178e9fee31c5b1f8c1947c1c7575c5a44f0",
+      "short": "ed923178e",
+      "subject": "chore: fix ascending-order lint errors on main (#8463)",
+      "verdict": "RISKY",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "a0c3466f4a354d0329806a931212880ac2f0939b",
+      "short": "a0c3466f4",
+      "subject": "fix: keep IconPicker on a single v-model contract and bridge protocols in form adapters (#8459)",
+      "verdict": "RISKY",
+      "files": 10,
+      "touched": 8,
+      "conflicted": [
+        "apps/web-antd/src/adapter/form.ts",
+        "packages/effects/common-ui/src/components/icon-picker/types.ts",
+        "playground/src/adapter/form.ts"
+      ]
+    },
+    {
+      "sha": "bd7b04d28a4c7ea87cae72b549d3eecff4643e1e",
+      "short": "bd7b04d28",
+      "subject": "chore: 升级项目依赖并更新拼写词典",
+      "verdict": "RISKY",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "61c07936c73b88fbcd1295958f443493cba825fc",
+      "short": "61c07936c",
+      "subject": "feat: add dictionary store with cache, preload and management demo (#8442)",
+      "verdict": "RISKY",
+      "files": 41,
+      "touched": 14,
+      "conflicted": [
+        "playground/src/adapter/vxe-table.ts",
+        "playground/src/api/core/index.ts",
+        "playground/src/api/system/index.ts",
+        "playground/src/api/system/user.ts",
+        "playground/src/bootstrap.ts",
+        "playground/src/locales/langs/en-US/system.json",
+        "playground/src/locales/langs/zh-CN/system.json",
+        "playground/src/router/guard.ts",
+        "playground/src/router/routes/modules/system.ts",
+        "playground/src/views/system/user/data.ts"
+      ]
+    },
+    {
+      "sha": "4634655c621338abd97386350e5dc3d9119dab2c",
+      "short": "4634655c6",
+      "subject": "fix: 双列菜单二级面板与占位宽度不同源，导致遮挡正文 (#8434)",
+      "verdict": "RISKY",
+      "files": 6,
+      "touched": 4,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue",
+        "packages/effects/layouts/src/basic/layout.vue"
+      ]
+    },
+    {
+      "sha": "c5204a69b8374682c59cb35e7a43d474cf125a82",
+      "short": "c5204a69b",
+      "subject": "fix(apps): 登出时若已在登录页，redirect 会逐跳嵌套把 URL 撑长 (#8417)",
+      "verdict": "RISKY",
+      "files": 7,
+      "touched": 6,
+      "conflicted": [
+        "apps/web-antd/src/store/auth.ts",
+        "playground/src/store/auth.ts"
+      ]
+    },
+    {
+      "sha": "07def746ab2ddb9739909c38b42a66bd96985144",
+      "short": "07def746a",
+      "subject": "fix: declare model defaults to fix formatting checks (#8407)",
+      "verdict": "RISKY",
+      "files": 19,
+      "touched": 19,
+      "conflicted": [
+        "packages/effects/layouts/src/widgets/preferences/blocks/layout/sidebar.vue"
+      ]
+    },
+    {
+      "sha": "1abb1d5f707189caef312c885c63dc7aa60594b1",
+      "short": "1abb1d5f7",
+      "subject": "feat(@vben-core/form-ui): 新增 useCustomFieldValue 支持自定义控件取值",
+      "verdict": "RISKY",
+      "files": 10,
+      "touched": 6,
+      "conflicted": [
+        "playground/src/views/examples/form/custom.vue"
+      ]
+    },
+    {
+      "sha": "d7768e8a46bf414f614dc61d2394cd8203d57eb8",
+      "short": "d7768e8a4",
+      "subject": "feat: add menu mode to CellOperation renderer (#8393)",
+      "verdict": "RISKY",
+      "files": 5,
+      "touched": 4,
+      "conflicted": [
+        "playground/src/adapter/vxe-table.ts",
+        "playground/src/views/examples/vxe-table/viewed.vue"
+      ]
+    },
+    {
+      "sha": "3f2d8bc1f2586a79f83d7b79c79ba818f800846a",
+      "short": "3f2d8bc1f",
+      "subject": "feat(@vben-core/form-ui): support grouped schema for collapsible sections (#8379)",
+      "verdict": "RISKY",
+      "files": 19,
+      "touched": 10,
+      "conflicted": [
+        "playground/src/views/examples/form/collapsible.vue"
+      ]
+    },
+    {
+      "sha": "d4b2b02c54175746ab96eda7e0c83a9574b7fca6",
+      "short": "d4b2b02c5",
+      "subject": "fix(form): bind rich editor through modelValue (#8347)",
+      "verdict": "RISKY",
+      "files": 4,
+      "touched": 2,
+      "conflicted": [
+        "playground/src/adapter/form.ts"
+      ]
+    },
+    {
+      "sha": "16ba48470a87fa0fc972254d804d61a5f9fa40c3",
+      "short": "16ba48470",
+      "subject": "chore: bump versions (#8316)",
+      "verdict": "RISKY",
+      "files": 98,
+      "touched": 45,
+      "conflicted": [
+        "apps/web-antd/package.json",
+        "playground/package.json"
+      ]
+    },
+    {
+      "sha": "728ba5f5744b5c2de3850a99bff5afe0b9872198",
+      "short": "728ba5f57",
+      "subject": "feat(@vben/layouts): make user dropdown avatar dot configurable (#8314)",
+      "verdict": "RISKY",
+      "files": 4,
+      "touched": 3,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "0750bb01762680fa8df744ebfa20c3125b56e46a",
+      "short": "0750bb017",
+      "subject": "test(@vben-core/popup-ui): add modal mouse and keyboard regression tests (#8306)",
+      "verdict": "RISKY",
+      "files": 6,
+      "touched": 5,
+      "conflicted": [
+        "apps/web-antd/src/api/core/auth.ts"
+      ]
+    },
+    {
+      "sha": "bb35b13eb0a8f1fd8da93de8872f3d069d4626cc",
+      "short": "bb35b13eb",
+      "subject": "fix(@vben-core/layout-ui): preserve content sizing across footer modes (#8304)",
+      "verdict": "RISKY",
+      "files": 4,
+      "touched": 2,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
+      ]
+    },
+    {
+      "sha": "702d7ea7ee5eea379a4dcce1013e88083f2f6c13",
+      "short": "702d7ea7e",
+      "subject": "refactor(@vben-core/typings): 语言类型改为可声明合并扩展的接口注册表",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 11,
+      "conflicted": [
+        "playground/package.json",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "522a83b2fb00dbe357b2e165bc73a0a8b29c2847",
+      "short": "522a83b2f",
+      "subject": "fix(@vben-core/layout-ui): add overlay viewport height fallback",
+      "verdict": "RISKY",
+      "files": 7,
+      "touched": 5,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
+      ]
+    },
+    {
+      "sha": "c6e196f1d2b4a538f7a8cc795bed4822cb86daf2",
+      "short": "c6e196f1d",
+      "subject": "docs: fix broken star history chart (#8254)",
+      "verdict": "RISKY",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "README.md"
+      ]
+    },
+    {
+      "sha": "aa361141812ba47a5bcf255b707afd1d920124d8",
+      "short": "aa3611418",
+      "subject": "fix(@vben-core/layout-ui): address layout review findings",
+      "verdict": "RISKY",
+      "files": 11,
+      "touched": 8,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
+      ]
+    },
+    {
+      "sha": "89c05f827412ab78e5d4dff482c572e2e2af0a26",
+      "short": "89c05f827",
+      "subject": "refactor(@vben-core/layout-ui): move layout sizing and scrolling to CSS",
+      "verdict": "RISKY",
+      "files": 7,
+      "touched": 7,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
+      ]
+    },
+    {
+      "sha": "51ce0ecdd6b1c3f3afe45d7f061aa6f4d981eb71",
+      "short": "51ce0ecdd",
+      "subject": "feat(@vben-core/form-ui): support labelWidth auto alignment (#8245)",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 9,
+      "conflicted": [
+        "playground/src/locales/langs/en-US/examples.json",
+        "playground/src/locales/langs/zh-CN/examples.json",
+        "playground/src/router/routes/modules/examples.ts"
+      ]
+    },
+    {
+      "sha": "2c1e643ab9d12153f440cbe94acb69c7b7a9023c",
+      "short": "2c1e643ab",
+      "subject": "fix: 调整lint执行顺序",
+      "verdict": "RISKY",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "internal/lint-configs/oxlint-config/src/configs/unicorn.ts"
+      ]
+    },
+    {
+      "sha": "9f5b1cd9fbc7ee1747491a99317a6239634b68d3",
+      "short": "9f5b1cd9f",
+      "subject": "fix(@vben-core/form-ui)!: group field slot component props (#8215)",
+      "verdict": "RISKY",
+      "files": 19,
+      "touched": 12,
+      "conflicted": [
+        "playground/src/views/demos/badge/index.vue",
+        "playground/src/views/examples/form/custom.vue",
+        "playground/src/views/examples/form/modules/two-fields.vue",
+        "playground/src/views/system/role/modules/form.vue",
+        "playground/src/views/system/user/modules/form.vue"
+      ]
+    },
+    {
+      "sha": "44483db9af07997a83abacefcf3fc7372f203bb4",
+      "short": "44483db9a",
+      "subject": "fix(project): 修复弹窗中表单上传组件预览图片层级问题 (#8205)",
+      "verdict": "RISKY",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "playground/src/adapter/component/index.ts"
+      ]
+    },
+    {
+      "sha": "fbf0cebf4bf010dac4dd34eaf1f218bc85d39edb",
+      "short": "fbf0cebf4",
+      "subject": "style: 优化 vxe-table 类型组织结构，将 viewed-row 功能域相关类型进行模块化拆分，由全局类型声明调整为功能目录内聚管理，避免公共 types 文件持续膨胀。 (#8204)",
+      "verdict": "RISKY",
+      "files": 7,
+      "touched": 4,
+      "conflicted": [
+        "packages/effects/plugins/src/vxe-table/use-viewed-row.ts"
+      ]
+    },
+    {
+      "sha": "aaf0da582c4f01f6cc138a3592e70af365b2ef06",
+      "short": "aaf0da582",
+      "subject": "fix(@vben-core/layout-ui): stabilize internal layout scrolling",
+      "verdict": "RISKY",
+      "files": 5,
+      "touched": 3,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
+      ]
+    },
+    {
+      "sha": "255a76d79a6adc09006baf8edba31cfb825c1b5b",
+      "short": "255a76d79",
+      "subject": "feat: canonical tailwind class",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 10,
+      "conflicted": [
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible-params.vue"
+      ]
+    },
+    {
+      "sha": "dcdbfe5dfc3c2b242f43950dff9ac4e97120a4ca",
+      "short": "dcdbfe5df",
+      "subject": "fix(@vben-core/form-ui): restore lock screen form submission (#8195)",
+      "verdict": "RISKY",
+      "files": 13,
+      "touched": 8,
+      "conflicted": [
+        "playground/src/views/examples/form/value-format.vue"
+      ]
+    },
+    {
+      "sha": "0542b509ca20da477d003f7c878692287d8f6875",
+      "short": "0542b509c",
+      "subject": "chore: bump versions (#8192)",
+      "verdict": "RISKY",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "0a45cb41fb7ca949c45dbfbb4fd39d8a9b48c9cf",
+      "short": "0a45cb41f",
+      "subject": "fix: 添加 StyleProvider 以支持 Tailwind 样式覆盖;移除 InputNumber 组件的宽度样式，优化组件适配;antdv 暂不支持",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 11,
+      "conflicted": [
+        "playground/src/adapter/component/index.ts",
+        "playground/src/app.vue"
+      ]
+    },
+    {
+      "sha": "517a42ec056b04e56bc75ec3ea16596c683326ee",
+      "short": "517a42ec0",
+      "subject": "perf(@vben-core/form-ui): benchmark form hot paths",
+      "verdict": "RISKY",
+      "files": 8,
+      "touched": 4,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "98dea92225ee53006321ad451276e3b6db2194e9",
+      "short": "98dea9222",
+      "subject": "feat(@vben-core/form-ui): add typed form value codecs (#8189)",
+      "verdict": "RISKY",
+      "files": 43,
+      "touched": 33,
+      "conflicted": [
+        "apps/web-antd/src/adapter/form.ts",
+        "apps/web-antd/src/adapter/vxe-table.ts",
+        "playground/src/adapter/form.ts",
+        "playground/src/adapter/vxe-table.ts",
+        "playground/src/views/examples/form/basic.vue",
+        "playground/src/views/examples/form/custom.vue",
+        "playground/src/views/examples/form/value-format.vue",
+        "playground/src/views/examples/vxe-table/form.vue",
+        "playground/src/views/system/menu/modules/form.vue",
+        "playground/src/views/system/role/list.vue",
+        "playground/src/views/system/user/list.vue"
+      ]
+    },
+    {
+      "sha": "28757fb9c8d15fb471e86c647e8a4a568f7a282f",
+      "short": "28757fb9c",
+      "subject": "refactor(@vben-core/form-ui): migrate to Zod 4 and TanStack Form (#8176)",
+      "verdict": "RISKY",
+      "files": 81,
+      "touched": 62,
+      "conflicted": [
+        "apps/web-antd/src/adapter/form.ts",
+        "apps/web-antd/src/views/_core/authentication/register.vue",
+        "apps/web-antd/src/views/_core/profile/password-setting.vue",
+        "playground/src/adapter/form.ts",
+        "playground/src/views/_core/authentication/register.vue",
+        "playground/src/views/_core/profile/password-setting.vue",
+        "playground/src/views/examples/drawer/form-drawer-demo.vue",
+        "playground/src/views/examples/form/basic.vue",
+        "playground/src/views/examples/form/collapsible.vue",
+        "playground/src/views/examples/form/custom.vue",
+        "playground/src/views/examples/form/rules.vue",
+        "playground/src/views/examples/form/scroll-to-error-test.vue",
+        "playground/src/views/examples/modal/form-modal-demo.vue",
+        "playground/src/views/system/dept/modules/form.vue",
+        "playground/src/views/system/menu/modules/form.vue",
+        "playground/src/views/system/role/modules/form.vue",
+        "playground/src/views/system/user/modules/form.vue",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "6b6708bcf28aa9dd87c53c879c7dfd73708c915d",
+      "short": "6b6708bcf",
+      "subject": "fix: 修复点击退出图标确认后不能退出 && 图标排序等数组字段需顺序敏感比较 (#8179)",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 11,
+      "conflicted": [
+        "playground/src/layouts/basic.vue",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "dd8307dfe536a060eb28720d808884e4f78e9c04",
+      "short": "dd8307dfe",
+      "subject": "chore: update dependencies and refactor command execution",
+      "verdict": "RISKY",
+      "files": 4,
+      "touched": 4,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "d0c327e037cd07eb4dc4fc300a456f6f19e0420c",
+      "short": "d0c327e03",
+      "subject": "chore: update pnpm v11.15.1",
+      "verdict": "RISKY",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "f840d235ef6357e925029f9dcdae6ed8eccea8f7",
+      "short": "f840d235e",
+      "subject": "feat: 偏好设置小部件支持位置选择与拖拽排序",
+      "verdict": "RISKY",
+      "files": 21,
+      "touched": 20,
+      "conflicted": [
+        "apps/web-antd/src/layouts/basic.vue",
+        "packages/effects/layouts/src/basic/layout.vue",
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "0cd87c170f48e17e7d0bc98ed2623f61a2728971",
+      "short": "0cd87c170",
+      "subject": "feat: 顶栏按钮支持位置选择（header/user-dropdown/none）",
+      "verdict": "RISKY",
+      "files": 15,
+      "touched": 15,
+      "conflicted": [
+        "apps/web-antd/src/layouts/basic.vue"
+      ]
+    },
+    {
+      "sha": "8ac66a96bc86966657323879eaf46d6ced87b2fd",
+      "short": "8ac66a96b",
+      "subject": "fix: 修复弹窗中使用裁剪图片会出现层级问题 (#8156)",
+      "verdict": "RISKY",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "apps/web-antd/src/adapter/component/index.ts",
+        "playground/src/adapter/component/index.ts"
+      ]
+    },
+    {
+      "sha": "81619b6090bc32684a64e3f3adcb835b3b68828b",
+      "short": "81619b609",
+      "subject": "fix(lint): align eslint and oxlint rules (#8118)",
+      "verdict": "RISKY",
+      "files": 4,
+      "touched": 4,
+      "conflicted": [
+        "internal/lint-configs/oxlint-config/src/configs/vue.ts"
+      ]
+    },
+    {
+      "sha": "fdf2abb7028cff75a0ffc9e02bd9c9ce86d8a47b",
+      "short": "fdf2abb70",
+      "subject": "refactor: 修改form-field-array支持dependencies",
+      "verdict": "RISKY",
+      "files": 11,
+      "touched": 7,
+      "conflicted": [
+        "playground/src/router/routes/modules/examples.ts"
+      ]
+    },
+    {
+      "sha": "9d36b34c4c3535077db18e1dec8b42d1bc0a3348",
+      "short": "9d36b34c4",
+      "subject": "docs: 修复错误的注释说明",
+      "verdict": "RISKY",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "14bb94245cedc735654ea84742b2f61fe68bff2c",
+      "short": "14bb94245",
+      "subject": "feat: 新增logo铺满显示和是否显示text配置 (#8102)",
+      "verdict": "RISKY",
+      "files": 8,
+      "touched": 8,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue",
+        "packages/effects/layouts/src/basic/layout.vue"
+      ]
+    },
+    {
+      "sha": "31c31b914bab1d26939bac9ac951d590eb7cb680",
+      "short": "31c31b914",
+      "subject": "feat: fix check error (#8094)",
+      "verdict": "RISKY",
+      "files": 6,
+      "touched": 6,
+      "conflicted": [
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible-params.vue",
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible.vue",
+        "packages/@core/ui-kit/shadcn-ui/src/components/expandable-arrow/expandable-arrow.vue",
+        "packages/effects/layouts/src/widgets/preferences/blocks/layout/sidebar.vue",
+        "playground/src/views/examples/form/modules/two-fields.vue"
+      ]
+    },
+    {
+      "sha": "f00a8812952076235603ffb5641ff6c469b10de8",
+      "short": "f00a88129",
+      "subject": "refactor(@vben/access): 重构路由的重定向逻辑",
+      "verdict": "RISKY",
+      "files": 23,
+      "touched": 23,
+      "conflicted": [
+        "apps/web-antd/src/router/routes/modules/dashboard.ts",
+        "apps/web-antd/src/router/routes/modules/vben.ts",
+        "playground/src/router/routes/modules/dashboard.ts",
+        "playground/src/router/routes/modules/demos.ts",
+        "playground/src/router/routes/modules/examples.ts",
+        "playground/src/router/routes/modules/system.ts",
+        "playground/src/router/routes/modules/vben.ts"
+      ]
+    },
+    {
+      "sha": "a8c3729850dd31a8155303e8923a4e7e95dc0a93",
+      "short": "a8c372985",
+      "subject": "feat: add ICP filing number to copyright across app",
+      "verdict": "RISKY",
+      "files": 11,
+      "touched": 11,
+      "conflicted": [
+        "apps/web-antd/src/preferences.ts",
+        "playground/src/preferences.ts"
+      ]
+    },
+    {
+      "sha": "dc3466d77a0cd7576bf98b2862ad4115e4ebefca",
+      "short": "dc3466d77",
+      "subject": "refactor: 将 unicorn / TypeScript 规则迁移至 oxlint，并完善 oxfmt 配置 (#8067)",
+      "verdict": "RISKY",
+      "files": 24,
+      "touched": 24,
+      "conflicted": [
+        "internal/lint-configs/eslint-config/src/configs/unicorn.ts",
+        "internal/lint-configs/eslint-config/src/configs/vue.ts",
+        "internal/lint-configs/oxlint-config/src/configs/unicorn.ts",
+        "packages/effects/plugins/src/vxe-table/use-viewed-row.ts",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "769791351fcc2ab0e947547c5f62310cf878e594",
+      "short": "769791351",
+      "subject": "chore: update deps && lint",
+      "verdict": "RISKY",
+      "files": 5,
+      "touched": 5,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "4459389d4a5c861714f74d1c8e1909120612cfce",
+      "short": "4459389d4",
+      "subject": "feat: 将锁定屏幕和退出登录图标从用户下拉菜单移至头部栏",
+      "verdict": "RISKY",
+      "files": 8,
+      "touched": 8,
+      "conflicted": [
+        "apps/web-antd/src/layouts/basic.vue",
+        "packages/effects/layouts/src/basic/layout.vue"
+      ]
+    },
+    {
+      "sha": "8094d1ffb9d9a0d7a267a02bdcc600c8f0e81fab",
+      "short": "8094d1ffb",
+      "subject": "chore: update deps",
+      "verdict": "RISKY",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "0eb72ca4fd4fc753d7f808321bb30e2571aebc8b",
+      "short": "0eb72ca4f",
+      "subject": "feat: add useTDesignDesignTokens",
+      "verdict": "RISKY",
+      "files": 10,
+      "touched": 10,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "04fbb7a5566e8c5c65e4387780e204c299787a42",
+      "short": "04fbb7a55",
+      "subject": "chore: 升级 shadcn-vue 组件到v4最新版 (#7972)",
+      "verdict": "RISKY",
+      "files": 239,
+      "touched": 200,
+      "conflicted": [
+        "README.md",
+        "apps/web-antd/src/views/dashboard/workspace/index.vue",
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible-params.vue",
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible.vue",
+        "playground/src/adapter/vxe-table.ts",
+        "playground/src/locales/langs/en-US/demos.json",
+        "playground/src/locales/langs/zh-CN/demos.json",
+        "playground/src/views/dashboard/workspace/index.vue",
+        "playground/src/views/examples/form/scroll-to-error-test.vue",
+        "playground/src/views/examples/layout/col-page.vue",
+        "playground/src/views/system/user/data.ts",
+        "playground/src/views/system/user/list.vue",
+        "playground/src/views/system/user/modules/form.vue",
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "f813245827b61b77cdd9fa49afebbc5cd8b82278",
+      "short": "f81324582",
+      "subject": "feat: 偏好设置的快捷键列表追加ESC快捷键的控制（关闭当前窗口） (#7947)",
+      "verdict": "RISKY",
+      "files": 17,
+      "touched": 17,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "f2b3b1255389e69313463bee69c15e0d871132a7",
+      "short": "f2b3b1255",
+      "subject": "chore: pnpm v11 (#7942)",
+      "verdict": "RISKY",
+      "files": 12,
+      "touched": 12,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    }
+  ],
+  "SKIP": [
+    {
+      "sha": "2edaddb9b739143184b19b96bebeca1f4b09bd10",
+      "short": "2edaddb9b",
+      "subject": "fix(@vben/layouts): sync sidebar button checkbox with preferences (#8549) (#8555)",
+      "verdict": "SKIP",
+      "files": 3,
+      "touched": 1,
+      "conflicted": [
+        "packages/effects/layouts/src/widgets/preferences/blocks/layout/sidebar.vue"
+      ]
+    },
+    {
+      "sha": "7d77820fc60f93a1d22917e97ae9890af4c8fc8f",
+      "short": "7d77820fc",
+      "subject": "fix(@vben-core/shadcn-ui): align the table action pop confirm and add a TableAction example (#8503)",
+      "verdict": "SKIP",
+      "files": 8,
+      "touched": 3,
+      "conflicted": [
+        "playground/src/locales/langs/en-US/examples.json",
+        "playground/src/locales/langs/zh-CN/examples.json",
+        "playground/src/router/routes/modules/examples.ts"
+      ]
+    },
+    {
+      "sha": "6bda2fa57d8d9929efc7572df64f26f6b28608a7",
+      "short": "6bda2fa57",
+      "subject": "fix(@vben-core/shadcn-ui): preserve vertical outlines in collapsible (#8483)",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 1,
+      "conflicted": [
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible.vue"
+      ]
+    },
+    {
+      "sha": "aecf3b0c8357ae406ff298032a32ebc25e07e7f9",
+      "short": "aecf3b0c8",
+      "subject": "fix(playground): preserve theme for imperative dialog buttons (#8473)",
+      "verdict": "SKIP",
+      "files": 3,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/adapter/component/index.ts"
+      ]
+    },
+    {
+      "sha": "edbc42caaaa5b33fe61349063cc94cd36a1c5f30",
+      "short": "edbc42caa",
+      "subject": "feat: add menuCodes support to CellOperation. (#8412)",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "playground/src/adapter/vxe-table.ts",
+        "playground/src/views/examples/vxe-table/viewed.vue"
+      ]
+    },
+    {
+      "sha": "7823b1269b99f5c64536377964f8092108ec149e",
+      "short": "7823b1269",
+      "subject": "chore: 更新项目依赖包版本",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "51757106fdefc0c3a1ccf41105c68ac53501d3fa",
+      "short": "51757106f",
+      "subject": "fix(@vben/playground): drop non-null assertion in CellOperation renderer",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/adapter/vxe-table.ts"
+      ]
+    },
+    {
+      "sha": "9c43ba0d6a41dd35aa037634ba29bc66388f6364",
+      "short": "9c43ba0d6",
+      "subject": "fix(@vben-core/shadcn-ui): preserve radio outlines in collapsible (#8376)",
+      "verdict": "SKIP",
+      "files": 3,
+      "touched": 1,
+      "conflicted": [
+        "packages/@core/ui-kit/shadcn-ui/src/components/collapsible/collapsible.vue"
+      ]
+    },
+    {
+      "sha": "38b84fdc06ac9608f2017f0d2db5a3b1b51130f5",
+      "short": "38b84fdc0",
+      "subject": "build(deps): bump the non-breaking-changes group across 1 directory with 31 updates (#8322)",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "b125df1cae04421aaaa94bf9f1e651d602df59d3",
+      "short": "b125df1ca",
+      "subject": "fix(@vben/playground): 移除 authLogin 中重复的 setUserInfo 调用 (#8165) (#8317)",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/store/auth.ts"
+      ]
+    },
+    {
+      "sha": "e1e81c2aaa51abbf1c28f8b3686b03d19e01caac",
+      "short": "e1e81c2aa",
+      "subject": "build(deps): bump @vueuse/core from 13.9.0 to 14.4.0 (#8286)",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "44715d3708679fe08fb97cc81f79d4e13072c22f",
+      "short": "44715d370",
+      "subject": "build(deps): bump @changesets/changelog-github from 0.7.0 to 1.0.0 (#8285)",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "6594c5f82e6f83640c4bb4f681597cc7d5e748d5",
+      "short": "6594c5f82",
+      "subject": "refactor(@vben/playground): vue-query 演示改用 fetchQuery 读取缓存",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/views/demos/features/vue-query/concurrency-caching.vue"
+      ]
+    },
+    {
+      "sha": "9acd09d8d8bded58be24edc5cb54c4baf2fc14df",
+      "short": "9acd09d8d",
+      "subject": "fix(@vben/playground): 补充 antd locale 回退并修正繁体翻译错字",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/locales/index.ts"
+      ]
+    },
+    {
+      "sha": "82108769c0120c622f36906a543229a3544175e1",
+      "short": "82108769c",
+      "subject": "chore: 修复并发缓存示例中的查询方法调用",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/views/demos/features/vue-query/concurrency-caching.vue"
+      ]
+    },
+    {
+      "sha": "13c4def8f0f458c0d257965a92e20797f1759651",
+      "short": "13c4def8f",
+      "subject": "feat(@vben/playground): 新增繁体中文语言包演示语言扩展机制",
+      "verdict": "SKIP",
+      "files": 12,
+      "touched": 2,
+      "conflicted": [
+        "playground/src/bootstrap.ts",
+        "playground/src/locales/index.ts"
+      ]
+    },
+    {
+      "sha": "25a73a8c41da584dc212b59fb0e7a7b0910e2771",
+      "short": "25a73a8c4",
+      "subject": "fix(@vben/playground): 修复 vue-query 演示的类型错误",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/views/demos/features/vue-query/concurrency-caching.vue"
+      ]
+    },
+    {
+      "sha": "e9e387d602df2792e89bee6cb7df4d0c42c9fe56",
+      "short": "e9e387d60",
+      "subject": "feat: 左上Logo与文案允许通过props传入； 适配场景：多应用or多项目，不同项目从后台或者其他形式设置各自独立的logo与名称",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "packages/effects/layouts/src/basic/layout.vue"
+      ]
+    },
+    {
+      "sha": "c5c8eb2515afa3005099e21500ae19063a123acf",
+      "short": "c5c8eb251",
+      "subject": "chore(deps): 更新项目依赖版本",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "154b727491dc7a7a8af2337ce77f69e947255556",
+      "short": "154b72749",
+      "subject": "chore: 更新项目依赖包版本",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "8f60e8063afa419b3c3803cb1092fb34d9766baf",
+      "short": "8f60e8063",
+      "subject": "test(@vben/playground): cover layout behavior and performance",
+      "verdict": "SKIP",
+      "files": 10,
+      "touched": 3,
+      "conflicted": [
+        "playground/__tests__/e2e/common/auth.ts",
+        "playground/package.json",
+        "playground/src/bootstrap.ts"
+      ]
+    },
+    {
+      "sha": "0a47dc8a3deebc4e62a3c7317f394b70a6cc7c36",
+      "short": "0a47dc8a3",
+      "subject": "fix(@vben/playground): reset popup form state",
+      "verdict": "SKIP",
+      "files": 4,
+      "touched": 4,
+      "conflicted": [
+        "playground/src/views/examples/drawer/form-drawer-demo.vue",
+        "playground/src/views/system/dept/modules/form.vue",
+        "playground/src/views/system/role/modules/form.vue",
+        "playground/src/views/system/user/modules/form.vue"
+      ]
+    },
+    {
+      "sha": "ebe0eadee4d38f7a5f70722f85d23226fa67c7b8",
+      "short": "ebe0eadee",
+      "subject": "feat(@vben/playground): add typed popup data examples",
+      "verdict": "SKIP",
+      "files": 10,
+      "touched": 2,
+      "conflicted": [
+        "playground/src/views/examples/drawer/index.vue",
+        "playground/src/views/examples/modal/index.vue"
+      ]
+    },
+    {
+      "sha": "3cbb1e84111cb5e30d66b530d8bd609835944de4",
+      "short": "3cbb1e841",
+      "subject": "refactor(@vben/playground): type popup data consumers",
+      "verdict": "SKIP",
+      "files": 11,
+      "touched": 10,
+      "conflicted": [
+        "playground/src/views/examples/drawer/form-drawer-demo.vue",
+        "playground/src/views/examples/drawer/shared-data-demo.vue",
+        "playground/src/views/examples/modal/form-modal-demo.vue",
+        "playground/src/views/examples/modal/shared-data-demo.vue",
+        "playground/src/views/system/dept/modules/form.vue",
+        "playground/src/views/system/menu/modules/form.vue",
+        "playground/src/views/system/role/list.vue",
+        "playground/src/views/system/role/modules/form.vue",
+        "playground/src/views/system/user/list.vue",
+        "playground/src/views/system/user/modules/form.vue"
+      ]
+    },
+    {
+      "sha": "b9c6d56f747861a287bd69f5959164d3b4dc1e7e",
+      "short": "b9c6d56f7",
+      "subject": "fix(@vben/layouts): restore internal scroll navigation",
+      "verdict": "SKIP",
+      "files": 3,
+      "touched": 1,
+      "conflicted": [
+        "packages/effects/layouts/src/basic/layout.vue"
+      ]
+    },
+    {
+      "sha": "33f4522bff3099046819e2eecfacc761c253c8f9",
+      "short": "33f4522bf",
+      "subject": "fix: 补充 i18n 缺失的英文",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/locales/langs/en-US/demos.json"
+      ]
+    },
+    {
+      "sha": "2e69c3fefc51b340c95ea03d0f4f8d58a3f0b2b5",
+      "short": "2e69c3fef",
+      "subject": "fix(@vben/playground): address form codec edge cases",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/views/system/menu/modules/form.vue"
+      ]
+    },
+    {
+      "sha": "43b78da024ad2a31b1e5a676da54b516dd4cee33",
+      "short": "43b78da02",
+      "subject": "refactor(@vben/playground): share date range codecs",
+      "verdict": "SKIP",
+      "files": 5,
+      "touched": 3,
+      "conflicted": [
+        "playground/src/views/examples/vxe-table/form.vue",
+        "playground/src/views/system/role/list.vue",
+        "playground/src/views/system/user/list.vue"
+      ]
+    },
+    {
+      "sha": "772286fb73645584ed4f3ff3679d5d2167020d69",
+      "short": "772286fb7",
+      "subject": "fix: 路由地址不强制以斜杠开头",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/views/system/menu/modules/form.vue"
+      ]
+    },
+    {
+      "sha": "5936ff2e0ff9767bdd5f38bef52dfcf192748102",
+      "short": "5936ff2e0",
+      "subject": "fix: 系统菜单管理上级菜单无法显示名称的问题",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "playground/src/views/system/menu/modules/form.vue"
+      ]
+    },
+    {
+      "sha": "bb6403d513af24213f07fafdace35af432fc27eb",
+      "short": "bb6403d51",
+      "subject": "chore: update deps",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "20b69fa480cb3598829773c778733a112d8b7305",
+      "short": "20b69fa48",
+      "subject": "revert: 撤销修改",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "0931599f968fd42ad2bce1f956602d69b6fefa90",
+      "short": "0931599f9",
+      "subject": "chore: update deps",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "65885ea74bef79121dab1694d59dc0073a33ca2d",
+      "short": "65885ea74",
+      "subject": "chore: update lockfile",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "bf8c3d641184757e983b0e6e0e62341832c2032e",
+      "short": "bf8c3d641",
+      "subject": "feat: aligns ESLint with oxfmt's behavior (#8054)",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "internal/lint-configs/eslint-config/src/configs/vue.ts"
+      ]
+    },
+    {
+      "sha": "f23c9f5e197219b6184a86c3200969efaea803ec",
+      "short": "f23c9f5e1",
+      "subject": "chore: update deps",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "efe3c2531019e90a593726461eed5cbe42a23298",
+      "short": "efe3c2531",
+      "subject": "chore: update deps",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "d85ac2c9761de24194bb1c60f8cdacc6b7094384",
+      "short": "d85ac2c97",
+      "subject": "feat: form 表单赋值",
+      "verdict": "SKIP",
+      "files": 3,
+      "touched": 3,
+      "conflicted": [
+        "playground/src/adapter/form.ts",
+        "playground/src/views/examples/modal/form-modal-demo.vue",
+        "playground/src/views/examples/modal/index.vue"
+      ]
+    },
+    {
+      "sha": "564b34970030f82fc4169538de3a42ec2d166d3f",
+      "short": "564b34970",
+      "subject": "fix: vue/custom-event-name-casing",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
+      ]
+    },
+    {
+      "sha": "790e114d4191cee8e3a6dde2c42b1d295b219043",
+      "short": "790e114d4",
+      "subject": "chore: 固定vite 8.0.10，避免编译后异常",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "60eb1335f8ac1f5041756d3df865a589530da327",
+      "short": "60eb1335f",
+      "subject": "chore: vite 降级到8.0.10",
+      "verdict": "SKIP",
+      "files": 2,
+      "touched": 2,
+      "conflicted": [
+        "pnpm-lock.yaml",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "sha": "5b67c2e74028571b0229a4ab0310a5049c25a356",
+      "short": "5b67c2e74",
+      "subject": "chore: 更新pnpm-lock",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "2d7c3c30721524418a6cc881a2cee1077ec90dd6",
+      "short": "2d7c3c307",
+      "subject": "chore: 更新pnpm-lock",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "pnpm-lock.yaml"
+      ]
+    },
+    {
+      "sha": "5cc68c9dd06a07577915bc7297f73795c1ebdc58",
+      "short": "5cc68c9dd",
+      "subject": "chore: 更新 vite 依赖版本",
+      "verdict": "SKIP",
+      "files": 1,
+      "touched": 1,
+      "conflicted": [
+        "pnpm-workspace.yaml"
+      ]
+    }
+  ],
+  "NO-OVERLAP": [
+    {
+      "sha": "a1f2b99b507c8b82ca8105deb78e71353b70dcc4",
+      "short": "a1f2b99b5",
+      "subject": "fix(@vben/plugins): keep viewed-row clears that race the storage restore (#8485)",
+      "verdict": "NO-OVERLAP",
+      "files": 2,
+      "touched": 0
+    },
+    {
+      "sha": "4ca6b09e399c3d34e78d56afc66eda4f3cb0fe1e",
+      "short": "4ca6b09e3",
+      "subject": "fix(@vben-core/table-action): keep action buttons within the row height (#8464)",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "2b0d7a555f5f3ecd344f5ace9c6f0c8ff9e77fd6",
+      "short": "2b0d7a555",
+      "subject": "fix(@vben-core/shadcn-ui): use locale messages for the table action pop confirm (#8457)",
+      "verdict": "NO-OVERLAP",
+      "files": 3,
+      "touched": 0
+    },
+    {
+      "sha": "79b8e42e7dafe5a990ca40cce40cadd6279e20f3",
+      "short": "79b8e42e7",
+      "subject": "test(@vben/common-ui): add icon-picker keyword filter regression tests (#8320)",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "83d8c0765a00b288464c5833991d32dab1d4a13f",
+      "short": "83d8c0765",
+      "subject": "test(@vben-core/popup-ui): add imperative alert/confirm regression tests (#8319)",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "81f179ed4c39cffe05aa0243843679ffd5c13dcd",
+      "short": "81f179ed4",
+      "subject": "fix(apps): pass withCredentials as request config for refresh/logout (#8308)",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "d7c4c1b04568d8c3c7968d40ec67b73bb543c3bd",
+      "short": "d7c4c1b04",
+      "subject": "test(@vben-core/popup-ui): add drawer mouse and keyboard regression tests (#8307)",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "34bb1cd6de6993e6a0f7aa5568e75a4e2a396f08",
+      "short": "34bb1cd6d",
+      "subject": "test(@vben-core/popup-ui): add alert dialog mouse and keyboard regression tests (#8303)",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "6ee0f0b5667edcf8dea49aef3a84addbb59f0ba6",
+      "short": "6ee0f0b56",
+      "subject": "chore: remove changeset",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "514bde73ed08191a485209266b4a88ac69f87b9c",
+      "short": "514bde73e",
+      "subject": "chore: add changeset",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "25ed93a6acbdd4f0672dd65da8be459adf36e556",
+      "short": "25ed93a6a",
+      "subject": "fix(@vben/locales): 修正繁体偏好设置翻译错字",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "912f0cddf66183a026da6178f1f3a27c4d7a57ae",
+      "short": "912f0cddf",
+      "subject": "style: format docs to satisfy oxfmt",
+      "verdict": "NO-OVERLAP",
+      "files": 3,
+      "touched": 0
+    },
+    {
+      "sha": "6d5ccc7ac81f85e86fd42184111fa76b299f0bf0",
+      "short": "6d5ccc7ac",
+      "subject": "fix(@vben/layouts): scope hash targets to layout",
+      "verdict": "NO-OVERLAP",
+      "files": 2,
+      "touched": 0
+    },
+    {
+      "sha": "1ac5ac3e8210d6bc1e31f71c6dd3efa77776278a",
+      "short": "1ac5ac3e8",
+      "subject": "fix(@vben-core/form-ui): preserve array field focus",
+      "verdict": "NO-OVERLAP",
+      "files": 2,
+      "touched": 0
+    },
+    {
+      "sha": "0a2c01e453d10a568773f101dd03a2254bce08b6",
+      "short": "0a2c01e45",
+      "subject": "fix: 添加 oxlint 禁用注释以避免嵌套三元运算符警告",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "b330f08ef4a73447ff1db0116f367ab65805902a",
+      "short": "b330f08ef",
+      "subject": "fix: lint",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "c56bb7d32002f202e7acd0ef71fdf7d7306bdd21",
+      "short": "c56bb7d32",
+      "subject": "docs: 更新文档",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    },
+    {
+      "sha": "9ffd42f013825f94278165027bc210a5314d3998",
+      "short": "9ffd42f01",
+      "subject": "chore: add changeset for form field array",
+      "verdict": "NO-OVERLAP",
+      "files": 1,
+      "touched": 0
+    }
+  ]
+}
