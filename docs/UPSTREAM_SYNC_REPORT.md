@@ -95,10 +95,10 @@
 
 上游同期有几个**破坏性重构**，我们若跟进需要单独评估：
 
-- `28757fb9c` **Zod 4 + TanStack Form 迁移**（form-ui 大改）
 - ~~`0b863783e` lint 工具链迁移到 oxc~~ — **已完成，见 4.1**
-- `099d612a2` 三方库样式包进 cascade layers
-- `04fbb7a55` shadcn-vue 升级到 v4
+- ~~`099d612a2` 三方库样式包进 cascade layers~~ — **已完成，见 4.2**
+- ~~`04fbb7a55` shadcn-vue 升级到 v4~~ — **已完成，见 4.2**
+- ~~`28757fb9c` Zod 4 + TanStack Form 迁移~~ — **已完成，见 4.2**
 
 ### 4.1 已完成：`0b863783e` lint 工具链迁移（2026-12-11）
 
@@ -170,3 +170,48 @@ git merge upstream/v5.7.0 --allow-unrelated-histories
 - 重新生成报告：在仓库根执行 `node scripts/analyze-upstream.mjs`（产出 `docs/upstream-report.json`）
 
 > 报告由脚本按「文件是否被本地修改过」自动分级，未经人工逐条审阅；cherry-pick 前请先 `git show <sha>` 看一眼具体改动。
+
+### 4.2 已完成：另外三个破坏性重构（2026-12-11）
+
+四者中风险最低的 `0b863783e` 先落地后，其余三个依次跟进，全部合入 `main`。
+
+#### `099d612a2` 三方库样式包进 cascade layers
+
+13 个文件，只新增了 `internal/vite-config/src/plugins/css-layer.ts`（含测试）并改了层序声明。
+
+- 新增 `viteCssLayerPlugin`：把 node_modules 里指定包的 css/scss 包进 `@layer`。vxe-table/vxe-pc-ui → `vxe`，tippy.js/vue-json-pretty → `lib`。这样 Tailwind 工具类和自有组件样式终于能覆盖三方样式。
+- 层序声明做两处兜底：HTML 入口先注入（防 dev 期依赖先注册层名），CSS 产物再在 `generateBundle` 补一遍（rolldown-vite 的 css 合并会拆层，压缩也会丢声明）。
+- `theme.css` 顶部声明完整层序，`properties` 必须首位——它是 Tailwind 给不支持 `@property` 的旧浏览器准备的 `--tw-*` 回退层，排后面会反过来覆盖工具类写入的变量。
+- web-antd 的 `InputNumber` 加内联宽度：ant-design-vue 是运行时 CSS-in-JS，包不住层，工具类覆盖不可靠。长期解是迁 antdv-next。
+
+#### `04fbb7a55` shadcn-vue 升级到 v4
+
+239 个文件，其中 160 个在 `src/ui/`——那是 shadcn 的**生成目录**，本地零定制，整体取上游版本最准确。
+
+上游带来的：`data-slot` 属性体系、更完整的动画类、新增 descriptions 与 table-action 两组组件、Pagination/Card 结构重写。
+
+**但有 6 处本地加固被上游 v4 覆盖掉了，已逐一回植**（这也是本次工作量主要来源）：
+
+| 位置 | 上游 v4 的行为 | 回植后的本地行为 |
+| --- | --- | --- |
+| `table-action/action-item` | popConfirm 硬编码英文 `Are you sure?`/`Cancel`/`OK` | 走 `useSimpleLocale` 的 `common.confirm-title` 等 key |
+| 同上 | 触发与确认按钮带 `p-2` | 恢复 `py-0`（#8461：垂直内边距撑破 small 表格 40px 行高） |
+| `action-dropdown-item` | `$t('confirmTitle')` 取不到值 | 补全 `common.` 前缀（standaloneMessages 是扁平结构） |
+| `dialog/DialogOverlay` | 换成 reka-ui 原生组件 | 自绘 div，保留 `data-dismissable-modal`/position/zIndex/overlayBlur |
+| `dialog/DialogContent` | 丢掉 `inactive` 与动画兜底 | 补回 #8403 缓存页失活移除遮罩 + `useDialogStateEvents` 兜底触发 closed |
+| `alert-dialog/*` | 同上，且删除 `AlertDialogOverlay.vue` | 一并恢复 |
+| `ui/form/*` | 改用 vee-validate 的 `FieldContextKey` | 保留本地纯 inject 实现（不匹配 form-ui 的 FormApi，否则 53 个表单测试全挂） |
+| `pin-input` | 去掉 RTL 支持 | 保留 `useDocumentDirection` + 逻辑属性 `me-2` |
+
+依赖上 reka-ui 2.9.7 → ^2.9.8，并补回 vee-validate catalog 条目。
+
+#### `28757fb9c` form-ui 迁移 Zod 4 + TanStack Form
+
+**这一项在 2026-12-10 的「基础设施对齐」（`de8c549af`）里已经完成**，无需重复移植。核对结果：
+
+- `form-ui/package.json` 已是 `@tanstack/vue-form` + `zod` + `zod-defaults`，**无 vee-validate 残留**。
+- 该 commit 新增的 5 个文件（`form-runtime.ts` / `form-runtime-field.ts` / `form-value-transform.ts` / `rule-registry.ts` / `deprecation.ts`）本地全部存在且已被引用。
+- 其中 3 个与上游有差异，差异都是**我们迁移后做的修复**（如「任何非空拒绝值一律 String() 化，否则 `reject({code:42})` 会被当成校验通过并放行提交」），应保留本地版。
+- 该 commit 改 `shadcn/ui/form/*` 的方向，恰好就是本次从 v4 回退到的纯 inject 实现——两项工作结论一致，互相印证。
+
+**三项的最终验证**：oxlint 0 error、oxfmt 全通过、eslint 0 error 0 warning、typecheck 30/30、vitest 817/817、`build:antd` 通过、110 实测 20 个页面 + 抽屉表单交互（打开/Escape 关闭/字段渲染）全部正常。
