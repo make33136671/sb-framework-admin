@@ -89,7 +89,11 @@ export interface PagedResult<T> {
 }
 
 export interface ApiOptions {
-  /** 静默模式：不显示 loading 和成功提示（GET 默认 true，写操作默认 false） */
+  /**
+   * 静默 loading 与成功提示（GET 默认 true，写操作默认 false）。
+   * ⚠️ 只影响 loading / 成功 toast，**不影响错误提示** ——
+   * 错误是否弹出只看 {@link silent}。否则登录这类 quiet 接口密码错了会「点了没反应」。
+   */
   quiet?: boolean;
   /** 完全静默：连错误提示也不弹，调用方自行 try/catch */
   silent?: boolean;
@@ -152,8 +156,9 @@ function createClient(): AxiosInstance {
     (response: any) => response,
     async (error: any) => {
       const config: any = error?.config ?? {};
+      // 错误提示只看 silent：quiet 只负责「loading + 成功提示」，
+      // 绝不能用来压制错误 —— 否则登录这类 quiet 接口密码错了会「点了没反应」。
       const silent = config._silent === true;
-      const quiet = silent || config._quiet === true;
 
       const problem = await toProblemDetails(error);
 
@@ -171,9 +176,9 @@ function createClient(): AxiosInstance {
         return Promise.reject(new ApiError(problem, false));
       }
 
-      if (!quiet) message.error(problem.detail || problem.title || '请求失败');
+      if (!silent) message.error(problem.detail || problem.title || '请求失败');
 
-      return Promise.reject(new ApiError(problem, !quiet));
+      return Promise.reject(new ApiError(problem, !silent));
     },
   );
 
