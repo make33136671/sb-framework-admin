@@ -32,7 +32,7 @@ interface NormalizedFormGroupSchema extends FormGroupSchema {
   key: string;
 }
 
-interface Props extends FormRenderProps {}
+type Props = FormRenderProps;
 
 const props = withDefaults(
   defineProps<Props & { globalCommonConfig?: FormCommonConfig }>(),

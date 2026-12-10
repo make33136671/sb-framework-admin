@@ -35,7 +35,7 @@ import { useMenuScroll } from '../hooks/use-menu-scroll';
 import { flattedChildren } from '../utils';
 import SubMenu from './sub-menu.vue';
 
-interface Props extends MenuProps {}
+type Props = MenuProps;
 
 defineOptions({ name: 'MenuUI' });
 

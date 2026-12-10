@@ -3,7 +3,7 @@ import type { BreadcrumbProps } from './types';
 
 import { VbenIcon } from '../icon';
 
-interface Props extends BreadcrumbProps {}
+type Props = BreadcrumbProps;
 
 defineOptions({ name: 'Breadcrumb' });
 const { breadcrumbs, showIcon } = defineProps<Props>();

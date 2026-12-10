@@ -10,7 +10,7 @@ import { Primitive } from 'reka-ui';
 
 import { buttonVariants } from '../../ui';
 
-interface Props extends VbenButtonProps {}
+type Props = VbenButtonProps;
 
 const props = withDefaults(defineProps<Props>(), {
   as: 'button',

@@ -17,7 +17,7 @@ import {
 } from '../../ui';
 import { VbenIcon } from '../icon';
 
-interface Props extends BreadcrumbProps {}
+type Props = BreadcrumbProps;
 
 defineOptions({ name: 'Breadcrumb' });
 withDefaults(defineProps<Props>(), {

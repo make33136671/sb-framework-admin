@@ -6,7 +6,7 @@ import type { NormalMenuProps } from './normal-menu';
 import { useNamespace } from '@vben-core/composables';
 import { VbenIcon } from '@vben-core/shadcn-ui';
 
-interface Props extends NormalMenuProps {}
+type Props = NormalMenuProps;
 
 defineOptions({
   name: 'NormalMenu',

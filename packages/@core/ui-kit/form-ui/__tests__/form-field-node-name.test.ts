@@ -1,4 +1,4 @@
-/* eslint-disable vue/one-component-per-file, vue/require-prop-types -- 测试文件内定义多个辅助组件 */
+/* eslint-disable vue/one-component-per-file -- 测试文件内定义多个辅助组件 */
 import type { VueWrapper } from '@vue/test-utils';
 
 import { flushPromises, mount } from '@vue/test-utils';

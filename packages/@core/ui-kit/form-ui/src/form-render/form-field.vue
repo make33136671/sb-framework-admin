@@ -44,7 +44,7 @@ import FormLabel from './form-label.vue';
 import { getBaseRules, isEventObjectLike } from './helper';
 import { useFieldLabelWidth } from './utils';
 
-interface Props extends FormFieldProps {}
+type Props = FormFieldProps;
 
 interface RuntimeFieldSlotProps {
   field: FormRuntimeField<any>;

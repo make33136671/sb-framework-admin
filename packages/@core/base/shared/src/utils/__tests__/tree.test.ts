@@ -156,7 +156,6 @@ describe('filterTree immutability', () => {
     { id: 11 },
   ];
 
-  // eslint-disable-next-line unicorn/prefer-structured-clone -- 测试内深拷贝，保留原始 JSON 语义
   const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
   const keepEven = (node: TreeNode) => node.id % 2 === 0;
