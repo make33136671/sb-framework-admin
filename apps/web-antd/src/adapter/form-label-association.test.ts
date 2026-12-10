@@ -5,6 +5,10 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { initComponentAdapter } from './component';
 import { initSetupVbenForm, useVbenForm } from './form';
 
+// 本文件 beforeAll 要动态 import antd 的 input/select/date-picker，
+// 冷启动首次解析较慢，默认 10s hook 超时不够（CI/本地冷缓存下会超时）。
+vi.setConfig({ hookTimeout: 60_000, testTimeout: 30_000 });
+
 const flushPromises = async () => {
   await Promise.resolve();
   await nextTick();
