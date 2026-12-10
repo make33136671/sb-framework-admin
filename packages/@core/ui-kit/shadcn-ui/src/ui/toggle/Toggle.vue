@@ -3,14 +3,14 @@ import type { ToggleEmits, ToggleProps } from 'reka-ui';
 
 import type { HTMLAttributes } from 'vue';
 
-import type { ToggleVariants } from './toggle';
+import type { ToggleVariants } from '.';
 
 import { cn } from '@vben-core/shared/utils';
 
 import { reactiveOmit } from '@vueuse/core';
 import { Toggle, useForwardPropsEmits } from 'reka-ui';
 
-import { toggleVariants } from './toggle';
+import { toggleVariants } from '.';
 
 const props = withDefaults(
   defineProps<

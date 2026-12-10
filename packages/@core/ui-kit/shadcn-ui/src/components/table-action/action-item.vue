@@ -13,6 +13,7 @@ import { VbenIcon } from '../icon';
 const props = defineProps<{ action: ActionItem }>();
 
 const { $t } = useSimpleLocale();
+
 const open = ref(false);
 
 const buttonClass = computed(() =>
