@@ -568,8 +568,7 @@ const copy = (text: string) => {
               background: #1e1e1e;
               border-radius: 6px;
             "
-            >{{ detailInfo }}</pre
-          >
+            >{{ detailInfo }}</pre>
         </div>
 
         <div v-if="detailStack">
@@ -590,8 +589,7 @@ const copy = (text: string) => {
               background: #1e1e1e;
               border-radius: 6px;
             "
-            >{{ detailStack }}</pre
-          >
+            >{{ detailStack }}</pre>
         </div>
       </div>
     </Modal>

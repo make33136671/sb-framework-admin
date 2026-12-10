@@ -82,8 +82,8 @@ const PreviewGroup = defineAsyncComponent(() =>
   import('ant-design-vue/es/image').then((res) => res.ImagePreviewGroup),
 );
 
-const withDefaultPlaceholder = <T extends Component>(
-  component: T,
+const withDefaultPlaceholder = (
+  component: Component,
   type: 'input' | 'select',
   componentProps: Recordable<any> = {},
 ) => {
@@ -253,10 +253,7 @@ const previewImage = async (
   }
 
   // 对于图片文件，继续使用预览组
-  const [ImageComponent, PreviewGroupComponent] = await Promise.all([
-    Image,
-    PreviewGroup,
-  ]);
+  const [ImageComponent, PreviewGroupComponent] = [Image, PreviewGroup];
 
   const getBase64 = (file: File) => {
     return new Promise((resolve, reject) => {

@@ -130,6 +130,11 @@ const isEditMode = computed(() => Boolean(editForm.value.id));
 const editForm = ref<any>({});
 const expiresPickerValue = ref<any>(null);
 
+function getScopeColor(s: string) {
+  if (s === '*') return 'orange';
+  return s.startsWith('read:') ? 'blue' : 'green';
+}
+
 function handleAdd() {
   editForm.value = {
     name: '',
@@ -255,7 +260,8 @@ async function fetchAudit() {
       pageSize: auditPagination.value.pageSize,
     });
     auditList.value = res?.items || res?.list || res || [];
-    auditTotal.value = res?.total || auditList.value.length;
+    const total = res?.total;
+    auditTotal.value = total ?? auditList.value.length;
   } finally {
     auditLoading.value = false;
   }
@@ -305,7 +311,7 @@ function scopeBadges(scopes?: string) {
     .map((s) => ({
       key: s,
       label: s,
-      color: s === '*' ? 'orange' : s.startsWith('read:') ? 'blue' : 'green',
+      color: getScopeColor(s),
     }));
 }
 </script>

@@ -274,8 +274,7 @@ onMounted(() => {
             background: #1e1e1e;
             border-radius: 6px;
           "
-          >{{ content }}</pre
-        >
+          >{{ content }}</pre>
         <div
           v-else-if="!selectedFile"
           style="

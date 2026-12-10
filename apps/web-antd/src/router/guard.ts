@@ -26,7 +26,7 @@ function setupCommonGuard(router: Router) {
 
     // 页面加载进度条
     if (!to.meta.loaded && preferences.transition.progress) {
-      startProgress();
+      void startProgress();
     }
     return true;
   });
@@ -38,7 +38,7 @@ function setupCommonGuard(router: Router) {
 
     // 关闭页面加载进度条
     if (preferences.transition.progress) {
-      stopProgress();
+      void stopProgress();
     }
   });
 }
@@ -62,7 +62,7 @@ function setupAccessGuard(router: Router) {
         try {
           // 新契约：成功时直接返回裸数据 { installed }，没有 code/data 信封
           const res = await checkSetupStatusApi();
-          setupStatus = res?.installed === true;
+          setupStatus = res?.installed ?? false;
         } catch {
           setupStatus = true;
         }
@@ -73,7 +73,7 @@ function setupAccessGuard(router: Router) {
     }
 
     // 基本路由，这些路由不需要进入权限拦截
-    if (coreRouteNames.includes(to.name as string)) {
+    if (to.name && coreRouteNames.includes(to.name)) {
       if (to.path === LOGIN_PATH && accessStore.accessToken) {
         return decodeURIComponent(
           (to.query?.redirect as string) ||

@@ -245,10 +245,7 @@ const withPreviewUpload = () => {
     }
 
     // 对于图片文件，继续使用预览组
-    const [ImageComponent, PreviewGroupComponent] = await Promise.all([
-      Image,
-      PreviewGroup,
-    ]);
+    const [ImageComponent, PreviewGroupComponent] = [Image, PreviewGroup];
 
     const getBase64 = (file: File) => {
       return new Promise((resolve, reject) => {
@@ -329,7 +326,7 @@ const withPreviewUpload = () => {
       let objectUrl: null | string = null;
 
       const open = ref<boolean>(true);
-      const cropperRef = ref<InstanceType<typeof VCropper> | null>(null);
+      const cropperRef = ref<any>(null);
 
       const closeModal = () => {
         open.value = false;

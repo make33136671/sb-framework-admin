@@ -67,7 +67,7 @@ export function downloadFile(filePath: string, fileName: string) {
   const url = getDownloadUrl(filePath);
   const accessStore = useAccessStore();
   // 使用 fetch + blob 方式下载（携带 token，兼容需要认证的场景）
-  fetch(url, {
+  void fetch(url, {
     headers: { Authorization: `Bearer ${accessStore.accessToken}` },
   })
     .then((res) => {
