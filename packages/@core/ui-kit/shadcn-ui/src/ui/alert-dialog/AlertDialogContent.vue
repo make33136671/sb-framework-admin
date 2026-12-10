@@ -38,12 +38,10 @@ const emits = defineEmits<
   AlertDialogContentEmits & { close: []; closed: []; opened: [] }
 >();
 
-// reka-ui 的 AlertDialog 在 modal=true 时会将 body 设置 pointer-events:none，
-// 弹出层（如 Select 下拉框）会因此无法点击。这里通过在上层传入 :modal="false" 来
-// 避免该问题，同时通过 AlertDialogOverlay 组件自行渲染遮罩并锁定滚动。
-// AlertDialogOverlay 通过 v-if 控制挂载/卸载，其内部的 useScrollLock 会在组件
-// 卸载时自动解锁滚动。
-
+// reka-ui 的 AlertDialog 在 modal=true 时会把 body 设为 pointer-events:none，
+// 导致弹出层（如 Select 下拉框）无法点击。上层因此传 :modal="false"，由
+// AlertDialogOverlay 自行渲染遮罩并锁定滚动；它通过 v-if 控制挂载/卸载，
+// 卸载时 useScrollLock 自动解锁。
 const delegatedProps = reactiveOmit(props, 'class');
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
@@ -67,6 +65,7 @@ defineExpose({
     <Transition name="fade" appear>
       <AlertDialogOverlay
         v-if="open && modal"
+        data-slot="alert-dialog-overlay"
         :overlay-blur="overlayBlur"
         position="fixed"
         :z-index="zIndex"
@@ -74,8 +73,8 @@ defineExpose({
       />
     </Transition>
     <AlertDialogContent
-      data-slot="alert-dialog-content"
       ref="contentRef"
+      data-slot="alert-dialog-content"
       :style="{ ...(zIndex ? { zIndex } : {}), position: 'fixed' }"
       @animationend="handleAnimationEvent"
       @animationcancel="handleAnimationEvent"
