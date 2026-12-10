@@ -1,3 +1,4 @@
+/* eslint-disable vue/one-component-per-file -- 适配器为每个表单控件定义轻量包装组件，同文件多组件是本文件的设计 */
 /**
  * 通用组件共同的使用的基础组件，原先放在 adapter/form 内部，限制了使用范围，这里提取出来，方便其他地方使用
  * 可用于 vben-form、vben-modal、vben-drawer 等组件使用,
@@ -353,6 +354,15 @@ export type ComponentType =
   | 'TreeSelect'
   | 'Upload'
   | BaseFormComponentType;
+
+/**
+ * 组件名 → 组件 props 的类型映射。
+ *
+ * 上游维护成逐组件的精确 props 类型（600+ 行）；本项目按需精简：
+ * 表单层只要求它能满足 `Record<ComponentType, any>` 约束，
+ * 具体组件的 props 校验交给组件自身定义，避免维护一份重复类型。
+ */
+export type ComponentPropsMap = Record<ComponentType, Record<string, any>>;
 
 async function initComponentAdapter() {
   const components: Partial<Record<ComponentType, Component>> = {

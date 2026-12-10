@@ -28,6 +28,7 @@ const _bem = (
 
 const is: {
   (name: string): string;
+  // oxlint-disable-next-line typescript/unified-signatures
   // eslint-disable-next-line @typescript-eslint/unified-signatures
   (name: string, state: boolean | undefined): string;
 } = (name: string, ...args: [] | [boolean | undefined]) => {
