@@ -28,5 +28,8 @@
   "showSearchPanel": "显示搜索面板",
   "hideSearchPanel": "隐藏搜索面板",
   "notShow": "不显示",
-  "more": "更多"
+  "more": "更多",
+  "action": "操作",
+  "xianshi": "显示",
+  "yincang": "隐藏"
 }

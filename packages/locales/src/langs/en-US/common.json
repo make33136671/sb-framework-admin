@@ -28,5 +28,8 @@
   "showSearchPanel": "Show search panel",
   "hideSearchPanel": "Hide search panel",
   "notShow": "Don't Show",
-  "more": "More"
+  "more": "More",
+  "action": "Action",
+  "xianshi": "Show",
+  "yincang": "Hide"
 }
