@@ -140,9 +140,9 @@ function useExtraMenu(useRootMenus?: ComputedRef<MenuRecordRaw[]>) {
     if (rootMenuPath) defaultSubMap.set(rootMenuPath, currentPath);
     extraActiveMenu.value = rootMenuPath ?? findMenu?.path ?? '';
     extraMenus.value = rootMenu?.children ?? [];
-    if (preferences.sidebar.expandOnHover) {
-      sidebarExtraVisible.value = extraMenus.value.length > 0;
-    }
+    // 无条件同步可见性：悬停布局靠它展开面板，header 混合布局靠它保留二级菜单。
+    // 旧实现只在 expandOnHover 时设置，导致非悬停模式下二级菜单不显示。
+    sidebarExtraVisible.value = extraMenus.value.length > 0;
   }
 
   watch(
