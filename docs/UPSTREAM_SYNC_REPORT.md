@@ -215,3 +215,29 @@ git merge upstream/v5.7.0 --allow-unrelated-histories
 - 该 commit 改 `shadcn/ui/form/*` 的方向，恰好就是本次从 v4 回退到的纯 inject 实现——两项工作结论一致，互相印证。
 
 **三项的最终验证**：oxlint 0 error、oxfmt 全通过、eslint 0 error 0 warning、typecheck 30/30、vitest 817/817、`build:antd` 通过、110 实测 20 个页面 + 抽屉表单交互（打开/Escape 关闭/字段渲染）全部正常。
+
+### 4.3 全量复核：剩余未合入项（2026-12-11）
+
+四个破坏性重构落地后重新跑了一次 `analyze-upstream.mjs`，分级从最初的 SAFE 174 / RISKY 63 / SKIP 44 变为 **SAFE 41 / RISKY 45 / SKIP 206 / NO-OVERLAP 7**（SKIP 变多是因为本轮大改了 shadcn、form-ui、locales，这些路径下所有上游提交都算「有冲突风险」）。
+
+**注意：SKIP 不等于没做。** 分级只看「文件是否被本地改过」，不看内容。对与我们业务包相关的 71 个提交做了**内容级比对**（提取每个提交新增的实质代码行，检查是否已存在于当前文件）：
+
+| 结论   | 数量   | 说明                                                  |
+| ------ | ------ | ----------------------------------------------------- |
+| 已合入 | **64** | 代码行命中率 ≥70%，包括报告判为 SKIP 的全部核心包修复 |
+| 未合入 | **6**  | 逐个评估见下                                          |
+
+已合入的例子（报告原先判 SKIP，实际早就在）：`6f0c2cb11` 带百分号的标签页无法关闭、`f1c6ff77f` 标签页按渲染顺序排序、`151d80f9e`/`6fafb9f6e` 缓存页失活时隐藏弹窗抽屉、`53eb0e51a` token 刷新失败时让排队请求失败、`9c1c38806` filterTree 不再改动源树、`0f0653da7` 按 URL 下载图片的文件名。
+
+**6 个未合入的评估结果**：
+
+| 提交 | 内容 | 结论 |
+| --- | --- | --- |
+| `f00a88129` | access 重定向重构，主体是 playground 路由模块 | **不适用**（playground 已删除） |
+| `f16c780c2` | web-naive 演示页 modal 类型 | **不适用**（演示页，非业务） |
+| `390efe9f6` | `appCopyrightPreferences` 补全版权字段 | **不适用**（我们用 `@core/preferences/config.ts` 直配版权，不走该封装） |
+| `53b152929` | locales 运行时动态语言列表 | **已被本地方案覆盖**（`SupportedLanguages` 模块增强 + `setSupportLanguages`） |
+| `8a3f5ffb5` | vxe-table 语言映射字面量键约束 | **已被本地方案覆盖**（`vxeLocaleAdapter` 适配器，代码结构不同） |
+| `58f06c792` | user-dropdown 语言切换回调类型断言 | **已被本地方案覆盖**（同上） |
+
+**结论：上游对我们业务有实际影响的功能/修复，已全部合入。** 剩余未做的是纯上游应用的改动（playground / 演示页 / 其他 UI 框架应用）与偏好设置类新功能（顶栏按钮位置、偏好小部件拖拽、ICP 备案号等），是否引入由产品需求决定，不是同步遗留。
