@@ -808,9 +808,7 @@
       "verdict": "RISKY",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-workspace.yaml"]
     },
     {
       "sha": "bd7b04d28a4c7ea87cae72b549d3eecff4643e1e",
@@ -819,10 +817,7 @@
       "verdict": "RISKY",
       "files": 3,
       "touched": 3,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "61c07936c73b88fbcd1295958f443493cba825fc",
@@ -912,9 +907,7 @@
       "verdict": "RISKY",
       "files": 4,
       "touched": 2,
-      "conflicted": [
-        "apps/web-antdv-next/src/adapter/component/index.ts"
-      ]
+      "conflicted": ["apps/web-antdv-next/src/adapter/component/index.ts"]
     },
     {
       "sha": "16ba48470a87fa0fc972254d804d61a5f9fa40c3",
@@ -1016,9 +1009,7 @@
       "verdict": "RISKY",
       "files": 3,
       "touched": 3,
-      "conflicted": [
-        "README.md"
-      ]
+      "conflicted": ["README.md"]
     },
     {
       "sha": "51ce0ecdd6b1c3f3afe45d7f061aa6f4d981eb71",
@@ -1258,9 +1249,7 @@
       "verdict": "RISKY",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "scripts/turbo-run/src/run.ts"
-      ]
+      "conflicted": ["scripts/turbo-run/src/run.ts"]
     },
     {
       "sha": "dd8307dfe536a060eb28720d808884e4f78e9c04",
@@ -1330,9 +1319,7 @@
       "verdict": "RISKY",
       "files": 8,
       "touched": 5,
-      "conflicted": [
-        ".github/config.yml"
-      ]
+      "conflicted": [".github/config.yml"]
     },
     {
       "sha": "81619b6090bc32684a64e3f3adcb835b3b68828b",
@@ -1458,9 +1445,7 @@
       "verdict": "RISKY",
       "files": 3,
       "touched": 2,
-      "conflicted": [
-        "apps/web-antdv-next/src/adapter/component/index.ts"
-      ]
+      "conflicted": ["apps/web-antdv-next/src/adapter/component/index.ts"]
     },
     {
       "sha": "0eb72ca4fd4fc753d7f808321bb30e2571aebc8b",
@@ -1725,9 +1710,7 @@
       "verdict": "RISKY",
       "files": 5,
       "touched": 5,
-      "conflicted": [
-        "internal/vite-config/src/plugins/extra-app-config.ts"
-      ]
+      "conflicted": ["internal/vite-config/src/plugins/extra-app-config.ts"]
     },
     {
       "sha": "f2b3b1255389e69313463bee69c15e0d871132a7",
@@ -1844,9 +1827,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "apps/web-antd/vite.config.ts"
-      ]
+      "conflicted": ["apps/web-antd/vite.config.ts"]
     },
     {
       "sha": "e9c8a30815d2bb56b87e029ebbc592c22c1cbcf9",
@@ -2076,9 +2057,7 @@
       "verdict": "SKIP",
       "files": 3,
       "touched": 1,
-      "conflicted": [
-        "playground/src/adapter/component/index.ts"
-      ]
+      "conflicted": ["playground/src/adapter/component/index.ts"]
     },
     {
       "sha": "37af238d9d7d5cde23d97e10bcd895b443a27287",
@@ -2302,10 +2281,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "df014ae70924b2af011de26d08082d7ebed787df",
@@ -2314,9 +2290,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/styles/src/antdv-next/index.css"
-      ]
+      "conflicted": ["packages/styles/src/antdv-next/index.css"]
     },
     {
       "sha": "51757106fdefc0c3a1ccf41105c68ac53501d3fa",
@@ -2325,9 +2299,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "playground/src/adapter/vxe-table.ts"
-      ]
+      "conflicted": ["playground/src/adapter/vxe-table.ts"]
     },
     {
       "sha": "d7768e8a46bf414f614dc61d2394cd8203d57eb8",
@@ -2572,10 +2544,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "f312a2f9f0f1bed735e85a087d95f229d264d671",
@@ -2584,9 +2553,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/common-ui/src/components/page/page.vue"
-      ]
+      "conflicted": ["packages/effects/common-ui/src/components/page/page.vue"]
     },
     {
       "sha": "c26a0897f98ef1ed0e5849956ea0e162664bfede",
@@ -2629,9 +2596,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "playground/src/store/auth.ts"
-      ]
+      "conflicted": ["playground/src/store/auth.ts"]
     },
     {
       "sha": "e1e81c2aaa51abbf1c28f8b3686b03d19e01caac",
@@ -2640,10 +2605,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "44715d3708679fe08fb97cc81f79d4e13072c22f",
@@ -2652,10 +2614,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "728ba5f5744b5c2de3850a99bff5afe0b9872198",
@@ -2749,9 +2708,7 @@
       "verdict": "SKIP",
       "files": 4,
       "touched": 1,
-      "conflicted": [
-        "packages/constants/src/core.ts"
-      ]
+      "conflicted": ["packages/constants/src/core.ts"]
     },
     {
       "sha": "6594c5f82e6f83640c4bb4f681597cc7d5e748d5",
@@ -2771,9 +2728,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 1,
-      "conflicted": [
-        "playground/src/locales/index.ts"
-      ]
+      "conflicted": ["playground/src/locales/index.ts"]
     },
     {
       "sha": "25ed93a6acbdd4f0672dd65da8be459adf36e556",
@@ -2782,9 +2737,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/locales/src/langs/zh-TW/preferences.json"
-      ]
+      "conflicted": ["packages/locales/src/langs/zh-TW/preferences.json"]
     },
     {
       "sha": "82108769c0120c622f36906a543229a3544175e1",
@@ -2832,9 +2785,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/plugins/src/vxe-table/init.ts"
-      ]
+      "conflicted": ["packages/effects/plugins/src/vxe-table/init.ts"]
     },
     {
       "sha": "702d7ea7ee5eea379a4dcce1013e88083f2f6c13",
@@ -2876,9 +2827,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/ui-kit/popup-ui/src/alert/alert.ts"
-      ]
+      "conflicted": ["packages/@core/ui-kit/popup-ui/src/alert/alert.ts"]
     },
     {
       "sha": "e9e387d602df2792e89bee6cb7df4d0c42c9fe56",
@@ -2887,9 +2836,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/layouts/src/basic/layout.vue"
-      ]
+      "conflicted": ["packages/effects/layouts/src/basic/layout.vue"]
     },
     {
       "sha": "dbac4e4c305f549462823f85350a3a20d7536512",
@@ -2910,9 +2857,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/plugins/src/echarts/echarts.ts"
-      ]
+      "conflicted": ["packages/effects/plugins/src/echarts/echarts.ts"]
     },
     {
       "sha": "9036bef71bba98bd0deada45eafb9634299eb6a8",
@@ -2932,10 +2877,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "53b152929846e7abcacd22ee9053eaae3f3bc12a",
@@ -2979,10 +2921,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "de78a87f38d40eb7f442680190c1941f7804b75f",
@@ -3105,9 +3044,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/styles/src/antdv-next/index.css"
-      ]
+      "conflicted": ["packages/styles/src/antdv-next/index.css"]
     },
     {
       "sha": "98761dce9837fd44f303d1d4bc44f343af23172b",
@@ -3157,9 +3094,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "apps/web-naive/src/views/demos/form/modal.vue"
-      ]
+      "conflicted": ["apps/web-naive/src/views/demos/form/modal.vue"]
     },
     {
       "sha": "ebe0eadee4d38f7a5f70722f85d23226fa67c7b8",
@@ -3266,9 +3201,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/ui-kit/form-ui/src/form-render/helper.ts"
-      ]
+      "conflicted": ["packages/@core/ui-kit/form-ui/src/form-render/helper.ts"]
     },
     {
       "sha": "44483db9af07997a83abacefcf3fc7372f203bb4",
@@ -3370,9 +3303,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "playground/src/locales/langs/en-US/demos.json"
-      ]
+      "conflicted": ["playground/src/locales/langs/en-US/demos.json"]
     },
     {
       "sha": "cb6b0a887255139db58b262b09a15cc87e4299e8",
@@ -3435,11 +3366,7 @@
       "verdict": "SKIP",
       "files": 3,
       "touched": 3,
-      "conflicted": [
-        "package.json",
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "517a42ec056b04e56bc75ec3ea16596c683326ee",
@@ -3481,9 +3408,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 1,
-      "conflicted": [
-        "playground/src/views/system/menu/modules/form.vue"
-      ]
+      "conflicted": ["playground/src/views/system/menu/modules/form.vue"]
     },
     {
       "sha": "43b78da024ad2a31b1e5a676da54b516dd4cee33",
@@ -3598,10 +3523,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "package.json",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["package.json", "pnpm-workspace.yaml"]
     },
     {
       "sha": "772286fb73645584ed4f3ff3679d5d2167020d69",
@@ -3610,9 +3532,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "playground/src/views/system/menu/modules/form.vue"
-      ]
+      "conflicted": ["playground/src/views/system/menu/modules/form.vue"]
     },
     {
       "sha": "5936ff2e0ff9767bdd5f38bef52dfcf192748102",
@@ -3621,9 +3541,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "playground/src/views/system/menu/modules/form.vue"
-      ]
+      "conflicted": ["playground/src/views/system/menu/modules/form.vue"]
     },
     {
       "sha": "8ac66a96bc86966657323879eaf46d6ced87b2fd",
@@ -3645,9 +3563,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/layouts/src/basic/content/content.vue"
-      ]
+      "conflicted": ["packages/effects/layouts/src/basic/content/content.vue"]
     },
     {
       "sha": "b79b82ecf00b9985e565ddeb49a5141b5a5de716",
@@ -3656,9 +3572,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/layouts/src/basic/header/header.vue"
-      ]
+      "conflicted": ["packages/effects/layouts/src/basic/header/header.vue"]
     },
     {
       "sha": "bb6403d513af24213f07fafdace35af432fc27eb",
@@ -3667,10 +3581,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "45c3776ffd4112ce1be4ab7bec30cf48702103bb",
@@ -3679,9 +3590,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "package.json"
-      ]
+      "conflicted": ["package.json"]
     },
     {
       "sha": "8b7c245bc7a2346764d98d26003a2faf67a98182",
@@ -3748,9 +3657,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/preferences/src/config.ts"
-      ]
+      "conflicted": ["packages/@core/preferences/src/config.ts"]
     },
     {
       "sha": "20b69fa480cb3598829773c778733a112d8b7305",
@@ -3759,9 +3666,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "pnpm-lock.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml"]
     },
     {
       "sha": "fdf2abb7028cff75a0ffc9e02bd9c9ce86d8a47b",
@@ -3819,9 +3724,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/ui-kit/popup-ui/src/modal/modal.vue"
-      ]
+      "conflicted": ["packages/@core/ui-kit/popup-ui/src/modal/modal.vue"]
     },
     {
       "sha": "5ed867eb955bfe139c112a7d4eef18d2eb40aca5",
@@ -3855,9 +3758,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "apps/backend-mock/tsconfig.json"
-      ]
+      "conflicted": ["apps/backend-mock/tsconfig.json"]
     },
     {
       "sha": "9a284ee3859ccf1cdc640763abfccebc158a5dc3",
@@ -3866,9 +3767,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/ui-kit/popup-ui/src/modal/modal.vue"
-      ]
+      "conflicted": ["packages/@core/ui-kit/popup-ui/src/modal/modal.vue"]
     },
     {
       "sha": "0931599f968fd42ad2bce1f956602d69b6fefa90",
@@ -3877,10 +3776,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "45399d0299ff8cc0d32c68dc3b78e6115f0197aa",
@@ -3900,9 +3796,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "pnpm-lock.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml"]
     },
     {
       "sha": "769791351fcc2ab0e947547c5f62310cf878e594",
@@ -3926,9 +3820,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/preferences/src/types.ts"
-      ]
+      "conflicted": ["packages/@core/preferences/src/types.ts"]
     },
     {
       "sha": "dd4afec7ed3c2c63075ea5de0f0bee1b69bca6cb",
@@ -3963,9 +3855,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/common-ui/src/components/page/page.vue"
-      ]
+      "conflicted": ["packages/effects/common-ui/src/components/page/page.vue"]
     },
     {
       "sha": "bf8c3d641184757e983b0e6e0e62341832c2032e",
@@ -3974,9 +3864,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "internal/lint-configs/eslint-config/src/configs/vue.ts"
-      ]
+      "conflicted": ["internal/lint-configs/eslint-config/src/configs/vue.ts"]
     },
     {
       "sha": "fcf726f953d8d4c5dd5793ce425f38bfc51bf34a",
@@ -4057,10 +3945,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "efe3c2531019e90a593726461eed5cbe42a23298",
@@ -4069,10 +3954,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "d85ac2c9761de24194bb1c60f8cdacc6b7094384",
@@ -4108,9 +3990,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/ui-kit/layout-ui/src/vben-layout.vue"
-      ]
+      "conflicted": ["packages/@core/ui-kit/layout-ui/src/vben-layout.vue"]
     },
     {
       "sha": "8094d1ffb9d9a0d7a267a02bdcc600c8f0e81fab",
@@ -4119,11 +3999,7 @@
       "verdict": "SKIP",
       "files": 3,
       "touched": 3,
-      "conflicted": [
-        "package.json",
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "748b182e440863711dc9624924e92440f5ddc4d3",
@@ -4181,10 +4057,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "cc60ca95927d38a29b475c6a9b73821b9599dbaa",
@@ -4221,9 +4094,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/styles/src/naive/index.css"
-      ]
+      "conflicted": ["packages/styles/src/naive/index.css"]
     },
     {
       "sha": "d6a9eaf9e9760a4509b04bcef4e7a16ebe987df8",
@@ -4232,9 +4103,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/styles/src/naive/index.css"
-      ]
+      "conflicted": ["packages/styles/src/naive/index.css"]
     },
     {
       "sha": "f7540c119bf9594a7cafea82b32bdeed781b9f22",
@@ -4255,9 +4124,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/ui-kit/popup-ui/src/modal/modal.vue"
-      ]
+      "conflicted": ["packages/@core/ui-kit/popup-ui/src/modal/modal.vue"]
     },
     {
       "sha": "f813245827b61b77cdd9fa49afebbc5cd8b82278",
@@ -4304,9 +4171,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/@core/preferences/src/preferences.ts"
-      ]
+      "conflicted": ["packages/@core/preferences/src/preferences.ts"]
     },
     {
       "sha": "60eb1335f8ac1f5041756d3df865a589530da327",
@@ -4315,10 +4180,7 @@
       "verdict": "SKIP",
       "files": 2,
       "touched": 2,
-      "conflicted": [
-        "pnpm-lock.yaml",
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml", "pnpm-workspace.yaml"]
     },
     {
       "sha": "c066889c377904b52cd707bd96e163f24d926900",
@@ -4350,9 +4212,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "pnpm-lock.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml"]
     },
     {
       "sha": "2d7c3c30721524418a6cc881a2cee1077ec90dd6",
@@ -4361,9 +4221,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "pnpm-lock.yaml"
-      ]
+      "conflicted": ["pnpm-lock.yaml"]
     },
     {
       "sha": "5cc68c9dd06a07577915bc7297f73795c1ebdc58",
@@ -4372,9 +4230,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "pnpm-workspace.yaml"
-      ]
+      "conflicted": ["pnpm-workspace.yaml"]
     },
     {
       "sha": "9b54e50510e0611499aab2b9d5bb8529f5bc4cc0",
@@ -4383,9 +4239,7 @@
       "verdict": "SKIP",
       "files": 1,
       "touched": 1,
-      "conflicted": [
-        "packages/effects/plugins/src/vxe-table/use-vxe-grid.vue"
-      ]
+      "conflicted": ["packages/effects/plugins/src/vxe-table/use-vxe-grid.vue"]
     }
   ],
   "NO-OVERLAP": [
