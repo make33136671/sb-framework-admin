@@ -96,9 +96,33 @@
 上游同期有几个**破坏性重构**，我们若跟进需要单独评估：
 
 - `28757fb9c` **Zod 4 + TanStack Form 迁移**（form-ui 大改）
-- `0b863783e` lint 工具链迁移到 oxc
+- ~~`0b863783e` lint 工具链迁移到 oxc~~ — **已完成，见 4.1**
 - `099d612a2` 三方库样式包进 cascade layers
 - `04fbb7a55` shadcn-vue 升级到 v4
+
+### 4.1 已完成：`0b863783e` lint 工具链迁移（2026-12-11）
+
+已整体移植并合入 `main`（merge commit `8a9868839`），分 9 个提交落地。
+
+**做法**：上游该提交 182 个文件里，90% 是被新规则逼出来的源码修正。逐文件比对本地内容与上游 pre-image（`0b863783e^`），分成两类处理：
+
+| 类别 | 数量 | 处理 |
+| --- | --- | --- |
+| 本地与 pre-image 完全一致 | 26 | 直接取上游改后版本 |
+| 本地有改动 | 14 | 单个文件打补丁，冲突处人工取舍 |
+| 上游没碰但被新规则扫出 | 31 | 本地逐条修 |
+
+**三个关键决策**：
+
+1. **工具链精确钉版本，不留 `^`**。上游写的是 `^1.90.0`，实测装到 1.97 会多出 `no-unsafe-class-instance-assignment`，把 `shallowReactive({}) as Xxx`（Vue 弹窗/表格/SSE 的惯用写法）全判成 error。钉死 1.90.0 / 0.75.0 / 7.0.2005 后这些误报全部消失。上游注释也明确说三者存在规则集兼容矩阵。
+2. **`apps/web-antd/tsconfig.json` 去掉 `baseUrl`/`ignoreDeprecations`**。TS 6 已移除 `baseUrl`，tsgolint 会直接判 `Invalid tsconfig` 并跳过整个应用的检查——这就是 web-antd 之前一直没被类型感知规则扫到的原因，去掉后才暴露出 12 处问题。
+3. **`apps/backend-mock/tsconfig.json` 改回 `extends @vben/tsconfig/node.json`**。原配置 extends nitro 构建产物 `.nitro/types/tsconfig.json`，未跑 build 时文件不存在，同样触发 `Invalid tsconfig`。
+
+**顺带清理**：删除 `playground/src/store/auth.ts` 残留（该目录只剩这一个文件，缺 tsconfig/package.json，不参与构建）；移除未使用的 catalog 条目 `@typescript-eslint/eslint-plugin`、`eslint-plugin-unicorn`；清理 6 处指向已迁走规则的过期 `eslint-disable`。
+
+**验证**：oxlint 0 error（1183 文件 / 373 规则）、oxfmt 全通过（1838 文件）、eslint 0 error 0 warning、typecheck 30/30、vitest 788/788、`build:antd` 通过、部署到 110 实测 20 个页面零运行时错误。
+
+**遗留（与本次无关）**：数据库菜单表里有一条 id=32 的孤儿记录（`/access-token/audit.vue`），仓库中从未有过该文件，控制台会报 `route component is invalid`。属造数据残留，删掉该菜单记录即可。
 
 ---
 
