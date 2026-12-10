@@ -55,7 +55,9 @@ const [Modal, modalApi] = useVbenModal({
   },
   onOpenChange(isOpen: boolean) {
     if (isOpen) {
-      const { values } = modalApi.getData<Record<string, any>>();
+      // getData() 不再接受泛型参数（类型由 useVbenModal 的 TData 决定），此处显式断言
+      const { values } =
+        (modalApi.getData() as Record<string, any> | undefined) ?? {};
       if (values) {
         formApi.setValues(values);
       }

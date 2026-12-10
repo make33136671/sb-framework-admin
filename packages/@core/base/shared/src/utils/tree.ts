@@ -107,19 +107,23 @@ function filterTree<T extends Record<string, any>>(
  */
 function mapTree<T, V extends Record<string, any>>(
   tree: T[],
-  mapper: (node: T) => V,
+  // mapper 第二参支持父节点：调用方（如 access 的 accessible.ts）
+  // 需要依据父级信息决定子节点处理方式（例如父级 redirect 的传递）。
+  mapper: (node: T, parent: null | V) => V,
   options?: TreeConfigOptions,
 ): V[] {
   const { childProps } = options || {
     childProps: 'children',
   };
-  return tree.map((node) => {
-    const mapperNode: Record<string, any> = mapper(node);
-    if (mapperNode[childProps]) {
-      mapperNode[childProps] = mapTree(mapperNode[childProps], mapper, options);
-    }
-    return mapperNode as V;
-  });
+  const _map = (nodes: T[], parent: null | V): V[] =>
+    nodes.map((node) => {
+      const mapperNode: Record<string, any> = mapper(node, parent);
+      if (mapperNode[childProps]) {
+        mapperNode[childProps] = _map(mapperNode[childProps], mapperNode as V);
+      }
+      return mapperNode as V;
+    });
+  return _map(tree, null);
 }
 
 /**

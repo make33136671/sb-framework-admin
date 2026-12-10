@@ -21,7 +21,7 @@ const formSchema = computed((): VbenFormSchema[] => {
         placeholder: '请输入旧密码',
       },
       rules: z
-        .string({ required_error: '请输入旧密码' })
+        .string({ error: '请输入旧密码' })
         .min(1, { message: '请输入旧密码' }),
     },
     {
@@ -33,7 +33,7 @@ const formSchema = computed((): VbenFormSchema[] => {
         placeholder: '请输入新密码',
       },
       rules: z
-        .string({ required_error: '请输入新密码' })
+        .string({ error: '请输入新密码' })
         .min(6, { message: '密码长度不能少于6位' }),
     },
     {
@@ -48,7 +48,7 @@ const formSchema = computed((): VbenFormSchema[] => {
         rules(values) {
           const { newPassword } = values;
           return z
-            .string({ required_error: '请再次输入新密码' })
+            .string({ error: '请再次输入新密码' })
             .min(1, { message: '请再次输入新密码' })
             .refine((value) => value === newPassword, {
               message: '两次输入的密码不一致',
