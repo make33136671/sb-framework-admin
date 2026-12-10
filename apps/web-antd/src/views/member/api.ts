@@ -1,39 +1,39 @@
 import { api } from '#/api/request';
 
 export async function getList(params: any) {
-  return api.get('/Member/List', { params });
+  return api.get('/admin/member/list', { params });
 }
 
 export async function getDetail(id: number) {
-  return api.get('/Member/Detail', { params: { id } });
+  return api.get('/admin/member/detail', { params: { id } });
 }
 
 export async function postAdd(data: any) {
-  return api.post('/Member/Add', data);
+  return api.post('/admin/member/add', data);
 }
 
 export async function postEdit(params: any) {
-  return params.id ? api.post('/Member/Edit', params) : postAdd(params);
+  return params.id ? api.post('/admin/member/edit', params) : postAdd(params);
 }
 
 export async function postDel(id: any) {
-  return api.post('/Member/Del', { id });
+  return api.del('/admin/member/del', { params: { id } });
 }
 
 export async function postResetPassword(id: number, newPassword: string) {
-  return api.post('/Member/ResetPassword', { id, newPassword });
+  return api.post('/admin/member/resetpassword', { id, newPassword });
 }
 
 export async function getMemberTree(memberId: number) {
-  return api.get('/Member/MemberTree', { params: { memberId } });
+  return api.get('/admin/member/membertree', { params: { memberId } });
 }
 
 export async function getChildren(parentId?: number) {
-  return api.get('/Member/Children', {
+  return api.get('/admin/member/children', {
     params: parentId === null || parentId === undefined ? {} : { parentId },
   });
 }
 
 export async function getSearch(keyword: string) {
-  return api.get('/Member/Search', { params: { keyword } });
+  return api.get('/admin/member/search', { params: { keyword } });
 }

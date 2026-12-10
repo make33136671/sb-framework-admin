@@ -60,8 +60,9 @@ function setupAccessGuard(router: Router) {
     if (to.path !== SETUP_PATH) {
       if (setupStatus === null) {
         try {
+          // 新契约：成功时直接返回裸数据 { installed }，没有 code/data 信封
           const res = await checkSetupStatusApi();
-          setupStatus = !!(res.code === 0 && res.data?.installed);
+          setupStatus = res?.installed === true;
         } catch {
           setupStatus = true;
         }

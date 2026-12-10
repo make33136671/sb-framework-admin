@@ -7,5 +7,5 @@ export async function getList(params: {
   username?: string;
   userType?: number;
 }) {
-  return api.get('/LoginLog/List', { params });
+  return api.get('/admin/loginlog/list', { params });
 }

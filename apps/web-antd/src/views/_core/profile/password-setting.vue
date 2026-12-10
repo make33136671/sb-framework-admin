@@ -69,15 +69,13 @@ async function handleSubmit(values: Recordable<any>) {
     return;
   }
   try {
-    const res = await changePasswordApi({
+    // 请求层会统一提示成功/失败；失败会抛错走到 catch
+    await changePasswordApi({
       oldPassword,
       newPassword,
     });
-    // sbRequestClient 会自动显示成功/失败消息
-    if (res?.code === 0) {
-      // 清空表单
-      profilePasswordSettingRef.value?.getFormApi?.()?.resetForm?.();
-    }
+    // 清空表单
+    profilePasswordSettingRef.value?.getFormApi?.()?.resetForm?.();
   } catch {
     // sbRequestClient 会自动处理错误消息
   }

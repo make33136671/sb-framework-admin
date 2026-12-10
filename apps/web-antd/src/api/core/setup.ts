@@ -1,42 +1,30 @@
 /**
- * 安装向导 API
- * 使用 fetch 直接请求，不走 auth 拦截器（安装时没有认证）
- * Setup 端点挂在 /admin/ 下，与业务接口共用 baseURL，nginx 统一反代
+ * 安装向导 API（docs/API_STANDARD.md）
+ *
+ * 走统一的 `api` 客户端（JSON 请求体 + 裸数据响应 + ProblemDetails 错误），
+ * 不再手写 fetch、也不再解析 `{code,data,message}` 信封。
+ *
+ * 这些端点都是 `[AllowAnonymous]`，安装时没有 token 也能调用；
+ * 安装完成后 Setup 控制器仍然存在（用于导出配置），语义不变。
  */
-import { useAppConfig } from '@vben/hooks';
+import { api } from '#/api/request';
 
-const { apiURL } = useAppConfig(import.meta.env, import.meta.env.PROD);
-
-const setupApiURL = apiURL;
-
-interface ApiResult<T = any> {
-  code: number;
-  data: T;
-  message: string;
-}
-
-async function setupFetch<T = any>(
-  url: string,
-  data?: Record<string, any>,
-): Promise<ApiResult<T>> {
-  const res = await fetch(`${setupApiURL}${url}`, {
-    method: data === undefined ? 'GET' : 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: data === undefined ? undefined : JSON.stringify(data),
+/** 系统是否已安装 */
+export async function checkSetupStatusApi(): Promise<{ installed: boolean }> {
+  return api.get<{ installed: boolean }>('/admin/setup/status', {
+    quiet: true,
+    silent: true,
   });
-  return res.json();
 }
 
-export async function checkSetupStatusApi() {
-  return setupFetch<{ installed: boolean }>('/Setup/Status');
-}
-
+/** 测试数据库连接 */
 export async function testDatabaseApi(config: Record<string, any>) {
-  return setupFetch('/Setup/TestDatabase', config);
+  return api.post('/admin/setup/testdatabase', config, { quiet: true });
 }
 
+/** 测试 Redis 连接 */
 export async function testRedisApi(config: Record<string, any>) {
-  return setupFetch('/Setup/TestRedis', config);
+  return api.post('/admin/setup/testredis', config, { quiet: true });
 }
 
 /**
@@ -61,20 +49,29 @@ export async function generateLogoApi(
     productEn?: string;
   } = {},
 ) {
-  return setupFetch<{
-    logoBase64: string;
-    spec: GeneratedLogoSpec;
-  }>('/Setup/GenerateLogo', params);
+  return api.post<{ logoBase64: string; spec: GeneratedLogoSpec }>(
+    '/admin/setup/generatelogo',
+    params,
+    { quiet: true },
+  );
 }
 
+/** 执行安装 */
 export async function installApi(request: Record<string, any>) {
-  return setupFetch('/Setup/Install', request);
+  return api.post('/admin/setup/install', request, {
+    quiet: true,
+    // 安装要建表 + 造种子数据，默认 10s 不够
+    timeout: 180_000,
+  });
 }
 
+/** 部署路径提示 */
 export async function getDeployHintsApi() {
-  return setupFetch<{
+  return api.get<{
     adminPath: string;
     apiPath: string;
+    h5Path: string;
+    isDocker?: boolean;
     database?: {
       database: string;
       dbType: string;
@@ -83,7 +80,5 @@ export async function getDeployHintsApi() {
       server: string;
       user: string;
     };
-    h5Path: string;
-    isDocker?: boolean;
-  }>('/Setup/DeployHints');
+  }>('/admin/setup/deployhints', { quiet: true });
 }

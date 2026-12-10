@@ -193,15 +193,16 @@ const isDocker = ref(false);
 onMounted(async () => {
   try {
     const res = await checkSetupStatusApi();
-    if (res.code === 0 && res.data?.installed) {
+    // 新契约：直接返回 { installed }，没有 code/data 信封
+    if (res?.installed) {
       installed.value = true;
     }
   } catch {}
 
   try {
     const res = await getDeployHintsApi();
-    if (res.code === 0 && res.data) {
-      const hints = res.data;
+    if (res) {
+      const hints = res;
       if (hints.isDocker) {
         isDocker.value = true;
         if (hints.database) {
@@ -326,14 +327,12 @@ async function handleGenerateLogo() {
       productCn: productCn.value || '管理系统',
       productEn: productEn.value || 'sb',
     });
-    if (r.code === 0 && r.data?.logoBase64) {
-      logoBase64.value = r.data.logoBase64;
-      logoPreviewUrl.value = r.data.logoBase64;
+    if (r?.logoBase64) {
+      logoBase64.value = r.logoBase64;
+      logoPreviewUrl.value = r.logoBase64;
       logoMode.value = 'generated';
-      generatedSpec.value = r.data.spec;
-      message.success(`已生成品牌 Logo（单字标 ${r.data.spec.monogram}）`);
-    } else {
-      message.error(r.message || '生成失败');
+      generatedSpec.value = r.spec;
+      message.success(`已生成品牌 Logo（单字标 ${r.spec.monogram}）`);
     }
   } catch (error: any) {
     message.error(`生成失败: ${error.message}`);
@@ -422,9 +421,9 @@ async function testDb() {
       password: dbPassword.value,
     });
     dbTestResult.value = {
-      success: r.code === 0,
-      message: r.message,
-      data: r.data,
+      success: true,
+      message: '连接成功',
+      data: r,
     };
     // 重置抹除选项
     wipeDatabase.value = false;
@@ -442,13 +441,13 @@ async function testRedis() {
   redisTesting.value = true;
   redisTestResult.value = null;
   try {
-    const r = await testRedisApi({
+    await testRedisApi({
       connection: redisConnection.value || `${dbServer.value}:6379`,
       instanceName: cachePrefix.value,
     });
     redisTestResult.value = {
-      success: r.code === 0,
-      message: r.message,
+      success: true,
+      message: '连接成功',
     };
   } catch (error: any) {
     redisTestResult.value = {
@@ -502,12 +501,12 @@ async function doInstall() {
     };
     const r = await installApi(payload);
     installResult.value = {
-      success: r.code === 0,
-      message: r.message,
-      data: r.data,
+      success: true,
+      message: '安装完成',
+      data: r,
     };
     // 安装成功后延迟检测服务器重启
-    if (r.code === 0) {
+    if (r) {
       // 安装完成即进入新系统, 清除所有历史登录态 (accessToken / userInfo / 菜单路由等)
       // 避免浏览器残留的旧 token 让后续进入首页时看起来"已登录"但实际 401
       resetAllStores();
@@ -538,7 +537,7 @@ async function checkServerReady() {
   for (let i = 0; i < maxAttempts; i++) {
     try {
       const res = await checkSetupStatusApi();
-      if (res.code === 0 && res.data?.installed) {
+      if (res?.installed) {
         serverReady.value = true;
         serverChecking.value = false;
         return;

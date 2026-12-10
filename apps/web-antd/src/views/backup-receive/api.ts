@@ -33,7 +33,7 @@ export interface BackupRemoteRecord {
 }
 
 export async function getProductList() {
-  return api.get<BackupProductSummary[]>('/BackupReceive/ProductList');
+  return api.get<BackupProductSummary[]>('/admin/backupreceive/productlist');
 }
 
 export async function getRecordList(params: {
@@ -41,13 +41,11 @@ export async function getRecordList(params: {
   pageSize?: number;
   productEn: string;
 }) {
-  return api.get('/BackupReceive/RecordList', { params });
+  return api.get('/admin/backupreceive/recordlist', { params });
 }
 
 export async function postDelete(id: number) {
-  const formData = new FormData();
-  formData.append('id', String(id));
-  return api.post('/BackupReceive/Delete', formData);
+  return api.del('/admin/backupreceive/del', { params: { id } });
 }
 
 /** 下载单个备份文件 (服务端 admin 鉴权) */

@@ -1,28 +1,28 @@
 import { api } from '#/api/request';
 
 export async function getInfo(options?: { silent?: boolean }) {
-  return api.get('/App/Info', options);
+  return api.get('/admin/app/info', options);
 }
 
 export async function postRestart() {
-  return api.post('/App/Restart', {}, { silent: true });
+  return api.post('/admin/app/restart', {}, { silent: true });
 }
 
 export async function postUploadApi(file: File) {
   const formData = new FormData();
   formData.append('file', file);
-  return api.post('/App/UploadApi', formData, { silent: true });
+  return api.post('/admin/app/uploadapi', formData, { silent: true });
 }
 
 export async function getDeployTargets() {
-  return api.get('/App/DeployTargets');
+  return api.get('/admin/app/deploytargets');
 }
 
 export async function postUploadProject(key: string, file: File) {
   const formData = new FormData();
   formData.append('key', key);
   formData.append('file', file);
-  return api.post('/App/UploadProject', formData);
+  return api.post('/admin/app/uploadproject', formData);
 }
 
 export async function getPreviewDeploy(
@@ -30,7 +30,7 @@ export async function getPreviewDeploy(
   filePath: string,
   fileName?: string,
 ) {
-  return api.get('/App/PreviewDeploy', {
+  return api.get('/admin/app/previewdeploy', {
     params: { target, filePath, fileName },
   });
 }
@@ -38,7 +38,7 @@ export async function getPreviewDeploy(
 export async function postCancelUpload(filePath: string) {
   const formData = new FormData();
   formData.append('filePath', filePath);
-  return api.post('/App/CancelUpload', formData, { silent: true });
+  return api.post('/admin/app/cancelupload', formData, { silent: true });
 }
 
 export async function postDeployApiByPath(
@@ -56,7 +56,7 @@ export async function postDeployApiByPath(
   formData.append('clearCache', String(clearCache));
   formData.append('keepConfig', String(keepConfig));
   formData.append('keepLock', String(keepLock));
-  return api.post('/App/DeployApiByPath', formData, { silent: true });
+  return api.post('/admin/app/deployapibypath', formData, { silent: true });
 }
 
 export async function postDeployProjectByPath(
@@ -70,7 +70,7 @@ export async function postDeployProjectByPath(
   formData.append('filePath', filePath);
   formData.append('fileName', fileName);
   formData.append('fileSize', String(fileSize));
-  return api.post('/App/DeployProjectByPath', formData);
+  return api.post('/admin/app/deployprojectbypath', formData);
 }
 
 export async function getDeployRecords(params: {
@@ -78,13 +78,13 @@ export async function getDeployRecords(params: {
   pageSize?: number;
   target?: string;
 }) {
-  return api.get('/App/DeployRecords', { params });
+  return api.get('/admin/app/deployrecords', { params });
 }
 
 export async function postRollback(id: number) {
   const formData = new FormData();
   formData.append('id', String(id));
-  return api.post('/App/Rollback', formData);
+  return api.post('/admin/app/rollback', formData);
 }
 
 export async function postDeploy(
@@ -98,7 +98,7 @@ export async function postDeploy(
   formData.append('keepConfig', String(keepConfig));
   formData.append('clearCache', String(clearCache));
   formData.append('keepLock', String(keepLock));
-  return api.post('/App/Deploy', formData, { silent: true });
+  return api.post('/admin/app/deploy', formData, { silent: true });
 }
 
 export async function getUploadRecords(params: {
@@ -107,5 +107,5 @@ export async function getUploadRecords(params: {
   status?: string;
   target?: string;
 }) {
-  return api.get('/App/UploadRecords', { params });
+  return api.get('/admin/app/uploadrecords', { params });
 }

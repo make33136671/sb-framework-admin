@@ -52,7 +52,7 @@ const files = ref<string[]>([]);
 async function loadCurrent() {
   loading.value = true;
   try {
-    const data = await api.get<BrandCurrent>('/Brand/Current');
+    const data = await api.get<BrandCurrent>('/admin/brand/current');
     generated.value = data.generated;
     monogram.value = data.spec.monogram;
     accentFrom.value = data.spec.accentFrom;
@@ -73,7 +73,7 @@ async function regenerate() {
   try {
     const data = await api.post<{
       assets: { files: string[] };
-    }>('/Brand/Regenerate', {
+    }>('/admin/brand/regenerate', {
       monogram: mono,
       accentFrom: accentFrom.value,
       accentTo: accentTo.value,

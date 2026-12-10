@@ -43,8 +43,8 @@ async function handleSave() {
   }
   saving.value = true;
   try {
-    const res = await changeAvatarApi(newAvatarUrl.value);
-    if (res?.code === 0 && userStore.userInfo) {
+    await changeAvatarApi(newAvatarUrl.value);
+    if (userStore.userInfo) {
       userStore.setUserInfo({
         ...userStore.userInfo,
         avatar: newAvatarUrl.value,

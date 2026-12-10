@@ -47,17 +47,15 @@ export function useDirectUpload() {
       const req = xhr;
       req.addEventListener('load', () => {
         if (req.status >= 200 && req.status < 300) {
+          // 成功：后端返回裸数据（UploadDetail），204 表示无响应体
+          progress.value = 100;
+          status.value = 'done';
+          if (req.status === 204 || !req.responseText) {
+            resolve(undefined as unknown as UploadDetail);
+            return;
+          }
           try {
-            const body = JSON.parse(req.responseText);
-            if (body?.code === 0) {
-              progress.value = 100;
-              status.value = 'done';
-              resolve(body.data as UploadDetail);
-            } else {
-              status.value = 'error';
-              errorMsg.value = body?.message || '上传失败';
-              reject(new Error(errorMsg.value));
-            }
+            resolve(JSON.parse(req.responseText) as UploadDetail);
           } catch {
             status.value = 'error';
             errorMsg.value = '响应解析失败';

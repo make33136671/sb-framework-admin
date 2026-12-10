@@ -223,10 +223,9 @@ const [Grid, gridApi] = useVbenVxeGrid({
 });
 
 const delSetting = (id: number) => {
-  postDel(id).then((result: any) => {
-    if (result.code === 0) {
-      gridApi.query();
-    }
+  // 成功即 resolve（失败会抛错，由请求层统一提示）
+  postDel(id).then(() => {
+    gridApi.query();
   });
 };
 

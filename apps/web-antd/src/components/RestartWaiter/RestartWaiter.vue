@@ -55,7 +55,7 @@ function start() {
 
   pollingTimer = setInterval(async () => {
     try {
-      const info: any = await api.get('/App/Info', { silent: true });
+      const info: any = await api.get('/admin/app/info', { silent: true });
       if (!info) return;
       // 有 baseline 就比对 startTime;没 baseline 就只要返回 info 就算成功
       if (

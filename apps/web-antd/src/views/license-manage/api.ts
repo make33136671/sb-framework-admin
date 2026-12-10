@@ -3,11 +3,11 @@ import { api } from '#/api/request';
 // ===== 密钥管理 =====
 
 export async function getPublicKey() {
-  return api.get('/Entitlement/GetPublicKey', { params: {} });
+  return api.get('/admin/entitlement/getpublickey', { params: {} });
 }
 
 export async function regenerateKeyPair() {
-  return api.post('/Entitlement/RegenerateKeyPair');
+  return api.post('/admin/entitlement/regeneratekeypair');
 }
 
 // ===== 网站客户 =====
@@ -17,11 +17,11 @@ export async function getClientList(params: {
   page: number;
   pageSize: number;
 }) {
-  return api.get('/Entitlement/ClientList', { params });
+  return api.get('/admin/entitlement/clientlist', { params });
 }
 
 export async function getClientDetail(id: number) {
-  return api.get('/Entitlement/ClientDetail', { params: { id } });
+  return api.get('/admin/entitlement/clientdetail', { params: { id } });
 }
 
 export async function editClient(data: {
@@ -38,12 +38,12 @@ export async function editClient(data: {
     query.set('remark', data.remark);
   if (data.status !== null && data.status !== undefined)
     query.set('status', String(data.status));
-  return api.post(`/Entitlement/ClientEdit?${query.toString()}`, {});
+  return api.post(`/admin/entitlement/clientedit?${query.toString()}`, {});
 }
 
 /** 软删客户. 历史 Record/VerifyLog 保留, 全局过滤器自动隐藏. */
 export async function deleteClient(id: number) {
-  return api.post(`/Entitlement/DeleteClient?id=${id}`, {});
+  return api.post(`/admin/entitlement/deleteclient?id=${id}`, {});
 }
 
 // ===== 授权申请 =====
@@ -53,7 +53,7 @@ export async function getRequestList(params: {
   pageSize: number;
   status?: number;
 }) {
-  return api.get('/Entitlement/RequestList', { params });
+  return api.get('/admin/entitlement/requestlist', { params });
 }
 
 export async function approveRequest(data: {
@@ -65,7 +65,7 @@ export async function approveRequest(data: {
   // allowedRoutes 通过 body 传递
   const { requestId, expiresAt, verifyMode, allowedRoutes } = data;
   return api.post(
-    `/Entitlement/ApproveRequest?requestId=${requestId}&expiresAt=${encodeURIComponent(expiresAt)}&verifyMode=${verifyMode ?? 2}`,
+    `/admin/entitlement/approverequest?requestId=${requestId}&expiresAt=${encodeURIComponent(expiresAt)}&verifyMode=${verifyMode ?? 2}`,
     allowedRoutes ?? [],
   );
 }
@@ -76,7 +76,7 @@ export async function rejectRequest(data: {
 }) {
   const query = new URLSearchParams({ requestId: String(data.requestId) });
   if (data.reason) query.set('reason', data.reason);
-  return api.post(`/Entitlement/RejectRequest?${query.toString()}`, {});
+  return api.post(`/admin/entitlement/rejectrequest?${query.toString()}`, {});
 }
 
 // ===== 授权记录 =====
@@ -86,7 +86,7 @@ export async function getRecordList(params: {
   page: number;
   pageSize: number;
 }) {
-  return api.get('/Entitlement/RecordList', { params });
+  return api.get('/admin/entitlement/recordlist', { params });
 }
 
 /** 签发授权请求. 各字段空 = 不验证该项. */
@@ -123,7 +123,7 @@ export async function issueLicense(data: IssueLicenseRequest) {
 }
 
 export async function revokeLicense(recordId: number) {
-  return api.post(`/Entitlement/RevokeLicense?recordId=${recordId}`, {});
+  return api.post(`/admin/entitlement/revokelicense?recordId=${recordId}`, {});
 }
 
 // ===== 快速签发 =====
@@ -139,21 +139,8 @@ export async function quickGenerate(data: {
   productEn?: string;
   verifyMode?: number;
 }) {
-  // QuickGenerate 用 [FromBody] JSON 接收, 绕开默认 api 客户端的 form-urlencoded Content-Type
-  const baseURL = import.meta.env.VITE_GLOB_API_URL || '/admin';
-  const { useAccessStore } = await import('@vben/stores');
-  const token = useAccessStore().accessToken;
-  const res = await fetch(`${baseURL}/Entitlement/QuickGenerate`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify(data),
-  });
-  const json = await res.json();
-  if (json.code !== 0) throw new Error(json.message || '签发失败');
-  return json.data;
+  // 统一走 api.post（JSON），不再手写 fetch：错误已由请求层统一转成 ProblemDetails 提示
+  return api.post('/admin/entitlement/quickgenerate', data);
 }
 
 // ===== 验证日志 =====
@@ -163,5 +150,5 @@ export async function getVerifyLogList(params: {
   page: number;
   pageSize: number;
 }) {
-  return api.get('/Entitlement/VerifyLogList', { params });
+  return api.get('/admin/entitlement/verifyloglist', { params });
 }

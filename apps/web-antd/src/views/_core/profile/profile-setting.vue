@@ -45,11 +45,11 @@ onMounted(async () => {
 async function handleSubmit() {
   submitting.value = true;
   try {
-    const res = await updateProfileApi({
+    await updateProfileApi({
       name: formData.value.name,
       nickname: formData.value.nickname,
     });
-    if (res?.code === 0 && userStore.userInfo) {
+    if (userStore.userInfo) {
       userStore.setUserInfo({
         ...userStore.userInfo,
         realName: formData.value.name,

@@ -58,22 +58,17 @@ async function handleBind() {
 
   try {
     loading.value = true;
-    const res = await bindGoogleCodeApi(
-      bindTotpCode.value,
-      currentPassword.value,
-    );
-    if (res?.code === 0) {
-      message.success('绑定成功');
-      showQRModal.value = false;
-      bindTotpCode.value = '';
-      currentPassword.value = '';
-      qrCodeUrl.value = '';
-      manualEntryKey.value = '';
-      // 刷新用户信息以更新页面状态
-      const userInfo = await getAdminInfoApi();
-      if (userInfo) {
-        userStore.setUserInfo(userInfo);
-      }
+    await bindGoogleCodeApi(bindTotpCode.value, currentPassword.value);
+    message.success('绑定成功');
+    showQRModal.value = false;
+    bindTotpCode.value = '';
+    currentPassword.value = '';
+    qrCodeUrl.value = '';
+    manualEntryKey.value = '';
+    // 刷新用户信息以更新页面状态
+    const userInfo = await getAdminInfoApi();
+    if (userInfo) {
+      userStore.setUserInfo(userInfo);
     }
   } catch {
     message.error('绑定失败');
@@ -113,19 +108,14 @@ async function handleUnbind() {
     async onOk() {
       try {
         loading.value = true;
-        const res = await unbindGoogleCodeApi(
-          totpCode.value,
-          currentPassword.value,
-        );
-        if (res?.code === 0) {
-          message.success('解绑成功');
-          totpCode.value = '';
-          currentPassword.value = '';
-          // 刷新用户信息以更新页面状态
-          const userInfo = await getAdminInfoApi();
-          if (userInfo) {
-            userStore.setUserInfo(userInfo);
-          }
+        await unbindGoogleCodeApi(totpCode.value, currentPassword.value);
+        message.success('解绑成功');
+        totpCode.value = '';
+        currentPassword.value = '';
+        // 刷新用户信息以更新页面状态
+        const userInfo = await getAdminInfoApi();
+        if (userInfo) {
+          userStore.setUserInfo(userInfo);
         }
       } catch {
         message.error('解绑失败');

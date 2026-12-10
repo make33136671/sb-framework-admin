@@ -6,11 +6,11 @@ import { api } from '#/api/request';
 const { apiURL } = useAppConfig(import.meta.env, import.meta.env.PROD);
 
 export async function getFiles() {
-  return api.get('/LogViewer/Files');
+  return api.get('/admin/logviewer/files');
 }
 
 export async function readFile(fileName: string, tail = 500, archive?: string) {
-  return api.get('/LogViewer/Read', {
+  return api.get('/admin/logviewer/read', {
     params: { fileName, tail, ...(archive ? { archive } : {}) },
   });
 }

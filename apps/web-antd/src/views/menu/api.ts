@@ -58,7 +58,7 @@ export namespace SystemMenuApi {
 }
 
 export async function addMenu(data: any) {
-  return api.post('/Menu/Add', data);
+  return api.post('/admin/menu/add', data);
 }
 
 export async function updateMenu(
@@ -66,39 +66,41 @@ export async function updateMenu(
   field: string,
   value: boolean | number | string,
 ) {
-  return api.post('/Menu/UpdateMenu', { id, field, value });
+  return api.post('/admin/menu/updatemenu', { id, field, value });
 }
 
 export async function getMenuTreeList() {
   // 树形视图需返回全部顶级菜单(后端默认 pageSize=10 会截断顶级菜单导致显示不全)
-  return api.get('/Menu/TreeList', { params: { page: 1, pageSize: 9999 } });
+  return api.get('/admin/menu/treelist', {
+    params: { page: 1, pageSize: 9999 },
+  });
 }
 
 export async function getMenuList() {
-  return api.get<Array<SystemMenuApi.SystemMenu>>('/Menu/All');
+  return api.get<Array<SystemMenuApi.SystemMenu>>('/admin/menu/all');
 }
 
 export async function getList(params: any) {
-  return api.get('/Menu/List', { params });
+  return api.get('/admin/menu/list', { params });
 }
 
 export async function getDetail(id: number) {
-  return api.get('/Menu/Detail', { params: { id } });
+  return api.get('/admin/menu/detail', { params: { id } });
 }
 
 export async function postAdd(data: any) {
-  return api.post('/Menu/Add', data);
+  return api.post('/admin/menu/add', data);
 }
 
 export async function postEdit(params: any) {
   const hasId = params instanceof FormData ? params.has('id') : !!params.id;
-  return hasId ? api.post('/Menu/Edit', params) : postAdd(params);
+  return hasId ? api.post('/admin/menu/edit', params) : postAdd(params);
 }
 
 export async function postDel(id: any) {
-  return api.post('/Menu/Del', { id });
+  return api.del('/admin/menu/del', { params: { id } });
 }
 
 export async function queryMenu(key: string) {
-  return api.get('/Menu/QueryMenu', { params: { key } });
+  return api.get('/admin/menu/querymenu', { params: { key } });
 }

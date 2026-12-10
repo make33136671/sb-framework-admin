@@ -25,7 +25,9 @@ import { getProductList, toServerUrl } from './api';
 const appTimeZone = ref<string>('UTC');
 async function loadAppTimeZone() {
   try {
-    const data = await api.get<any>('/Verification/Status', { params: {} });
+    const data = await api.get<any>('/admin/verification/status', {
+      params: {},
+    });
     if (data?.appTimeZone) appTimeZone.value = data.appTimeZone;
   } catch {
     /* 拿不到就保持 UTC，TimeTag 会显示 UTC +0 让用户知道 */

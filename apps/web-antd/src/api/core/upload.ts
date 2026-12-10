@@ -57,7 +57,7 @@ export interface ChunkInitResult {
  * 拉取上传配置（前端缓存使用，参考 useUploadConfig.ts）
  */
 export async function getUploadConfigApi(): Promise<UploadConfigData> {
-  return api.get('/Upload/Config', { quiet: true });
+  return api.get('/admin/upload/config', { quiet: true });
 }
 
 /**
@@ -66,7 +66,7 @@ export async function getUploadConfigApi(): Promise<UploadConfigData> {
 export async function directUploadApi(file: File): Promise<UploadDetail> {
   const formData = new FormData();
   formData.append('file', file);
-  return api.post('/Upload/Direct', formData, { quiet: true });
+  return api.upload('/admin/upload/direct', formData, { quiet: true });
 }
 
 /**
@@ -77,21 +77,21 @@ export async function chunkInitApi(params: {
   fileName: string;
   fileSize: number;
 }): Promise<ChunkInitResult> {
-  return api.post('/Upload/ChunkInit', params, { quiet: true });
+  return api.post('/admin/upload/chunkinit', params, { quiet: true });
 }
 
 /**
  * 合并分片（返回最终文件元数据）
  */
 export async function chunkMergeApi(uploadId: string): Promise<UploadDetail> {
-  return api.post('/Upload/ChunkMerge', { uploadId }, { quiet: true });
+  return api.post('/admin/upload/chunkmerge', { uploadId }, { quiet: true });
 }
 
 /**
  * 查询切片上传进度（含已上传分片列表）
  */
 export async function chunkProgressApi(uploadId: string) {
-  return api.get('/Upload/ChunkProgress', { params: { uploadId } });
+  return api.get('/admin/upload/chunkprogress', { params: { uploadId } });
 }
 
 /**
@@ -118,15 +118,18 @@ export function chunkUploadApi(
 
     xhr.addEventListener('load', () => {
       if (xhr.status >= 200 && xhr.status < 300) {
-        try {
-          const body = JSON.parse(xhr.responseText);
-          if (body?.code === 0) resolve();
-          else reject(new Error(body?.message || '分片上传失败'));
-        } catch {
-          reject(new Error('响应解析失败'));
-        }
+        // 契约：成功无信封（204/空体）。
+        resolve();
       } else {
-        reject(new Error(`HTTP ${xhr.status}`));
+        // 失败是 ProblemDetails：detail 面向用户
+        let detail = `分片上传失败（HTTP ${xhr.status}）`;
+        try {
+          const problem = JSON.parse(xhr.responseText);
+          detail = problem?.detail || problem?.title || detail;
+        } catch {
+          /* 非 JSON 响应，用默认文案 */
+        }
+        reject(new Error(detail));
       }
     });
 
@@ -136,7 +139,7 @@ export function chunkUploadApi(
     const accessStore = useAccessStore();
     const token = accessStore.accessToken;
 
-    xhr.open('POST', `${apiURL}/Upload/ChunkUpload`);
+    xhr.open('POST', `${apiURL}/admin/upload/chunkupload`);
     if (token) {
       xhr.setRequestHeader('Authorization', `Bearer ${token}`);
     }

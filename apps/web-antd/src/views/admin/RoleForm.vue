@@ -41,9 +41,10 @@ onMounted(async () => {
   // 加载所有菜单
   loadingMenus.value = true;
   try {
-    const menuResult = await getAllMenuTree();
-    const menuData = menuResult.items;
-    if (menuResult.code === 0 && menuData) {
+    // 成功返回裸数据（{ items } 或数组），失败抛错
+    const menuResult: any = await getAllMenuTree();
+    const menuData = menuResult?.items ?? menuResult;
+    if (menuData) {
       menuTreeData.value = convertMenuToTreeData(menuData);
     }
   } catch (error) {
@@ -66,8 +67,8 @@ onMounted(async () => {
       let menuIds = [];
       if (Array.isArray(menuIdsResult)) {
         menuIds = menuIdsResult;
-      } else if (menuIdsResult.code === 0) {
-        menuIds = menuIdsResult.items || [];
+      } else if (menuIdsResult) {
+        menuIds = (menuIdsResult as any).items || [];
       }
 
       checkedMenuKeys.value = menuIds;

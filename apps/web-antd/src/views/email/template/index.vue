@@ -140,7 +140,7 @@ const handleSave = async () => {
       ...formData.value,
     };
     const result: any = await saveEmailTemplate(data);
-    if (result.code === 0 || result.type === 'success') {
+    if (result || result === undefined) {
       Modal.success({
         title: '成功',
         content: editingId.value ? '更新成功' : '新增成功',

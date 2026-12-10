@@ -8,11 +8,11 @@ export async function getList(params: {
   page?: number;
   pageSize?: number;
 }) {
-  return api.get('/AccessToken/List', { params });
+  return api.get('/admin/accesstoken/list', { params });
 }
 
 export async function getDetail(id: number) {
-  return api.get('/AccessToken/Detail', { params: { id } });
+  return api.get('/admin/accesstoken/detail', { params: { id } });
 }
 
 export interface CreateForm {
@@ -30,7 +30,7 @@ export interface CreateForm {
 
 export async function postCreate(data: CreateForm) {
   // 响应 data 含一次性 token 明文,调用方应立即弹出让用户复制
-  return api.post('/AccessToken/Create', data);
+  return api.post('/admin/accesstoken/create', data);
 }
 
 export interface UpdateForm {
@@ -44,11 +44,11 @@ export interface UpdateForm {
 }
 
 export async function postUpdate(data: UpdateForm) {
-  return api.post('/AccessToken/Update', data);
+  return api.post('/admin/accesstoken/update', data);
 }
 
 export async function postRevoke(id: number, reason?: string) {
-  return api.post('/AccessToken/Revoke', { id, reason });
+  return api.post('/admin/accesstoken/revoke', { id, reason });
 }
 
 export async function getAudit(params: {
@@ -57,5 +57,5 @@ export async function getAudit(params: {
   page?: number;
   pageSize?: number;
 }) {
-  return api.get('/AccessToken/Audit', { params });
+  return api.get('/admin/accesstoken/audit', { params });
 }

@@ -49,7 +49,7 @@ const summary = ref<null | SetupConfig>(null);
 async function exportConfig() {
   exporting.value = true;
   try {
-    const config = await api.get<SetupConfig>('/SetupConfig/Export');
+    const config = await api.get<SetupConfig>('/admin/setupconfig/export');
     summary.value = config;
     const blob = new Blob([JSON.stringify(config, null, 2)], {
       type: 'application/json',
