@@ -11,7 +11,7 @@ import { Button, Input, message, Modal, Space, Tag } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
 
-import { getList, postDel, postResetPassword } from './api';
+import { getList, postDel, postResetPassword, postSetStatus } from './api';
 
 const router = useRouter();
 
@@ -24,7 +24,6 @@ const fmtTime = (v: null | string | undefined) => {
 
 interface RowType {
   avatar?: string;
-  creditScore?: number;
   createTime?: string;
   directInviteCount?: number;
   id: number;
@@ -32,10 +31,16 @@ interface RowType {
   lastOnlineTime?: string;
   name?: string;
   parentName?: string;
-  realNameStatus: number;
-  status: number;
+  /**
+   * 账户状态。后端 UserStatus 枚举以**字符串**序列化（JsonStringEnumConverter），
+   * 实际值是 "Active" / "Banned"，不是数字 0/1。
+   */
+  status: 'Active' | 'Banned' | string;
   username?: string;
 }
+
+/** 是否已封禁（统一判断入口，避免各处分散写字符串比较） */
+const isBanned = (row: RowType) => row.status === 'Banned';
 
 const formOptions: VbenFormProps = {
   schema: [
@@ -95,7 +100,8 @@ const gridOptions: VxeGridProps<RowType> = {
       fixed: 'right',
       slots: { default: 'action' },
       title: '操作',
-      width: 320,
+      // 5 个按钮改用 small + wrap 换行排列，两行刚好放得下
+      width: 210,
     },
   ],
   height: 'auto',
@@ -121,7 +127,6 @@ const gridOptions: VxeGridProps<RowType> = {
     custom: true,
   },
 };
-
 const [Grid, gridApi] = useVbenVxeGrid({
   formOptions,
   gridOptions,
@@ -129,6 +134,27 @@ const [Grid, gridApi] = useVbenVxeGrid({
 
 const delMember = (id: number) => {
   postDel(id).then(() => gridApi.query());
+};
+
+/**
+ * 封禁 / 解封。
+ * 封禁是破坏性操作，先弹确认框（解封属于恢复操作，直接执行）。
+ */
+const toggleStatus = (row: RowType) => {
+  if (isBanned(row)) {
+    // 解封
+    postSetStatus(row.id, 0).then(() => gridApi.query());
+    return;
+  }
+
+  Modal.confirm({
+    title: '确认封禁该会员？',
+    content: `${row.username ?? ''} 封禁后将立即无法登录（已登录的会话也会失效），可随时解封。`,
+    okText: '封禁',
+    okType: 'danger',
+    cancelText: '取消',
+    onOk: () => postSetStatus(row.id, 1).then(() => gridApi.query()),
+  });
 };
 
 // 重置密码弹窗
@@ -152,18 +178,18 @@ const handleResetPassword = async () => {
   await postResetPassword(resetPwdMemberId.value, resetPwdValue.value);
   resetPwdVisible.value = false;
 };
-
-const realNameLabels: Record<number, { color: string; text: string }> = {
-  0: { text: '未认证', color: 'default' },
-  1: { text: '审核中', color: 'processing' },
-  2: { text: '已认证', color: 'success' },
-  3: { text: '已拒绝', color: 'error' },
-};
 </script>
 
 <template>
   <Page auto-content-height>
     <Grid>
+      <!-- 工具栏：添加会员 -->
+      <template #toolbar-actions>
+        <Button type="primary" @click="router.push({ name: 'MemberForm' })">
+          添加会员
+        </Button>
+      </template>
+
       <!-- 会员信息: 头像+用户名+名称 -->
       <template #username="{ row }">
         <div style="display: flex; gap: 8px; align-items: center">
@@ -193,27 +219,13 @@ const realNameLabels: Record<number, { color: string; text: string }> = {
         </div>
       </template>
 
-      <!-- 状态/认证: 账户状态+实名+信用分 -->
+      <!-- 状态: 账户状态 -->
       <template #status="{ row }">
         <div style="font-size: 12px; line-height: 1.6">
           <div>
-            <Tag
-              :color="row.status === 0 ? 'success' : 'error'"
-              style="margin: 0"
-            >
-              {{ row.status === 0 ? '正常' : '封禁' }}
+            <Tag :color="isBanned(row) ? 'error' : 'success'" style="margin: 0">
+              {{ isBanned(row) ? '封禁' : '正常' }}
             </Tag>
-          </div>
-          <div style="margin-top: 4px">
-            <Tag
-              :color="realNameLabels[row.realNameStatus]?.color"
-              style="margin: 0"
-            >
-              {{ realNameLabels[row.realNameStatus]?.text }}
-            </Tag>
-          </div>
-          <div style="margin-top: 4px; color: #999">
-            信用: {{ row.creditScore }}
           </div>
         </div>
       </template>
@@ -242,8 +254,9 @@ const realNameLabels: Record<number, { color: string; text: string }> = {
       </template>
 
       <template #action="{ row }">
-        <Space>
+        <Space :size="[6, 6]" wrap>
           <Button
+            size="small"
             type="primary"
             @click="
               router.push({
@@ -256,6 +269,7 @@ const realNameLabels: Record<number, { color: string; text: string }> = {
           </Button>
 
           <Button
+            size="small"
             @click="
               router.push({
                 name: 'MemberTree',
@@ -266,9 +280,25 @@ const realNameLabels: Record<number, { color: string; text: string }> = {
             架构
           </Button>
 
-          <Button @click="showResetPassword(row)"> 重置密码 </Button>
+          <Button size="small" @click="showResetPassword(row)">
+            重置密码
+          </Button>
 
-          <Button type="primary" danger @click="delMember(row.id)">
+          <!-- 封禁 / 解封：按当前状态切换按钮（status 是 "Active"/"Banned" 字符串） -->
+          <Button
+            v-if="isBanned(row)"
+            size="small"
+            type="primary"
+            ghost
+            @click="toggleStatus(row)"
+          >
+            解封
+          </Button>
+          <Button v-else size="small" danger @click="toggleStatus(row)">
+            封禁
+          </Button>
+
+          <Button size="small" type="primary" danger @click="delMember(row.id)">
             删除
           </Button>
         </Space>

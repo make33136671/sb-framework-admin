@@ -163,10 +163,10 @@ const switchToOverview = () => {
                 <span class="node-username">{{ node.username }}</span>
                 <span class="node-name">{{ node.name }}</span>
                 <Tag
-                  :color="node.status === 0 ? 'success' : 'error'"
+                  :color="node.status === 'Banned' ? 'error' : 'success'"
                   class="node-tag"
                 >
-                  {{ node.status === 0 ? '正常' : '封禁' }}
+                  {{ node.status === 'Banned' ? '封禁' : '正常' }}
                 </Tag>
                 <span v-if="node.directChildCount > 0" class="node-child-count">
                   ({{ node.directChildCount }}人)
