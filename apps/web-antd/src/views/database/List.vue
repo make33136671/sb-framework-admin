@@ -13,7 +13,6 @@ import {
   Modal,
   Space,
   Tag,
-  Tooltip,
 } from 'ant-design-vue';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
@@ -24,13 +23,11 @@ import {
   checkBackup,
   downloadFile,
   getList,
-  getSettingByKey,
   postBackup,
   postDel,
   postImport,
   postRestart,
   postRestore,
-  postUploadToCloud,
   postValidate,
 } from './api';
 
@@ -59,24 +56,6 @@ const dbInfo = ref<{
 } | null>(null);
 
 const infoLoading = ref(false);
-
-// 全局开关：是否启用了云端备份上传（系统设置 backup_upload_enabled）
-const cloudUploadEnabled = ref(false);
-async function loadCloudUploadFlag() {
-  try {
-    const s = await getSettingByKey('backup_upload_enabled');
-    cloudUploadEnabled.value =
-      s?.dataContent?.toLowerCase() === 'true' || s?.dataContent === '1';
-  } catch {
-    cloudUploadEnabled.value = false;
-  }
-}
-
-async function uploadToCloud(id: number) {
-  // 成功/失败 toast 由 axios 拦截器自动弹后端 message，业务不重复 message.success/error
-  await postUploadToCloud(id);
-  gridApi.reload();
-}
 
 async function loadDbInfo() {
   infoLoading.value = true;
@@ -323,10 +302,6 @@ interface RowType {
   fileSize: number;
   id: number;
   md5?: null | string;
-  remoteUploadError?: string;
-  remoteUploadStatus?: string;
-  remoteUploadTime?: string;
-  remoteUploadUrl?: string;
   source: string;
 }
 
@@ -387,7 +362,6 @@ const [Grid, gridApi] = useVbenVxeGrid({ gridOptions });
 
 onMounted(() => {
   loadDbInfo();
-  loadCloudUploadFlag();
   loadAppTimeZone();
 });
 </script>
@@ -530,21 +504,6 @@ onMounted(() => {
           >
             {{ SOURCE_META[row.source]?.label || row.source }}
           </Tag>
-          <Tooltip
-            v-if="row.remoteUploadStatus === 'success'"
-            :title="`云端: ${fmtTime(row.remoteUploadTime ?? '')} → ${row.remoteUploadUrl || ''}`"
-          >
-            <Tag color="green" style="margin: 0">云端 ✓</Tag>
-          </Tooltip>
-          <Tooltip
-            v-else-if="row.remoteUploadStatus === 'failed'"
-            :title="row.remoteUploadError || '上传失败'"
-          >
-            <Tag color="red" style="margin: 0">云端 ✗</Tag>
-          </Tooltip>
-          <Tag v-else style="margin: 0">
-            {{ cloudUploadEnabled ? '云端 ○' : '云端未启用' }}
-          </Tag>
         </div>
       </template>
 
@@ -599,25 +558,6 @@ onMounted(() => {
             @click="handleRestoreClick(row)"
           >
             恢复
-          </Button>
-          <Button
-            v-if="row.remoteUploadStatus !== 'success'"
-            size="small"
-            type="primary"
-            ghost
-            :disabled="row.source === 'db_only' || !cloudUploadEnabled"
-            :title="
-              !cloudUploadEnabled
-                ? '系统设置未启用云端备份'
-                : row.source === 'db_only'
-                  ? '磁盘文件不存在'
-                  : row.remoteUploadStatus === 'failed'
-                    ? '上次上传失败，点击重试'
-                    : '点击上传到云端'
-            "
-            @click="uploadToCloud(row.id)"
-          >
-            {{ row.remoteUploadStatus === 'failed' ? '重试上传' : '上传云端' }}
           </Button>
           <Button size="small" danger @click="handleDel(row)"> 删除 </Button>
         </Space>

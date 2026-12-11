@@ -47,11 +47,6 @@ export async function postValidate(id: number) {
   return api.post('/admin/database/validate', { id });
 }
 
-/** 手动上传/重试上传 单条本地备份到云端 */
-export async function postUploadToCloud(id: number) {
-  return api.post('/admin/database/uploadtocloud', { id });
-}
-
 /** 按 key 查单条系统设置（用于读 backup_upload_enabled 等开关） */
 export async function getSettingByKey(key: string) {
   return api.get('/admin/systemsetting/getbykey', { params: { key } });
