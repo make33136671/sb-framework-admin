@@ -46,7 +46,35 @@ lint:eslint:
   script:
     - pnpm install --frozen-lockfile
     - pnpm lint
-  allow_failure: true
+  allow_failure: false
+
+lint:i18n:
+  stage: validate
+  cache: []
+  script:
+    - echo "=== 多语言 key 完整性审计 ==="
+    - node scripts/check-i18n-keys.mjs --strict
+  allow_failure: false
+
+typecheck:
+  stage: validate
+  cache:
+    <<: *pnpm_cache
+    policy: pull-push
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm check:type
+  allow_failure: false
+
+test:unit:
+  stage: validate
+  cache:
+    <<: *pnpm_cache
+    policy: pull-push
+  script:
+    - pnpm install --frozen-lockfile
+    - pnpm test:unit
+  allow_failure: false
 
 # ============ Stage 2: build ============
 
