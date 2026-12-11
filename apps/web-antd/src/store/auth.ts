@@ -12,6 +12,7 @@ import { defineStore } from 'pinia';
 
 import { getAdminInfoApi, loginApi, logoutApi } from '#/api';
 import { $t } from '#/locales';
+import { applyTimeZone } from '#/utils/timezone';
 
 export const useAuthStore = defineStore('auth', () => {
   const accessStore = useAccessStore();
@@ -101,6 +102,9 @@ export const useAuthStore = defineStore('auth', () => {
   async function fetchUserInfo() {
     const userInfo: null | UserInfo = await getAdminInfoApi();
     userStore.setUserInfo(userInfo);
+    // 时区三级优先级：用户设置（后端 timeZone）> 浏览器时区 > 兜底 Asia/Shanghai
+    // 放在这里而不是 bootstrap：只有拿到用户信息才知道用户有没有设过时区
+    await applyTimeZone((userInfo as any)?.timeZone);
     return userInfo;
   }
 

@@ -54,6 +54,8 @@ export async function changeAvatarApi(avatar: string) {
 export async function updateProfileApi(data: {
   name: string;
   nickname: string;
+  /** IANA 时区 ID；不传=不修改，空串=清空（回退浏览器时区） */
+  timeZone?: string;
 }) {
   return api.post('/admin/auth/updateprofile', data);
 }

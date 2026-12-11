@@ -5,6 +5,7 @@ import type { VxeGridProps } from '#/adapter/vxe-table';
 import { computed, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import { useClipboard } from '@vueuse/core';
 import {
@@ -27,6 +28,7 @@ import {
 import dayjs from 'dayjs';
 
 import { useVbenVxeGrid } from '#/adapter/vxe-table';
+import { toUtcString } from '#/utils/time';
 
 import { getAudit, getList, postCreate, postRevoke, postUpdate } from './api';
 
@@ -161,8 +163,9 @@ async function handleSave() {
     return;
   }
 
+  // 提交统一 UTC ISO8601：选中的日期当天的本地零点 → UTC 绝对时刻
   const expiresAt = expiresPickerValue.value
-    ? dayjs(expiresPickerValue.value).format('YYYY-MM-DD')
+    ? (toUtcString(expiresPickerValue.value) ?? undefined)
     : undefined;
 
   if (editForm.value.fullAccess && !expiresAt) {
@@ -295,11 +298,12 @@ function actionColor(a: string) {
 // ---- helpers ----
 
 function fmtTime(t?: string) {
-  return t ? dayjs(t).format('YYYY-MM-DD HH:mm') : '-';
+  // 统一走 formatDateTime：按用户时区展示（存库/传输层一律 UTC）
+  return t ? formatDateTime(t) || '-' : '-';
 }
 
 function fmtDate(t?: string) {
-  return t ? dayjs(t).format('YYYY-MM-DD') : '-';
+  return t ? formatDateTime(t).slice(0, 10) || '-' : '-';
 }
 
 function scopeBadges(scopes?: string) {

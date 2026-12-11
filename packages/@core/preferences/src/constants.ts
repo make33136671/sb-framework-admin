@@ -107,6 +107,47 @@ const DEFAULT_TIME_ZONE_OPTIONS: TimezoneOption[] = [
     timezone: 'Asia/Seoul',
     label: 'Asia/Seoul(GMT+9)',
   },
+  // ── 东南亚（跨区协作：与上海相差 1 小时）──
+  {
+    offset: 7,
+    timezone: 'Asia/Phnom_Penh',
+    label: 'Asia/Phnom_Penh(GMT+7) 金边',
+  },
+  {
+    offset: 7,
+    timezone: 'Asia/Bangkok',
+    label: 'Asia/Bangkok(GMT+7) 曼谷',
+  },
+  {
+    offset: 7,
+    timezone: 'Asia/Vientiane',
+    label: 'Asia/Vientiane(GMT+7) 万象',
+  },
+  {
+    offset: 7,
+    timezone: 'Asia/Ho_Chi_Minh',
+    label: 'Asia/Ho_Chi_Minh(GMT+7) 胡志明市',
+  },
+  {
+    offset: 7,
+    timezone: 'Asia/Jakarta',
+    label: 'Asia/Jakarta(GMT+7) 雅加达',
+  },
+  {
+    offset: 8,
+    timezone: 'Asia/Singapore',
+    label: 'Asia/Singapore(GMT+8) 新加坡',
+  },
+  {
+    offset: 8,
+    timezone: 'Asia/Manila',
+    label: 'Asia/Manila(GMT+8) 马尼拉',
+  },
+  {
+    offset: 8,
+    timezone: 'Asia/Kuala_Lumpur',
+    label: 'Asia/Kuala_Lumpur(GMT+8) 吉隆坡',
+  },
 ];
 
 export const COLOR_PRESETS = [...BUILT_IN_THEME_PRESETS].slice(0, 7);
