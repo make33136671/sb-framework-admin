@@ -63,7 +63,9 @@
     "test:e2e": "turbo run test:e2e",
     "update:deps": "npx taze -r -w",
     "version": "pnpm exec changeset version && pnpm install --no-frozen-lockfile",
-    "catalog": "pnpx codemod pnpm/catalog"
+    "catalog": "pnpx codemod pnpm/catalog",
+    "check:i18n": "node scripts/check-i18n-keys.mjs --strict",
+    "regress": "node scripts/regress.mjs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "catalog:",
