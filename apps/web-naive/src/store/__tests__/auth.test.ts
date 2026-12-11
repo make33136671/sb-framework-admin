@@ -40,7 +40,6 @@ vi.mock('#/adapter/naive', () => ({
 }));
 
 vi.mock('#/api', () => ({
-  getAccessCodesApi: vi.fn(),
   getUserInfoApi: vi.fn(),
   loginApi: vi.fn(),
   logoutApi: vi.fn().mockResolvedValue(undefined),

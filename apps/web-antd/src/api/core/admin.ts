@@ -40,10 +40,6 @@ export async function logoutApi() {
   return api.post('/admin/auth/logout', {}, { quiet: true });
 }
 
-export async function getAccessCodesApi() {
-  return api.get<string[]>('/admin/auth/codes');
-}
-
 export async function changePasswordApi(data: {
   newPassword: string;
   oldPassword: string;
