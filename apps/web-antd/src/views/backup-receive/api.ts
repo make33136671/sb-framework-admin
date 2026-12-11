@@ -44,8 +44,15 @@ export async function getRecordList(params: {
   return api.get('/admin/backupreceive/recordlist', { params });
 }
 
+/**
+ * 删除一份云端备份。
+ *
+ * 后端契约为 POST /admin/BackupReceive/Delete + JSON body {id}
+ * （见 SB.Feature.BackupReceive/BackupReceiveController.Delete）；
+ * 早先是 DELETE + query，API 重构后未同步，调用必然 404。
+ */
 export async function postDelete(id: number) {
-  return api.del('/admin/backupreceive/del', { params: { id } });
+  return api.post('/admin/backupreceive/delete', { id });
 }
 
 /** 下载单个备份文件 (服务端 admin 鉴权) */
