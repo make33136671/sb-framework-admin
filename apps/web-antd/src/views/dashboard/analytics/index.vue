@@ -18,7 +18,6 @@ import {
 import { getOverview } from '../api';
 import AnalyticsLoginTrend from './analytics-login-trend.vue';
 import AnalyticsMemberTrend from './analytics-member-trend.vue';
-import AnalyticsRealNamePie from './analytics-realname-pie.vue';
 import AnalyticsStatusPie from './analytics-status-pie.vue';
 
 const overview = ref<any>({});
@@ -86,9 +85,6 @@ const chartTabs = [
         title="会员状态分布"
       >
         <AnalyticsStatusPie />
-      </AnalysisChartCard>
-      <AnalysisChartCard class="mt-5 md:mt-0 md:w-1/2" title="实名认证分布">
-        <AnalyticsRealNamePie />
       </AnalysisChartCard>
     </div>
   </div>
