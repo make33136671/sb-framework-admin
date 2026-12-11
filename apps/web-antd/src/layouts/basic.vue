@@ -77,17 +77,11 @@ watch(
         @profile="router.push({ name: 'Profile' })"
       />
     </template>
-    <!-- TODO: 站内信功能开发后启用通知铃铛 -->
-    <!-- <template #notification>
-      <Notification
-        :dot="showDot"
-        :notifications="notifications"
-        @clear="handleNoticeClear"
-        @read="(item) => item.id && markRead(item.id)"
-        @remove="(item) => item.id && remove(item.id)"
-        @make-all="handleMakeAll"
-      />
-    </template> -->
+    <!--
+      站内信（通知铃铛）尚未开发：前后端都需要新建，后端目前没有任何
+      通知/消息相关接口。开发时在这里挂 #notification 插槽即可
+      （header 已预留该插槽位置）。
+    -->
     <template #extra>
       <AuthenticationLoginExpiredModal
         v-model:open="accessStore.loginExpired"
