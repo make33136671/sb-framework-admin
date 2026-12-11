@@ -81,7 +81,11 @@ export function useDirectUpload() {
 
       const accessStore = useAccessStore();
       const token = accessStore.accessToken;
-      xhr.open('POST', `${apiURL}/Upload/Direct`);
+      // 必须与后端路由完全一致：小写 + /admin 前缀
+      // （UploadController 是 [Route("admin/upload")] + [HttpPost("direct")]）。
+      // 之前写成 `${apiURL}/Upload/Direct` 会打到 /Upload/Direct，
+      // 该路径没有对应端点，被 nginx 兜底规则拒绝 → 前端表现为 405。
+      xhr.open('POST', `${apiURL}/admin/upload/direct`);
       if (token) {
         xhr.setRequestHeader('Authorization', `Bearer ${token}`);
       }
