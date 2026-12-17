@@ -112,21 +112,16 @@ async function onSubmit(values: Record<string, any>) {
   try {
     let roleId = id.value;
 
-    // 保存角色基本信息
+    // 保存角色基本信息。
+    // 新契约：接口直接返回 AdminRole 实体（裸数据），失败由 axios 拦截器
+    // 抛 ApiError，因此不再有 { code, data } 信封。
     if (id.value > 0) {
       values.id = id.value;
-      const result = await postRoleEdit(values);
-      if (result.code !== 0) {
-        return;
-      }
+      await postRoleEdit(values);
     } else {
-      const result = await postRoleAdd(values);
-      if (result.code === 0) {
-        roleId = result.data.id;
-        id.value = roleId;
-      } else {
-        return;
-      }
+      const created = await postRoleAdd(values);
+      roleId = created.id;
+      id.value = roleId;
     }
 
     // 保存菜单权限 (toast 由 axios 拦截器统一弹)
