@@ -47,6 +47,74 @@
 - **表格高度链路**：vxe-grid / antd Table `height: auto` 时必须从 Page 到表格全链路 `height: 100% + min-height: 0` 常见破坏点：Tabs / Drawer / wrapper 嵌套漏掉一环就会无限增高
 - 行高自定义：`rowConfig: { isHover: true, height: 80 }`（行内多 Tag 竖排时用）
 
+#### 列表页必须「整页占满 + 分页条固定底部」（强制，新建列表页照此抄）
+
+以「会员管理」列表（`views/member/List.vue`：`<Page auto-content-height>` + vxe-grid `height: 'auto'`）为基准：
+内容区域**撑满一屏**，数据多时表格内部自己滚，**分页条固定在页面最底部**（不是紧跟在数据后面）。
+
+antd `a-table` 写法（DeviceHive 四个列表页已落地，新页面直接套 `dh-page-card` / `table-wrap` / `dh-page-pager` 三件套）：
+
+```vue
+<template>
+  <Page auto-content-height>
+    <a-card :bordered="false" class="dh-page-card">
+      <a-space style="margin-bottom: 12px"
+        ><!-- 筛选区，flex-shrink:0 --></a-space
+      >
+
+      <div class="table-wrap">
+        <a-table :data-source="rows" :loading="loading" :pagination="false"
+          >…</a-table
+        >
+      </div>
+
+      <div class="dh-page-pager">
+        <a-pagination
+          v-if="total > 0"
+          :current="page"
+          :page-size="pageSize"
+          :total="total"
+          show-size-changer
+          @change="onPageChange"
+        />
+      </div>
+    </a-card>
+  </Page>
+</template>
+```
+
+```css
+.dh-page-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.dh-page-card :deep(.ant-card-body) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+} /* 表格区自己滚 */
+.dh-page-pager {
+  flex-shrink: 0;
+  padding-top: 12px;
+  text-align: right;
+} /* 分页贴底 */
+```
+
+要点：
+
+- 表格用 `:pagination="false"`，分页用独立的 `<a-pagination>` 放 `dh-page-pager` 里
+- **不要**给 `.table-wrap` 写固定 `max-height: calc(100vh - Npx)`（换个筛选区高度就溢出/留白），用 `flex:1 + min-height:0` 自动撑满
+- `<a-pagination>` 依赖全局注册，组件在 `apps/web-antd/src/adapter/antd-global.ts` 的 `GLOBAL_COMPONENTS` 里登记（`APagination` 已加）；新增 antd 组件标签要同步加进去，否则会退化成普通 DOM 不渲染
+- `pageSize` 用 `ref`（分页条可切每页条数），`@change="onPageChange"` 里同时改 `page` 和 `pageSize` 再 reload
+
 ### 颜色（**重要**）
 
 - **绝对不能硬编码颜色**：`#fff7e6` / `rgb(...)` / `yellow` / `red` 都禁止
@@ -77,9 +145,61 @@
 ### 时间显示
 
 - **时间组件用项目自研 `TimeTag`**（`apps/web-antd/src/components/TimeTag`）
+- **禁止自己写 `{{ dayjs(x).format(...) }}` 纯文本** 显示时间——统一用 `<TimeTag :time="..." :timezone="localTimezone" />`（表格里的时间同理）
 - 后端时间是 UTC（带 Z 后缀）→ 前端按 `appTimeZone` 格式化（从 `/admin/Verification/Status` 拉）
 - TimeTag `time` 为空或纯占位符（`-` / `--`）时不显示时区行（避免"-- + Asia/Shanghai +8"）
 - TimeTag `trackColor` prop 自定义轨道色（用 shadcn `:root` token，不要传 `--ant-color-*`）
+
+#### 时间列：开始时间 + 结束时间合并成一列（强制）
+
+表格里出现「开始/结束」这类成对时间时，**合并为一个「时间」列**（不要拆两列），列里上下两行各放一个 TimeTag：
+
+```vue
+<a-table-column title="时间" :width="260">
+  <template #default="{ record }">
+    <div class="time-line">
+      <span class="time-label">开始</span>
+      <TimeTag color="blue" :time="fmt(record.startedAt)" :timezone="localTimezone" />
+    </div>
+    <div class="time-line">
+      <span class="time-label">结束</span>
+      <TimeTag v-if="record.finishedAt" color="cyan" :time="fmt(record.finishedAt)" :timezone="localTimezone" />
+      <span v-else class="dim">{{ record.status === 1 ? '进行中…' : '—' }}</span>
+    </div>
+  </template>
+</a-table-column>
+```
+
+```ts
+const localTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+// fmt 输出 TimeTag 能识别的完整格式（YYYY-MM-DD HH:mm:ss），空值返回 ''
+const fmt = (v?: string) => (v ? dayjs(v).format('YYYY-MM-DD HH:mm:ss') : '');
+```
+
+```css
+.time-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: hsl(var(--muted-foreground));
+}
+.time-label {
+  flex: 0 0 28px;
+}
+.time-line :deep(.time-tag) {
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-all;
+} /* Tag 默认不换行会撑宽列 */
+```
+
+要点：
+
+- 同一行里「开始/结束」用不同 `color` 区分（开始 `blue`、结束 `cyan`）
+- 仍按"开始 → 结束"的时间顺序上下排；没有结束时间时显示"进行中…"或占位符
+- 行内只用一个小字标签（开始/结束）做前缀，不要写 "开始时间：xxx" 这种长文案
 
 ### 进度条
 
