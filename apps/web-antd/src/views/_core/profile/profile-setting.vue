@@ -67,7 +67,8 @@ onMounted(async () => {
     formData.value = {
       username: data.username || '',
       roleName: (data as any).roleName || '',
-      name: data.realName || '',
+      // 后端 getinfo 返回的字段是 Name（首字母大写），不是 realName
+      name: (data as any).Name ?? data.realName ?? '',
       nickname: (data as any).nickname || '',
       timeZone: tz,
     };
