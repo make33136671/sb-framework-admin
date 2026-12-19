@@ -1,4 +1,6 @@
-import { useTimezoneStore } from '@vben/stores';
+import { setTimezoneHandler, useTimezoneStore, useUserStore } from '@vben/stores';
+
+import { updateProfileApi } from '#/api/core/admin';
 
 /**
  * 时区三级优先级（用户指定）：
@@ -58,4 +60,33 @@ export async function applyTimeZone(
   const store = useTimezoneStore();
   await store.setTimezone(tz);
   return tz;
+}
+
+/**
+ * 注册时区处理器 —— 让 `useTimezoneStore().setTimezone()` 能把选择**保存到后端**
+ * `SB_Admin.TimeZone`（当前登录管理员）。
+ *
+ * ⚠️ 不注册的话，右上角时区弹窗里 `timezoneStore.setTimezone()` 的
+ * `timezoneHandler.setTimezone?.(tz)` 是空操作 —— 只在本地 store 生效，
+ * 刷新/换设备就丢了。
+ *
+ * 必须在 store 初始化后调用（bootstrap 的 initStores 之后）。
+ */
+export function installTimezoneHandler(): void {
+  setTimezoneHandler({
+    /**
+     * 保存时区到后端：走 /admin/auth/updateprofile。
+     * 后端契约：timeZone = IANA ID（如 Asia/Phnom_Penh）；空串 = 清空（回退浏览器时区）。
+     */
+    setTimezone: async (timezone: string) => {
+      // ⚠️ 后端 updateprofile 是全量覆盖 name/nickname，必须把当前值原样带上，
+      // 否则会把「姓名/昵称」清空。getinfo 返回的字段是 Name（首字母大写）。
+      const info = useUserStore().userInfo as any;
+      await updateProfileApi({
+        name: info?.Name ?? info?.realName ?? '',
+        nickname: info?.nickname ?? '',
+        timeZone: timezone,
+      });
+    },
+  });
 }

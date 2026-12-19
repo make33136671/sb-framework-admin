@@ -10,6 +10,7 @@ import '@vben/styles/antd';
 import { useTitle } from '@vueuse/core';
 
 import { $t, setupI18n } from '#/locales';
+import { installTimezoneHandler } from '#/utils/timezone';
 
 import { initComponentAdapter } from './adapter/component';
 import { initSetupVbenForm } from './adapter/form';
@@ -79,6 +80,9 @@ async function bootstrap(namespace: string) {
 
   // 配置 pinia-tore
   await initStores(app, { namespace });
+
+  // 注册时区处理器：右上角时区弹窗里选时区后，会保存到后端 SB_Admin.TimeZone（当前管理员）
+  installTimezoneHandler();
 
   // 安装权限指令
   registerAccessDirective(app);
