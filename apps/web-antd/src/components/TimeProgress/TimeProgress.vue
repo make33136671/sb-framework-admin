@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
+import { formatDateTime } from '@vben/utils';
+
 interface Props {
   /** 开始时间 (string/Date/number); 不传 = 从挂载时刻起算 */
   startTime?: Date | null | number | string;
@@ -176,13 +178,12 @@ const remainingText = computed(() => {
   return fmtRemaining(endAt - now.value);
 });
 
-// === 到期时间格式化 (按本地时区显示) ===
+// === 到期时间格式化 (按用户时区显示) ===
 function fmtExpires(ts: null | number): string {
   if (ts === null || ts === undefined) return '—';
   const d = new Date(ts);
   if (Number.isNaN(d.getTime())) return '—';
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  return formatDateTime(d.toISOString());
 }
 
 const expiresText = computed(() => fmtExpires(end.value));

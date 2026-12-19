@@ -6,6 +6,7 @@ import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import { Button, Image, Space, Tag } from 'ant-design-vue';
 
@@ -211,16 +212,14 @@ const delAdmin = (id: number) => {
           <div>
             <span style="font-size: 12px; color: #999"></span>
             {{
-              row.createdTime
-                ? new Date(row.createdTime).toLocaleString('zh-CN')
-                : '-'
+              row.createdTime ? formatDateTime(row.createdTime) : '-'
             }}
           </div>
           <div>
             <span style="font-size: 12px; color: #999"></span>
             {{
               row.lastOnlineTime
-                ? new Date(row.lastOnlineTime).toLocaleString('zh-CN')
+                ? formatDateTime(row.lastOnlineTime)
                 : '未登录'
             }}
           </div>

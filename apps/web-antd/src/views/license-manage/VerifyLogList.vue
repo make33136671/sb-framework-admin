@@ -2,6 +2,7 @@
 import type { VxeGridProps } from '#/adapter/vxe-table';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import { Tag } from 'ant-design-vue';
 
@@ -9,12 +10,8 @@ import { useVbenVxeGrid } from '#/adapter/vxe-table';
 
 import { getVerifyLogList } from './api';
 
-const fmtTime = (v: string) => {
-  if (!v) return '-';
-  const d = new Date(v);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-};
+const fmtTime = (v: string) =>
+  formatDateTime(v) || '-';
 
 const gridOptions: VxeGridProps = {
   columns: [

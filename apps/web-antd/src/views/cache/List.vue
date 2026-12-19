@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 import { computed, onMounted, ref } from 'vue';
 
+import { formatDateTime } from '@vben/utils';
+
 import {
   Button,
   Card,
@@ -116,7 +118,8 @@ function formatNumber(n?: number) {
 }
 
 function formatSlowlogTime(ts: number) {
-  return new Date(ts * 1000).toLocaleString();
+  // Redis slowlog 的 timestamp 是「秒」级 Unix 时间戳
+  return formatDateTime(new Date(ts * 1000).toISOString());
 }
 
 function formatDuration(us: number) {

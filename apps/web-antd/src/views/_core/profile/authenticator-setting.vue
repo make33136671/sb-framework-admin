@@ -2,6 +2,7 @@
 import { computed, h, ref } from 'vue';
 
 import { IconifyIcon } from '@vben/icons';
+import { formatDateTime } from '@vben/utils';
 import { useUserStore } from '@vben/stores';
 
 import { Button, Card, Input, message, Modal, Spin } from 'ant-design-vue';
@@ -228,9 +229,7 @@ async function handleUnbind() {
               绑定时间：
               {{
                 userStore.userInfo?.authenticatorBindTime
-                  ? new Date(
-                      userStore.userInfo.authenticatorBindTime,
-                    ).toLocaleString('zh-CN')
+                  ? formatDateTime(userStore.userInfo.authenticatorBindTime)
                   : '-'
               }}
             </p>

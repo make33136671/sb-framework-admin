@@ -4,6 +4,11 @@ import type { UploadDetail } from '#/components/Upload';
 import { computed, onMounted, onUnmounted, reactive, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
+
+import dayjs from 'dayjs';
+import timezone from 'dayjs/plugin/timezone.js';
+import utc from 'dayjs/plugin/utc.js';
 
 import {
   Button,
@@ -39,6 +44,9 @@ import {
   postRestart,
   postRollback,
 } from './api';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
 
 // ============ 类型 ============
 interface AppInfo {
@@ -132,19 +140,29 @@ function formatUptimeLive(ms: number): string {
   return `${s}秒`;
 }
 
-function formatDateTime(ts: number): string {
-  const d = new Date(ts);
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+function fmtTs(ts: number): string {
+  // 传入绝对时刻（ms），按用户时区格式化
+  return formatDateTime(new Date(ts).toISOString());
+}
+
+/**
+ * 解析「项目时区墙上时间」——后端 /admin/app/info 的 serverTime 是按
+ * appsettings:TimeZone 输出的墙上时间（不带时区语义，见 AppController）。
+ * 若直接用 new Date(str)，会被当浏览器本地时区解析，结果随浏览器时区变化。
+ * 这里用接口返回的 timeZone 显式解析成绝对时刻。
+ */
+function parseWallClock(value: string, tz: string): number {
+  // dayjs.tz 插件已由 @vben/utils/date 全局 extend
+  return dayjs.tz(value, tz).valueOf();
 }
 
 function resetTimers(info: AppInfo) {
   stopTimers();
   uptimeBaseMs = parseUptimeToMs(info.uptime);
   uptimeLoadedAt = Date.now();
-  serverTimeBase = new Date(info.serverTime).getTime();
+  serverTimeBase = parseWallClock(info.serverTime, info.timeZone);
   liveUptime.value = formatUptimeLive(uptimeBaseMs);
-  liveServerTime.value = formatDateTime(serverTimeBase);
+  liveServerTime.value = fmtTs(serverTimeBase);
   uptimeTimer = setInterval(() => {
     liveUptime.value = formatUptimeLive(
       uptimeBaseMs + (Date.now() - uptimeLoadedAt),
@@ -152,7 +170,7 @@ function resetTimers(info: AppInfo) {
   }, 1000);
   serverTimeTimer = setInterval(() => {
     serverTimeBase += 1000;
-    liveServerTime.value = formatDateTime(serverTimeBase);
+    liveServerTime.value = fmtTs(serverTimeBase);
   }, 1000);
 }
 

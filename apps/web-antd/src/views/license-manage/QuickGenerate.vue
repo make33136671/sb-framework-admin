@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import {
   Button,
@@ -20,12 +21,8 @@ import {
 import { quickGenerate } from './api';
 import { deriveVerifyMode } from './utils';
 
-const fmtTime = (v: string) => {
-  if (!v) return '-';
-  const d = new Date(v);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-};
+const fmtTime = (v: string) =>
+  formatDateTime(v) || '-';
 
 // 步骤
 const step = ref<'input' | 'result'>('input');

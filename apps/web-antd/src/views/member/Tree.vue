@@ -3,6 +3,7 @@ import { onMounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import { Button, Empty, Spin, Tag, Tree } from 'ant-design-vue';
 
@@ -18,12 +19,7 @@ const expandedKeys = ref<(number | string)[]>([]);
 const focusMemberId = ref(0);
 const focusMember = ref<any>(null);
 
-const fmtTime = (v: string) => {
-  if (!v) return '-';
-  const d = new Date(v);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
+const fmtTime = (v: string) => formatDateTime(v).slice(0, 16) || '-';
 
 // 将 API 返回的会员转为树节点
 function toTreeNode(m: any) {

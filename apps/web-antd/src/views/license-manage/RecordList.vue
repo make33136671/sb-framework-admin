@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import {
   Button,
@@ -29,15 +30,9 @@ const total = ref(0);
 const currentPage = ref(1);
 const pageSize = ref(10);
 
-// 后端 DateTime 字段为 UTC, 但序列化时不带 Z 后缀, 需要手动补上避免被当本地时间解析
-const fmtTime = (v: null | string | undefined): string => {
-  if (!v) return '';
-  const hasTz = /[Zz]|[+-]\d\d:?\d\d$/.test(v);
-  const d = new Date(hasTz ? v : `${v}Z`);
-  if (Number.isNaN(d.getTime())) return '';
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-};
+// 统一走 formatDateTime：按用户时区格式化（后端时间一律 UTC 带 Z）
+const fmtTime = (v: null | string | undefined): string =>
+  formatDateTime(v ?? undefined) || '';
 
 function isExpired(row: any): boolean {
   if (!row.expiresAt) return false;

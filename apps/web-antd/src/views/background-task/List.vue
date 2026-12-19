@@ -4,6 +4,7 @@ import type { VxeGridProps } from '#/adapter/vxe-table';
 import { ref } from 'vue';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import {
   Button,
@@ -172,12 +173,8 @@ const sourceMap: Record<number, { color: string; label: string }> = {
   1: { label: '系统异常', color: 'error' },
 };
 
-const fmtTime = (v: null | string | undefined) => {
-  if (!v) return '-';
-  const d = new Date(v);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-};
+const fmtTime = (v: null | string | undefined) =>
+  formatDateTime(v ?? undefined) || '-';
 
 const logFormOptions = {
   schema: [
@@ -329,7 +326,7 @@ const copy = (text: string) => {
           <template #lastExecution="{ row }">
             <span v-if="getLastRecord(row)">
               {{
-                new Date(getLastRecord(row).startTime).toLocaleString('zh-CN')
+                formatDateTime(getLastRecord(row).startTime)
               }}
             </span>
             <span v-else style="color: #999">-</span>
@@ -337,7 +334,7 @@ const copy = (text: string) => {
 
           <template #nextRunTime="{ row }">
             <span v-if="row.nextRunTime">
-              {{ new Date(row.nextRunTime).toLocaleString('zh-CN') }}
+              {{ formatDateTime(row.nextRunTime) }}
             </span>
             <span v-else style="color: #999">-</span>
           </template>
@@ -482,7 +479,7 @@ const copy = (text: string) => {
                 {{ logLevelMap[log.logLevel]?.label || 'Unknown' }}
               </Tag>
               <span style="font-size: 12px; color: #999">
-                {{ new Date(log.createdTime).toLocaleString('zh-CN') }}
+                {{ formatDateTime(log.createdTime) }}
               </span>
             </div>
             <div>{{ log.message }}</div>

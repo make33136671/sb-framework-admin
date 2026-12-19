@@ -6,6 +6,7 @@ import { ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 import { Page } from '@vben/common-ui';
+import { formatDateTime } from '@vben/utils';
 
 import { Button, Input, message, Modal, Space, Tag } from 'ant-design-vue';
 
@@ -15,12 +16,8 @@ import { getList, postDel, postResetPassword, postSetStatus } from './api';
 
 const router = useRouter();
 
-const fmtTime = (v: null | string | undefined) => {
-  if (!v) return '-';
-  const d = new Date(v);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-};
+const fmtTime = (v: null | string | undefined) =>
+  formatDateTime(v ?? undefined).slice(0, 16) || '-';
 
 interface RowType {
   avatar?: string;
