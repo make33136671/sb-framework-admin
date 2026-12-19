@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, unref } from 'vue';
+import { computed, ref, unref } from 'vue';
 
 import { createIconifyIcon } from '@vben/icons';
 import { $t } from '@vben/locales';
@@ -19,6 +19,10 @@ const TimezoneIcon = createIconifyIcon('fluent-mdl2:world-clock');
 const timezoneStore = useTimezoneStore();
 
 const timezoneRef = ref<string | undefined>();
+
+// 当前生效的时区（store 初始化时已按 用户设置 > 浏览器 > 兜底 解析），
+// 用于在右上角按钮上直接展示，让用户不用点开就知道现在是哪个时区。
+const currentTimezone = computed(() => unref(timezoneStore.timezone) || '');
 
 const timezoneOptionsRef = ref<
   {
@@ -58,14 +62,16 @@ defineExpose({ open });
 
 <template>
   <div>
-    <VbenIconButton
-      v-if="showButton"
-      :tooltip="$t('ui.widgets.timezone.setTimezone')"
-      class="hover:animate-[shrink_0.3s_ease-in-out]"
-      @click="open"
-    >
-      <TimezoneIcon class="size-4 text-foreground" />
-    </VbenIconButton>
+    <div v-if="showButton" class="timezone-trigger">
+      <VbenIconButton
+        :tooltip="$t('ui.widgets.timezone.setTimezone')"
+        class="hover:animate-[shrink_0.3s_ease-in-out]"
+        @click="open"
+      >
+        <TimezoneIcon class="size-4 text-foreground" />
+      </VbenIconButton>
+      <span class="timezone-label" @click="open">{{ currentTimezone }}</span>
+    </div>
     <Modal :title="$t('ui.widgets.timezone.setTimezone')">
       <div class="timezone-container">
         <RadioGroup v-model="timezoneRef" class="flex flex-col gap-2">
@@ -88,5 +94,18 @@ defineExpose({ open });
 <style scoped>
 .timezone-container {
   @apply pl-5;
+}
+
+.timezone-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.timezone-label {
+  font-size: 12px;
+  line-height: 1;
+  color: hsl(var(--foreground));
+  white-space: nowrap;
 }
 </style>
