@@ -12,6 +12,8 @@ export const overridesPreferences = defineOverridesPreferences({
     accessMode: 'mixed', // 菜单权限模式 前端模式 'frontend' | 后端模式 'backend' | 混合模式 'mixed'
     defaultHomePath: '/profile', // 默认首页路径，避免根路由递归
     defaultAvatar: '/storage/images/logo.png',
+    // 401 弹窗登录由 request.ts 按 isAccessChecked 决定（不看这里，见该文件 handle401 注释：
+    // preferences 持久化后缓存优先于代码，老用户缓存里的旧值会盖掉这里的配置）
     loginExpiredMode: 'modal',
   },
   copyright: {

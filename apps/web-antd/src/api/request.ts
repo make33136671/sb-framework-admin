@@ -285,8 +285,14 @@ function clearRetryQueue(): void {
 
 /**
  * 统一处理 401：
- * - modal 模式（默认）+ 已检查过权限 → 弹登录框 + 入队等重试
+ * - 已检查过权限（登录态下做异步操作）→ 弹登录框 + 入队等重试
  * - 否则 → 清 token + 跳登录页（兜底：首次进站、未登录等场景）
+ *
+ * ⚠️ 判断刻意**不看** `preferences.app.loginExpiredMode`：preferences 会持久化到
+ * localStorage 且「缓存优先于代码配置」（defu 合并顺序），老用户缓存里该值是旧默认
+ * 'page'，会盖掉代码里的 'modal' → 异步操作 401 时又跳回登录页。
+ * `isAccessChecked` 不在 persist.pick 里（每次进站由路由守卫重新置 true），
+ * 更可靠：true 就代表「用户已登录并生成了动态路由」。
  */
 async function handle401(
   problem: ProblemDetails,
@@ -296,11 +302,8 @@ async function handle401(
   const accessStore = useAccessStore();
   accessStore.setAccessToken(null);
 
-  // modal 模式且已经生成过动态路由 → 弹登录框，不跳页
-  if (
-    preferences.app.loginExpiredMode === 'modal' &&
-    accessStore.isAccessChecked
-  ) {
+  // 已登录（动态路由已生成）→ 弹登录框，不跳页
+  if (accessStore.isAccessChecked) {
     // 已经是重放的请求 → 不再入队，直接失败
     if (config._isRetry === true) {
       if (!silent)
