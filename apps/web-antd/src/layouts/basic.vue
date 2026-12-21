@@ -8,6 +8,7 @@ import { BasicLayout, LockScreen, UserDropdown } from '@vben/layouts';
 import { preferences } from '@vben/preferences';
 import { useAccessStore, useUserStore } from '@vben/stores';
 
+import { clearRetryQueue } from '#/api/request';
 import { $t } from '#/locales';
 import { useAuthStore } from '#/store';
 import LoginForm from '#/views/_core/authentication/login.vue';
@@ -41,6 +42,23 @@ const avatar = computed(() => {
 async function handleLogout() {
   await authStore.logout(false);
 }
+
+// 安全网：弹窗被强制关闭时（非正常登录成功路径），清空重试队列让 pending 请求 reject
+watch(
+  () => accessStore.loginExpired,
+  (val) => {
+    if (!val) {
+      // loginExpired 从 true→false 但没走 authLogin 成功路径（即弹窗被关闭而非登录成功）
+      // authLogin 里已经调了 flushRetryQueue，这里只在非 authLogin 触发时清理
+      // 用微任务延迟，让 authLogin 的 flushRetryQueue 先执行
+      queueMicrotask(() => {
+        if (!accessStore.accessToken) {
+          clearRetryQueue();
+        }
+      });
+    }
+  },
+);
 
 watch(
   () => ({

@@ -169,11 +169,7 @@ function createClient(): AxiosInstance {
       // 但路由守卫只在「进入路由之前」跑，页面已经停下来后不会再触发，
       // 结果就是「提示登录已过期，但人留在原页面不跳」。
       if (problem.status === 401) {
-        const accessStore = useAccessStore();
-        accessStore.setAccessToken(null);
-        if (!silent) message.error(problem.detail || '登录已过期，请重新登录');
-        void redirectToLogin();
-        throw new ApiError(problem, !silent);
+        return handle401(problem, config, silent);
       }
 
       // 未安装：跳安装向导（保留历史行为：503 + code=SETUP_REQUIRED）
@@ -206,6 +202,125 @@ async function redirectToLogin() {
   } catch {
     // 跳转失败（router 未就绪等）不应影响错误抛出
   }
+}
+
+// ── 失败请求自动重试队列 ──────────────────────────────────────────────────
+// 401 弹 modal 登录 → 登录成功后重放队列里的请求，让调用方无感拿到结果。
+// 弹窗关闭 / 登录失败 → reject 所有 pending promise 并清空队列。
+
+interface RetryQueueItem {
+  resolve: (value: any) => void;
+  reject: (reason: any) => void;
+  config: any; // 原始 axios config（来自 error.config）
+}
+
+const retryQueue: RetryQueueItem[] = [];
+let isRetrying = false;
+
+/**
+ * 入队一个因 401 失败的请求，返回 pending promise。
+ * 登录成功后调用 {@link flushRetryQueue} 重放；弹窗关闭时调用 {@link clearRetryQueue} reject。
+ */
+function enqueueRetry(config: any): Promise<any> {
+  return new Promise<any>((resolve, reject) => {
+    retryQueue.push({ config, resolve, reject });
+  });
+}
+
+/**
+ * 重放所有待重试队列中的请求（登录成功后由 auth.ts 调用）。
+ * 用 client 实例重发（请求拦截器自动注入新 token）；重放后再 401 直接失败不再入队。
+ */
+async function flushRetryQueue(): Promise<void> {
+  if (isRetrying || retryQueue.length === 0) return;
+  isRetrying = true;
+
+  const items = [...retryQueue];
+  retryQueue.length = 0; // 先清空，避免重入
+
+  try {
+    for (const item of items) {
+      try {
+        // 标记为重放请求（handle401 看到 _isRetry 就不再入队）
+        const retryConfig = { ...item.config, _isRetry: true };
+        // 重放：走 client 实例，请求拦截器会自动注入新 token
+        const response = await client.request(retryConfig);
+        item.resolve(response);
+      } catch (err: any) {
+        // 重放失败（包括再次 401）：直接 reject，不再入队
+        const problem = await toProblemDetails(err);
+        const silent = item.config._silent === true;
+        if (!silent && problem.status !== 401) {
+          message.error(problem.detail || problem.title || '请求失败');
+        }
+        item.reject(new ApiError(problem, !silent));
+      }
+    }
+  } finally {
+    isRetrying = false;
+  }
+}
+
+/**
+ * 清空重试队列：弹窗关闭 / 登录失败时调用，让所有 pending promise reject。
+ */
+function clearRetryQueue(): void {
+  while (retryQueue.length > 0) {
+    const item = retryQueue.shift();
+    if (item) {
+      item.reject(
+        new ApiError(
+          {
+            status: 401,
+            code: 'LOGIN_CANCELLED',
+            title: '登录已取消',
+            detail: '用户取消了重新登录',
+          },
+          false,
+        ),
+      );
+    }
+  }
+}
+
+/**
+ * 统一处理 401：
+ * - modal 模式（默认）+ 已检查过权限 → 弹登录框 + 入队等重试
+ * - 否则 → 清 token + 跳登录页（兜底：首次进站、未登录等场景）
+ */
+async function handle401(
+  problem: ProblemDetails,
+  config: any,
+  silent: boolean,
+): Promise<never> {
+  const accessStore = useAccessStore();
+  accessStore.setAccessToken(null);
+
+  // modal 模式且已经生成过动态路由 → 弹登录框，不跳页
+  if (
+    preferences.app.loginExpiredMode === 'modal' &&
+    accessStore.isAccessChecked
+  ) {
+    // 已经是重放的请求 → 不再入队，直接失败
+    if (config._isRetry === true) {
+      if (!silent)
+        message.error(problem.detail || '登录已过期，请重新登录');
+      throw new ApiError(problem, !silent);
+    }
+
+    // 弹 modal（只弹一次：v-model:open 幂等）
+    if (!accessStore.loginExpired) {
+      accessStore.setLoginExpired(true);
+    }
+
+    // 入队，返回 pending promise；登录成功后 flushRetryQueue 会 resolve
+    return enqueueRetry(config) as never;
+  }
+
+  // 兜底：跳登录页
+  if (!silent) message.error(problem.detail || '登录已过期，请重新登录');
+  void redirectToLogin();
+  throw new ApiError(problem, !silent);
 }
 
 /** 把 axios error 规整成 ProblemDetails（网络错误 / 非 JSON 响应也覆盖） */
@@ -326,3 +441,6 @@ export const api = {
 };
 
 export default api;
+
+// ── 导出供 auth.ts / basic.vue 调用 ─────────────────────────────────────
+export { clearRetryQueue, flushRetryQueue };

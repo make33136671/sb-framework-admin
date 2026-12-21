@@ -12,6 +12,7 @@ export const overridesPreferences = defineOverridesPreferences({
     accessMode: 'mixed', // 菜单权限模式 前端模式 'frontend' | 后端模式 'backend' | 混合模式 'mixed'
     defaultHomePath: '/profile', // 默认首页路径，避免根路由递归
     defaultAvatar: '/storage/images/logo.png',
+    loginExpiredMode: 'modal',
   },
   copyright: {
     companyName: import.meta.env.VITE_APP_TITLE,

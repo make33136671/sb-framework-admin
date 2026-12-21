@@ -11,6 +11,7 @@ import { notification } from 'ant-design-vue';
 import { defineStore } from 'pinia';
 
 import { getAdminInfoApi, loginApi, logoutApi } from '#/api';
+import { flushRetryQueue } from '#/api/request';
 import { $t } from '#/locales';
 import { applyTimeZone } from '#/utils/timezone';
 
@@ -48,6 +49,8 @@ export const useAuthStore = defineStore('auth', () => {
 
         if (accessStore.loginExpired) {
           accessStore.setLoginExpired(false);
+          // 弹窗模式下重新登录成功：重放因 401 挂起的请求队列
+          void flushRetryQueue();
         } else {
           onSuccess
             ? await onSuccess?.()
