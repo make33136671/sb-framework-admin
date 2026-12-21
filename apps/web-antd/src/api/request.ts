@@ -164,11 +164,15 @@ function createClient(): AxiosInstance {
 
       const problem = await toProblemDetails(error);
 
-      // 401：清 token，提示由上层（登录页跳转）统一处理
+      // 401：清 token，然后送用户回登录页（带 redirect 回跳）。
+      // 以前这里只 setAccessToken(null) 就 throw —— 注释说「由上层处理」，
+      // 但路由守卫只在「进入路由之前」跑，页面已经停下来后不会再触发，
+      // 结果就是「提示登录已过期，但人留在原页面不跳」。
       if (problem.status === 401) {
         const accessStore = useAccessStore();
         accessStore.setAccessToken(null);
         if (!silent) message.error(problem.detail || '登录已过期，请重新登录');
+        void redirectToLogin();
         throw new ApiError(problem, !silent);
       }
 
@@ -185,6 +189,23 @@ function createClient(): AxiosInstance {
   );
 
   return instance;
+}
+
+/**
+ * 401 后跳登录页（动态 import 防循环依赖：store/router 都 import api）。
+ * 用 authStore.logout() 而非裸 router.replace：它会 resetAllStores + 清 token +
+ * 带 redirect 回跳，并把「已在登录页」的情况排除（避免 redirect 层层嵌套）。
+ */
+async function redirectToLogin() {
+  try {
+    const { useAuthStore } = await import('#/store');
+    const { router } = await import('#/router');
+    // 已在登录页：不再跳（避免 resetAllStores 清掉登录页状态 / redirect 嵌套）
+    if (router.currentRoute.value.path === '/auth/login') return;
+    await useAuthStore().logout();
+  } catch {
+    // 跳转失败（router 未就绪等）不应影响错误抛出
+  }
 }
 
 /** 把 axios error 规整成 ProblemDetails（网络错误 / 非 JSON 响应也覆盖） */
